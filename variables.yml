@@ -3,8 +3,12 @@
 
 release: 'release-notes-v18.7.1'
 dockertag: '18.7'
+dockerupgradetag: '18.4-17.10-16.14-15.18-14.23-1'
 pgsubversion: '18.7'
 pgversion: '18'
+pgversionprev: '17'
+pgversionprevupgrade1: '17.4'
+pgversionprevupgrade2: '17.5'
 pspgversion: '18.7.1'
 pgsmversion: '2.4.0'
 pgbouncerversion: '1.26.1'
