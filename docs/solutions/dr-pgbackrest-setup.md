@@ -141,7 +141,7 @@ Install Percona Distribution for PostgreSQL in the primary and the secondary nod
 2. Enable the repository:
 
     ```{.bash data-promp="$"}
-    $ sudo percona-release setup ppg14
+    $ sudo percona-release setup ppg{{pgversion}}
     ```
 
 3. Install Percona Distribution for PostgreSQL packages
@@ -149,13 +149,13 @@ Install Percona Distribution for PostgreSQL in the primary and the secondary nod
     === "On Debian and Ubuntu"
 
          ```{.bash data-promp="$"}
-         $ sudo apt install percona-postgresql-14 -y
+         $ sudo apt install percona-postgresql-{{pgversion}} -y
          ```
    
     === "On RedHat Enterprise Linux and derivatives"
 
          ```{.bash data-promp="$"}
-         $ sudo yum install percona-postgresql14-server
+         $ sudo yum install percona-postgresql{{pgversion}}-server
          ```
 
 ### Configure PostgreSQL on the primary node for continuous backup
@@ -164,9 +164,9 @@ At this step, configure the PostgreSQL instance on the `pg-primary` node for con
 
 !!! note
 
-       On Debian and Ubuntu, the path to the configuration file is `/etc/postgresql/14/main/postgresql.conf`.
+       On Debian and Ubuntu, the path to the configuration file is `/etc/postgresql/{{pgversion}}/main/postgresql.conf`.
 
-       On RHEL and CentOS, the path to the configuration file is `/var/lib/pgsql/14/data/`.
+       On RHEL and CentOS, the path to the configuration file is `/var/lib/pgsql/{{pgversion}}/data/`.
 
 
 1. Edit the `postgresql.conf` configuration file to include the following changes:
@@ -261,7 +261,7 @@ start-fast=y
 stop-auto=y
  
 [prod_backup]
-pg1-path=/var/lib/postgresql/14/main
+pg1-path=/var/lib/postgresql/{{pgversion}}/main
 pg1-host=pg-primary
 pg1-host-user=postgres
 pg1-port = 5432
@@ -324,7 +324,7 @@ For testing purposes, let's "damage" the PostgreSQL instance.
 
     
     ```{.bash data-promp="$"}
-    $ rm -rf /var/lib/postgresql/14/main/*
+    $ rm -rf /var/lib/postgresql/{{pgversion}}/main/*
     ```
 
 2. To restore the backup, run the following commands. 
@@ -434,7 +434,7 @@ log-level-console=info
 log-level-file=debug
  
 [prod_backup]
-pg1-path=/var/lib/postgresql/14/main
+pg1-path=/var/lib/postgresql/{{pgversion}}/main
 ```
 
 There should be bidirectional passwordless SSH communication between `pg-repo` and `pg-secondary`. Refer to the [Set up passwordless SSH](#set-up-passwordless-ssh) section for the steps, if you haven’t configured it. 
