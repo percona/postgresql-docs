@@ -220,10 +220,10 @@ Do the following steps on the `backup` node.
 
 Run the following commands as a root user or with `sudo` privileges
 
-1. Create the folder to store the certificates:
+1. Create the folder to store the certificates and restrict its access to the `postgres` user:
 
     ```{.bash data-prompt="$"}
-    $ sudo mkdir -p /etc/ssl/certs/pg_ha
+    $ sudo install -d -m 0700 -o postgres -g postgres /etc/ssl/certs/pg_ha
     ```
 
 2. Create the environment variable to simplify further configuration
@@ -267,10 +267,12 @@ Run the following commands as a root user or with `sudo` privileges
 7. Remove temporary files, set ownership of the remaining files to the `postgres` user, and restrict their access:
 
     ```{.bash data-prompt="$"}
-    $ sudo rm -f ${CA_PATH}/*.csr
-    $ sudo chown postgres:postgres -R ${CA_PATH}
-    $ sudo chmod 0600 ${CA_PATH}/*
+    $ sudo find ${CA_PATH} -name '*.csr' -delete
+    $ sudo chown -R postgres:postgres ${CA_PATH}
+    $ sudo chmod -R u=rwX,go= ${CA_PATH}
     ```
+
+    The `u=rwX,go=` mode lets the `postgres` user read and write the files and access the folder, and removes all access for the other users.
 
 ### Start the `pgBackRest` service
 
@@ -318,18 +320,13 @@ Make sure that `pgBackRest` is installed on these nodes. If it isn't, [install i
     $ export CA_PATH="/etc/ssl/certs/pg_ha"
     ```
 
-2. Create the certificates folder:
+2. Create the certificates folder and restrict its access to the `postgres` user. Then copy the `.crt`, `.key` certificate files and the `ca.crt` file from the backup server where they were created to every respective node, change their ownership to the `postgres` user and restrict their access. Use the following commands to achieve this:
 
     ```{.bash data-prompt="$"}
-    $ sudo mkdir -p ${CA_PATH}
-    ```
-
-3. Copy the `.crt`, `.key` certificate files and the `ca.crt` file from the backup server where they were created to every respective node. Then change the ownership to the `postgres` user and restrict their access. Use the following commands to achieve this:
-
-    ```{.bash data-prompt="$"}
+    $ sudo install -d -m 0700 -o postgres -g postgres ${CA_PATH}
     $ sudo scp ${SRV_NAME}:${CA_PATH}/{$NODE_NAME.crt,$NODE_NAME.key,ca.crt} ${CA_PATH}/
-    $ sudo chown postgres:postgres -R ${CA_PATH}
-    $ sudo chmod 0600 ${CA_PATH}/*
+    $ sudo chown -R postgres:postgres ${CA_PATH}
+    $ sudo chmod -R u=rwX,go= ${CA_PATH}
     ```
 
     The `scp` command requires SSH access from the node to the backup server. You can use any other secure method to transfer the files.
@@ -342,7 +339,7 @@ Make sure that `pgBackRest` is installed on these nodes. If it isn't, [install i
 
     The CA key (`ca.key`) is only needed to sign new certificates. Move it from the backup server to a safe location.
 
-4. Replace the content of the `/etc/pgbackrest.conf` configuration file:
+3. Replace the content of the `/etc/pgbackrest.conf` configuration file:
 
     === ":material-debian: On Debian/Ubuntu"
 
@@ -433,7 +430,7 @@ Make sure that `pgBackRest` is installed on these nodes. If it isn't, [install i
 
     The asynchronous processes log their activity to the `/var/log/pgbackrest/cluster_1-archive-push-async.log` and `/var/log/pgbackrest/cluster_1-archive-get-async.log` files.
 
-5. Check that the `pgBackRest` service is available, as described for the [backup server](#start-the-pgbackrest-service). Then enable and start it:
+4. Check that the `pgBackRest` service is available, as described for the [backup server](#start-the-pgbackrest-service). Then enable and start it:
 
     === ":material-debian: On Debian/Ubuntu"
 
@@ -447,13 +444,13 @@ Make sure that `pgBackRest` is installed on these nodes. If it isn't, [install i
         $ sudo systemctl enable --now pgbackrest
         ```
 
-6. Check that the `pgBackRest` server is running:
+5. Check that the `pgBackRest` server is running:
 
     ```{.bash data-prompt="$"}
     $ sudo -iu postgres pgbackrest server-ping
     ```
 
-7. If you are using Patroni, change its configuration to use `pgBackRest` for archiving and restoring WAL files. Run this command only on one node, for example, on `node1`:
+6. If you are using Patroni, change its configuration to use `pgBackRest` for archiving and restoring WAL files. Run this command only on one node, for example, on `node1`:
 
     ```{.bash data-prompt="$"}
     $ patronictl -c /etc/patroni/patroni.yml edit-config
@@ -461,7 +458,7 @@ Make sure that `pgBackRest` is installed on these nodes. If it isn't, [install i
 
     This opens the editor for you.
 
-8. Change the configuration as follows:
+7. Change the configuration as follows:
 
     !!! warning
         The following configuration is an example of PostgreSQL parameters used for pgBackRest integration. **Do not replace your existing Patroni configuration with this example.** Merge the relevant parameters into your current configuration and preserve any existing settings required for your environment.
@@ -476,7 +473,7 @@ Make sure that `pgBackRest` is installed on these nodes. If it isn't, [install i
         restore_command: pgbackrest --stanza=cluster_1 archive-get %f "%p"
     ```
 
-9. Save the changes and confirm them. Patroni applies the new configuration to all nodes and reloads PostgreSQL automatically. Check the state of the cluster:
+8. Save the changes and confirm them. Patroni applies the new configuration to all nodes and reloads PostgreSQL automatically. Check the state of the cluster:
 
     ```{.bash data-prompt="$"}
     $ patronictl -c /etc/patroni/patroni.yml list
