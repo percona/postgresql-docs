@@ -261,7 +261,7 @@ start-fast=y
 stop-auto=y
  
 [prod_backup]
-pg1-path=/var/lib/postgresql/14/main
+pg1-path=/var/lib/postgresql/{{pgversion}}/main
 pg1-host=pg-primary
 pg1-host-user=postgres
 pg1-port = 5432
@@ -324,7 +324,7 @@ For testing purposes, let's "damage" the PostgreSQL instance.
 
     
     ```{.bash data-prompt="$"}
-    $ rm -rf /var/lib/postgresql/14/main/*
+    $ rm -rf /var/lib/postgresql/{{pgversion}}/main/*
     ```
 
 2. To restore the backup, run the following commands. 
@@ -434,7 +434,7 @@ log-level-console=info
 log-level-file=debug
  
 [prod_backup]
-pg1-path=/var/lib/postgresql/14/main
+pg1-path=/var/lib/postgresql/{{pgversion}}/main
 ```
 
 There should be bidirectional passwordless SSH communication between `pg-repo` and `pg-secondary`. Refer to the [Set up passwordless SSH](#set-up-passwordless-ssh) section for the steps, if you haven’t configured it. 
