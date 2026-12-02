@@ -29,7 +29,7 @@ To contribute to the documentation, basic familiarity with the following tools i
 
 There are several active versions of the documentation. Each version derives from the major version of PostgreSQL, included in the distribution.
 
-Each documentation branch is named after the PostgreSQL major version (for example: `11`(EOL), `12`(EOL), `13`(EOL), `14`, `15`, `16`, `17`, `18`, `19`).
+Each documentation branch is named after the PostgreSQL major version (for example: `11`(EOL), `12`(EOL), `13`(EOL), `14`(EOL), `15`, `16`, `17`, `18`, `19`).
 
 The source .md files are in the ``postgresql-docs/docs`` directory.
 
