@@ -61,7 +61,7 @@ docker stop pg{{pgversionprev}}
 docker pull percona/percona-distribution-postgresql-upgrade:{{dockerupgradetag}}
 ```
 
-The tag encodes all bundled versions; here it covers PostgreSQL 14 through 18.
+The tag encodes all bundled versions; here it covers PostgreSQL 14 through 19.
 
 ## 8. Run the upgrade
 
