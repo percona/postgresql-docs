@@ -122,6 +122,20 @@ where:
 * `container name` is the name of your Percona Distribution for PostgreSQL container, and
 * `app-that-uses-postgresql` is the name of your PostgreSQL client.
 
+!!! tip
+
+    To connect from an application running on the host machine itself, start the database container with the `-p` option (`-p host-port:container-port`):
+
+    ```{.bash data-prompt="$"}
+    docker run --name container-name -e POSTGRES_PASSWORD=secret -p 127.0.0.1:5432:5432 -d percona/percona-distribution-postgresql:{{dockertag}}
+    ```
+
+    Binding the port to `127.0.0.1` keeps the database unreachable from any other machine.
+
+    Then, from your application, connect to `127.0.0.1` on the host port, for example `127.0.0.1:5432`.
+
+    If port 5432 is already in use on the host machine, specify a different host port, for example `-p 127.0.0.1:5433:5432`, and connect to `127.0.0.1:5433`.
+
 ## Connect to Percona Distribution for PostgreSQL from the `psql` command line client
 
 The following command starts another container instance and runs the `psql` command line client against your original container, allowing you to execute SQL statements against your database:
