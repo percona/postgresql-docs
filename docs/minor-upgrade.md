@@ -18,7 +18,7 @@ Though minor upgrades do not change the behavior, we recommend you to back up yo
 
 2. Starting with version 17.2.1, `pg_tde` is part of the Percona Server for PostgreSQL package. If you installed `pg_tde` from its dedicated package, do the following to avoid conflicts during the upgrade:
 
-    * Uninstall the `percona-postgresql-17-pg-tde` package for Debian/Ubuntu or the `percona-pg_tde_17` package for RHEL and derivatives.
+    * Uninstall the `percona-postgresql-{{pgversion}}-pg-tde` package for Debian/Ubuntu or the `percona-pg_tde_{{pgversion}}` package for RHEL and derivatives.
 
 ## Procedure
 
@@ -36,7 +36,7 @@ Run **all** commands as root or via **sudo**:
     === ":material-redhat: On Red Hat Enterprise Linux / derivatives"
 
          ```{.bash data-prompt="$"}
-         $ sudo systemctl stop postgresql-17
+         $ sudo systemctl stop postgresql-{{pgversion}}
          ```
 
 2. [Update `percona-release` to the latest version](https://docs.percona.com/percona-software-repositories/updating.html).
@@ -54,7 +54,7 @@ Run **all** commands as root or via **sudo**:
     === ":material-redhat: On Red Hat Enterprise Linux / derivatives"
 
          ```{.bash data-prompt="$"}
-         $ sudo systemctl start postgresql-17
+         $ sudo systemctl start postgresql-{{pgversion}}
          ```
 
 5. If you use `pg_tde`, update the extension. After restarting the cluster, connect to each database where `pg_tde` is installed and run:
@@ -93,4 +93,4 @@ Run **all** commands as root or via **sudo**:
     sudo dnf remove postgresql18-server postgresql18 postgresql18-private-libs
     ```
 
-If you wish to upgrade Percona Distribution for PostgreSQL to the major version, refer to [Upgrading Percona Distribution for PostgreSQL from 16 to 17](major-upgrade.md).
+If you wish to upgrade Percona Distribution for PostgreSQL to the major version, refer to [Upgrading Percona Distribution for PostgreSQL from {{pgversionprev}} to {{pgversion}}](major-upgrade.md).

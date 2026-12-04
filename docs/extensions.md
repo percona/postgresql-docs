@@ -8,7 +8,7 @@ Percona Distribution for PostgreSQL includes the extensions that have been teste
 * [Extensions authored by Percona](percona-ext.md)
 * [Third-party components](third-party.md)
 
-Percona also supports [extra modules](https://repo.percona.com/ppg-17-extras/), not included in Percona Distribution for PostgreSQL but tested to work with it.
+Percona also supports [extra modules](https://repo.percona.com/ppg-{{pgversion}}-extras/), not included in Percona Distribution for PostgreSQL but tested to work with it.
 
 Additionally, see the list of [PostgreSQL software](https://www.percona.com/postgresql/support/) covered by Percona Support.
 
