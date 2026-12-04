@@ -45,7 +45,9 @@ The general in-place upgrade flow for Percona Distribution for PostgreSQL is the
 6. Execute the  **analyze_new_cluster.sh** script to generate statistics
 so the system is usable.
 
-7. Delete old packages and configuration files.
+7. If you use `pgaudit`, recreate the extension in each database where it is installed. See [pgaudit after a major upgrade](#pgaudit-after-a-major-upgrade).
+
+8. Delete old packages and configuration files.
 
 The exact steps may differ depending on the package manager of your operating system.
 
@@ -363,6 +365,18 @@ Run **all** commands as root or via **sudo**:
        ```{.bash data-prompt="$"}
        $ rm -rf /var/lib/pgsql/17/data
        ```
+
+<a id="pgaudit-after-a-major-upgrade"></a>
+
+!!! note "pgaudit after a major upgrade"
+    After a major upgrade with `pg_upgrade`, the `pgaudit` extension stays at its old version, and `ALTER EXTENSION pgaudit UPDATE` fails with a `no update path` error. This is expected, because `pgaudit` doesn't support updates between major versions.
+
+    Auditing keeps working, but to move the extension to the new version, drop and recreate it in each database where it is installed:
+
+    ```sql
+    DROP EXTENSION pgaudit;
+    CREATE EXTENSION pgaudit;
+    ```
 
 !!! note "For major upgrades (RHEL only)"
 
