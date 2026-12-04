@@ -40,7 +40,9 @@ The general in-place upgrade flow for Percona Distribution for PostgreSQL is the
 6. Execute the  **analyze_new_cluster.sh** script to generate statistics
 so the system is usable.
 
-7. Delete old packages and configuration files.
+7. If you use `pgaudit`, recreate the extension in each database where it is installed. See [pgaudit after a major upgrade](#pgaudit-after-a-major-upgrade).
+
+8. Delete old packages and configuration files.
 
 The exact steps may differ depending on the package manager of your operating system.
 
@@ -357,6 +359,18 @@ Run **all** commands as root or via **sudo**:
 !!! note "Telemetry Agent after upgrading to 15.19 or later"
 
     Starting with version 15.19, `percona-pg-telemetry` no longer depends on `percona-telemetry-agent`. If your 14.x installation already has the Telemetry Agent installed, the major upgrade does **not** remove it automatically — it keeps running until you remove it. See [Telemetry Agent dependencies and removal considerations](telemetry.md#telemetry-agent-dependencies-and-removal-considerations).
+
+<a id="pgaudit-after-a-major-upgrade"></a>
+
+!!! note "pgaudit after a major upgrade"
+    After a major upgrade with `pg_upgrade`, the `pgaudit` extension stays at its old version, and `ALTER EXTENSION pgaudit UPDATE` fails with a `no update path` error. This is expected, because `pgaudit` doesn't support updates between major versions.
+
+    Auditing keeps working, but to move the extension to the new version, drop and recreate it in each database where it is installed:
+
+    ```sql
+    DROP EXTENSION pgaudit;
+    CREATE EXTENSION pgaudit;
+    ```
 
 ## For major upgrades (RHEL only)
 
