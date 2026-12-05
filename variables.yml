@@ -4,6 +4,9 @@
 release: 'release-notes-v16.16'
 dockertag: '16.16'
 pgversion: '16'
+pgversionprev: '15'
+pgversionprevupgrade1: '15.11'
+pgversionprevupgrade2: '15.13'
 pgsmversion: '2.4.0'
 
 date:

@@ -23,6 +23,6 @@ Use the latest available minor version for your PostgreSQL major version.
 
 Examples:
 
-- Replace `ppg-16.10` with the latest available `ppg-16.x`
+- Replace `ppg-16.10` with the latest available `ppg-{{pgversion}}.x`
 
 For upgrade instructions, see the [minor upgrade guide](minor-upgrade.md).
