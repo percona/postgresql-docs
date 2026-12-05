@@ -1,6 +1,6 @@
 # Percona Distribution for PostgreSQL release notes
 
-This page lists all release notes for Percona Distribution for PostgreSQL 15, organized by year and version. Use it to track new features, fixes, and updates across major and minor versions.
+This page lists all release notes for Percona Distribution for PostgreSQL {{pgversion}}, organized by year and version. Use it to track new features, fixes, and updates across major and minor versions.
 
 ## 2026
 

@@ -3,6 +3,10 @@
 
 release: 'release-notes-v15.20'
 pgversion: '15'
+pgversionprev: '14'
+pgversionprevupgrade1: '14.17'
+pgversionprevupgrade2: '14.18'
+pgsubversion: '15.20'
 dockertag: '15.20'
 pgsmversion: '2.4.0'
 
