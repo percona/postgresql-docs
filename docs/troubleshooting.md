@@ -1,6 +1,6 @@
 # Troubleshooting guide overview
 
-This guide helps you identify and resolve common issues when installing, configuring, or running Percona Distribution for PostgreSQL 15.
+This guide helps you identify and resolve common issues when installing, configuring, or running Percona Distribution for PostgreSQL {{pgversion}}.
 
 If you're looking for general information or usage tips, check the [FAQ](faq.md).
 
@@ -12,7 +12,7 @@ Every database in PostgreSQL has a default schema called `public`. A schema stor
 
 When you create a table without specifying a schema name, it ends up in the `public` schema by default.
 
-Starting with PostgreSQL 15, non-database owners cannot access the `public` schema. Therefore, you can either grant privileges to the database for your user using the [GRANT :octicons-link-external-16:](https://www.postgresql.org/docs/{{pgversion}}/sql-grant.html) command or create your own schema to insert the data.
+Starting with PostgreSQL {{pgversion}}, non-database owners cannot access the `public` schema. Therefore, you can either grant privileges to the database for your user using the [GRANT :octicons-link-external-16:](https://www.postgresql.org/docs/{{pgversion}}/sql-grant.html) command or create your own schema to insert the data.
 
 To create a schema, use the following statement:
 

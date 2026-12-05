@@ -35,7 +35,7 @@ Run **all** commands as root or via **sudo**:
     === "On Red Hat Enterprise Linux / derivatives"
 
          ```{.bash data-prompt="$"}
-         $ sudo systemctl stop postgresql-15
+         $ sudo systemctl stop postgresql-{{pgversion}}
          ```
 
 2. [Update `percona-release` to the latest version](https://docs.percona.com/percona-software-repositories/updating.html).
@@ -53,7 +53,7 @@ Run **all** commands as root or via **sudo**:
     === "On Red Hat Enterprise Linux / derivatives"
 
          ```{.bash data-prompt="$"}
-         $ sudo systemctl start postgresql-15
+         $ sudo systemctl start postgresql-{{pgversion}}
          ```
 
 !!! note "Telemetry Agent after upgrading to 15.19 or later"
@@ -84,4 +84,4 @@ To resolve this, remove the distribution's PostgreSQL packages before upgrading:
 sudo dnf remove postgresql18-server postgresql18 postgresql18-private-libs
 ```
 
-If you wish to upgrade Percona Distribution for PostgreSQL to the major version, refer to [Upgrading Percona Distribution for PostgreSQL from 14 to 15](major-upgrade.md).
+If you wish to upgrade Percona Distribution for PostgreSQL to the major version, refer to [Upgrading Percona Distribution for PostgreSQL from {{pgversionprev}} to {{pgversion}}](major-upgrade.md).
