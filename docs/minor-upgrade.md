@@ -34,7 +34,7 @@ Run **all** commands as root or via **sudo**:
     === ":material-redhat: On Red Hat Enterprise Linux / derivatives"
 
          ```{.bash data-prompt="$"}
-         $ sudo systemctl stop postgresql-16
+         $ sudo systemctl stop postgresql-{{pgversion}}
          ```
 
 2. [Update `percona-release` to the latest version](https://docs.percona.com/percona-software-repositories/updating.html).
@@ -52,7 +52,7 @@ Run **all** commands as root or via **sudo**:
     === ":material-redhat: On Red Hat Enterprise Linux / derivatives"
 
          ```{.bash data-prompt="$"}
-         $ sudo systemctl start postgresql-16
+         $ sudo systemctl start postgresql-{{pgversion}}
          ```
 
 !!! note "Telemetry Agent after upgrading to 16.15 or later"
@@ -83,4 +83,4 @@ Run **all** commands as root or via **sudo**:
     sudo dnf remove postgresql18-server postgresql18 postgresql18-private-libs
     ```
 
-If you wish to upgrade Percona Distribution for PostgreSQL to the major version, refer to [Upgrading Percona Distribution for PostgreSQL from 15 to 16](major-upgrade.md).
+If you wish to upgrade Percona Distribution for PostgreSQL to the major version, refer to [Upgrading Percona Distribution for PostgreSQL from {{pgversionprev}} to {{pgversion}}](major-upgrade.md).

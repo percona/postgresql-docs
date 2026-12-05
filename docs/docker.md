@@ -187,7 +187,7 @@ To enable the `pg_stat_monitor` extension after launching the container, do the 
 
 Note that the `pg_stat_monitor` view is available only for the databases where you enabled it. If you create a new database, make sure to create the view for it to see its statistics data.
 
-## Tech Preview: Percona Server for PostgreSQL 16 with pg_tde
+## Tech Preview: Percona Server for PostgreSQL {{pgversion}} with pg_tde
 
 !!! warning "Tech Preview"
 
@@ -197,13 +197,13 @@ Docker images of Percona Server for PostgreSQL (PSP) 16.15, built with the `pg_t
 
 | Image | Tag |
 | ----- | --- |
-| `perconalab/percona-distribution-postgresql` | `16-psp`, `16-psp-ubi8` |
-| `perconalab/percona-distribution-postgresql-with-postgis` | `16-psp`, `16-psp-ubi8` |
+| `perconalab/percona-distribution-postgresql` | `{{pgversion}}-psp`, `{{pgversion}}-psp-ubi8` |
+| `perconalab/percona-distribution-postgresql-with-postgis` | `{{pgversion}}-psp`, `{{pgversion}}-psp-ubi8` |
 
 Start a container from one of these images the same way as described in [Start the container](#start-the-container), substituting the image and tag:
 
 ```{.bash data-prompt="$"}
-$ docker run --name container-name -e POSTGRES_PASSWORD=secret -d perconalab/percona-distribution-postgresql:16-psp
+$ docker run --name container-name -e POSTGRES_PASSWORD=secret -d perconalab/percona-distribution-postgresql:{{pgversion}}-psp
 ```
 
 To enable and use `pg_tde` inside the container, follow the steps in the [pg_tde documentation :octicons-link-external-16:](https://docs.percona.com/pg-tde/index.html) to configure it. For the full list of bundled component versions, see [Percona-authored extensions](percona-ext.md).

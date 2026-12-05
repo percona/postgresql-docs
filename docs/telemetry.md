@@ -273,13 +273,13 @@ If you don't want to send the telemetry data, here's how:
 === ":material-debian: On Debian and Ubuntu"
 
     ```{.bash data-prompt="$"}
-    $ sudo apt install --no-install-recommends percona-postgresql-16
+    $ sudo apt install --no-install-recommends percona-postgresql-{{pgversion}}
     ```
 
 === ":material-redhat: On Red Hat Enterprise Linux and derivatives"
 
     ```{.bash data-prompt="$"}
-    $ sudo yum install --setopt=install_weak_deps=False percona-postgresql16-server
+    $ sudo yum install --setopt=install_weak_deps=False percona-postgresql{{pgversion}}-server
     ```
 
 If `percona-pg-telemetry` is already installed, remove it like any other package:
@@ -307,7 +307,7 @@ If you decide not to send usage data to Percona when you install the software, y
     Add the environment variable before the installation process.
 
     ```{.bash data-prompt="$"}
-    $ sudo PERCONA_TELEMETRY_DISABLE=1 apt install percona-ppg-server-16
+    $ sudo PERCONA_TELEMETRY_DISABLE=1 apt install percona-ppg-server-{{pgversion}}
     ```
 
 === "Red Hat-derived distribution"
@@ -315,7 +315,7 @@ If you decide not to send usage data to Percona when you install the software, y
     Add the environment variable before the installation process.
     
     ```{.bash data-prompt="$"}
-    $ sudo PERCONA_TELEMETRY_DISABLE=1 yum install percona-ppg-server16
+    $ sudo PERCONA_TELEMETRY_DISABLE=1 yum install percona-ppg-server{{pgversion}}
     ```
 
 === "Docker"
@@ -433,7 +433,7 @@ To disable the Metrics File creation, stop and drop the `percona_pg_telemetry` e
     === ":material-redhat: On Red Hat Enterprise Linux and derivatives"
 
          ```{.bash data-prompt="$"}
-         $ sudo systemctl restart postgresql-16
+         $ sudo systemctl restart postgresql-{{pgversion}}
          ```
 
 

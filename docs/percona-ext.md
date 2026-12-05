@@ -21,7 +21,7 @@ An open-source extension designed to enhance PostgreSQL’s security by encrypti
 </div>
 </div>
 
-## Tech Preview: pg_tde built into Percona Server for PostgreSQL 16
+## Tech Preview: pg_tde built into Percona Server for PostgreSQL {{pgversion}}
 
 !!! warning "Tech Preview"
 
