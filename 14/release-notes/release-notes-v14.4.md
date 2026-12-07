@@ -2,9 +2,9 @@
 
 # Percona Distribution for PostgreSQL 14.4 (2022-06-27)
 
-| Release date:     | June 27, 2022                                                                                            |
-| ----------------- | -------------------------------------------------------------------------------------------------------- |
-| **Installation**: | [Installing Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/14/installing.html) |
+| Release date:     | June 27, 2022                                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------ |
+| **Installation**: | [Installing Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/14/installing.md) |
 
 Percona Distribution for PostgreSQL is a collection of tools to assist you in managing PostgreSQL. Percona Distribution for PostgreSQL installs PostgreSQL and complements it by a selection of extensions that enable solving essential practical tasks efficiently.
 

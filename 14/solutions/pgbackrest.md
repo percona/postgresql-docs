@@ -8,7 +8,7 @@ In this solution, a [pgBackRest server on a dedicated host](https://pgbackrest.o
 
 ## Preparation
 
-Make sure to complete the [initial setup](https://docs.percona.com/postgresql/14/solutions/ha-init-setup.html) steps.
+Make sure to complete the [initial setup](https://docs.percona.com/postgresql/14/solutions/ha-init-setup.md) steps.
 
 ## Install pgBackRest
 
@@ -16,13 +16,13 @@ Install pgBackRest on all nodes: `node1`, `node2`, `node3`, and `backup`.
 
 **On Debian/Ubuntu**
 
-```
+```bash
 $ sudo apt install percona-pgbackrest
 ```
 
 **On RHEL/derivatives**
 
-```
+```bash
 $ sudo yum install percona-pgbackrest
 ```
 
@@ -34,7 +34,7 @@ Do the following steps on the `backup` node.
 
 1. Create environment variables to simplify the config file creation:
 
-   ```
+   ```bash
    export SRV_NAME="backup"
    export NODE1_NAME="node1"
    export NODE2_NAME="node2"
@@ -48,7 +48,7 @@ Do the following steps on the `backup` node.
 
    This directory is usually created during pgBackRest’s installation process. If it’s not there already, create it as follows:
 
-   ```
+   ```bash
    $ sudo mkdir -p /var/lib/pgbackrest
    $ sudo chmod 750 /var/lib/pgbackrest
    $ sudo chown postgres:postgres /var/lib/pgbackrest
@@ -58,7 +58,7 @@ Do the following steps on the `backup` node.
 
    Go to the file’s parent directory (either `cd /etc/` or `cd /etc/pgbackrest/`), and make a backup copy of it:
 
-   ```
+   ```bash
    $ sudo cp pgbackrest.conf pgbackrest.conf.orig
    ```
 
@@ -66,7 +66,7 @@ Do the following steps on the `backup` node.
 
    **On Debian/Ubuntu**
 
-   ```
+   ```text
    echo "
    [global] 
 
@@ -148,7 +148,7 @@ Do the following steps on the `backup` node.
 
    **On RHEL/derivatives**
 
-   ```
+   ```text
    echo "
    [global] 
 
@@ -249,31 +249,31 @@ Run the following commands as a root user or with `sudo` privileges
 
 1. Create the folder to store the certificates:
 
-   ```
+   ```bash
    $ sudo mkdir -p /etc/ssl/certs/pg_ha
    ```
 
 1. Create the environment variable to simplify further configuration
 
-   ```
+   ```bash
    $ export CA_PATH="/etc/ssl/certs/pg_ha"
    ```
 
 1. Create the CA certificates and keys
 
-   ```
+   ```bash
    $ sudo openssl req -new -x509 -days 365 -nodes -out ${CA_PATH}/ca.crt -keyout ${CA_PATH}/ca.key -subj "/CN=root-ca"
    ```
 
 1. Create the certificate and keys for the backup server
 
-   ```
+   ```bash
    $ sudo openssl req -new -nodes -out ${CA_PATH}/${SRV_NAME}.csr -keyout ${CA_PATH}/${SRV_NAME}.key -subj "/CN=${SRV_NAME}"
    ```
 
 1. Create the certificates and keys for each PostgreSQL node
 
-   ```
+   ```bash
    $ sudo openssl req -new -nodes -out ${CA_PATH}/${NODE1_NAME}.csr -keyout ${CA_PATH}/${NODE1_NAME}.key -subj "/CN=${NODE1_NAME}"
    $ sudo openssl req -new -nodes -out ${CA_PATH}/${NODE2_NAME}.csr -keyout ${CA_PATH}/${NODE2_NAME}.key -subj "/CN=${NODE2_NAME}"
    $ sudo openssl req -new -nodes -out ${CA_PATH}/${NODE3_NAME}.csr -keyout ${CA_PATH}/${NODE3_NAME}.key -subj "/CN=${NODE3_NAME}"
@@ -281,7 +281,7 @@ Run the following commands as a root user or with `sudo` privileges
 
 1. Sign all certificates with the `root-ca` key
 
-   ```
+   ```bash
    $ sudo openssl x509 -req -in ${CA_PATH}/${SRV_NAME}.csr -days 365 -CA ${CA_PATH}/ca.crt -CAkey ${CA_PATH}/ca.key -CAcreateserial -out ${CA_PATH}/${SRV_NAME}.crt
    $ sudo openssl x509 -req -in ${CA_PATH}/${NODE1_NAME}.csr -days 365 -CA ${CA_PATH}/ca.crt -CAkey ${CA_PATH}/ca.key -CAcreateserial -out ${CA_PATH}/${NODE1_NAME}.crt
    $ sudo openssl x509 -req -in ${CA_PATH}/${NODE2_NAME}.csr -days 365 -CA ${CA_PATH}/ca.crt -CAkey ${CA_PATH}/ca.key -CAcreateserial -out ${CA_PATH}/${NODE2_NAME}.crt
@@ -290,7 +290,7 @@ Run the following commands as a root user or with `sudo` privileges
 
 1. Remove temporary files, set ownership of the remaining files to the `postgres` user, and restrict their access:
 
-   ```
+   ```bash
    $ sudo rm -f ${CA_PATH}/*.csr
    $ sudo chown postgres:postgres -R ${CA_PATH}
    $ sudo chmod 0600 ${CA_PATH}/*
@@ -302,7 +302,7 @@ Run the following commands as a root user or with `sudo` privileges
 
    /etc/systemd/system/pgbackrest.service
 
-   ```
+   ```ini
    [Unit]
    Description=pgBackRest Server
    After=network.target
@@ -323,13 +323,13 @@ Run the following commands as a root user or with `sudo` privileges
 
 1. Make `systemd` aware of the new service:
 
-   ```
+   ```bash
    $ sudo systemctl daemon-reload
    ```
 
 1. Enable `pgBackRest`:
 
-   ```
+   ```bash
    $ sudo systemctl enable --now pgbackrest.service
    ```
 
@@ -341,19 +341,19 @@ Run the following commands on `node1`, `node2`, and `node3`.
 
    **On Debian/Ubuntu**
 
-   ```
+   ```bash
    $ sudo apt install percona-pgbackrest
    ```
 
    **On RHEL/derivatives**
 
-   ```
+   ```bash
    $ sudo yum install percona-pgbackrest
    ```
 
 1. Export environment variables to simplify the config file creation:
 
-   ```
+   ```bash
    $ export NODE_NAME=`hostname -f`
    $ export SRV_NAME="backup"
    $ export CA_PATH="/etc/ssl/certs/pg_ha"
@@ -361,13 +361,13 @@ Run the following commands on `node1`, `node2`, and `node3`.
 
 1. Create the certificates folder:
 
-   ```
+   ```bash
    $ sudo mkdir -p ${CA_PATH}
    ```
 
 1. Copy the `.crt`, `.key` certificate files and the `ca.crt` file from the backup server where they were created to every respective node. Then change the ownership to the `postgres` user and restrict their access. Use the following commands to achieve this:
 
-   ```
+   ```bash
    $ sudo scp ${SRV_NAME}:${CA_PATH}/{$NODE_NAME.crt,$NODE_NAME.key,ca.crt} ${CA_PATH}/
    $ sudo chown postgres:postgres -R ${CA_PATH}
    $ sudo chmod 0600 ${CA_PATH}/*
@@ -375,7 +375,7 @@ Run the following commands on `node1`, `node2`, and `node3`.
 
 1. Make a copy of the configuration file. The path to it can be either `/etc/pgbackrest/pgbackrest.conf` or `/etc/pgbackrest.conf`:
 
-   ```
+   ```bash
    $ sudo cp pgbackrest.conf pgbackrest.conf.orig
    ```
 
@@ -385,7 +385,7 @@ Run the following commands on `node1`, `node2`, and `node3`.
 
    pgbackrest.conf
 
-   ```
+   ```ini
    echo "
    [global]
    repo1-host=${SRV_NAME}
@@ -416,7 +416,7 @@ Run the following commands on `node1`, `node2`, and `node3`.
 
    pgbackrest.conf
 
-   ```
+   ```ini
    echo "
    [global]
    repo1-host=${SRV_NAME}
@@ -447,7 +447,7 @@ Run the following commands on `node1`, `node2`, and `node3`.
 
    /etc/systemd/system/pgbackrest.service
 
-   ```
+   ```ini
    [Unit]
    Description=pgBackRest Server
    After=network.target
@@ -468,20 +468,20 @@ Run the following commands on `node1`, `node2`, and `node3`.
 
 1. Reload `systemd` and start the service:
 
-   ```
+   ```bash
    $ sudo systemctl daemon-reload
    $ sudo systemctl enable --now pgbackrest
    ```
 
    The pgBackRest daemon listens on port `8432` by default:
 
-   ```
+   ```bash
    $ netstat -taunp | grep '8432'
    ```
 
    Sample output
 
-   ```
+   ```text
    Active Internet connections (servers and established)
    Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
    tcp        0      0 0.0.0.0:111             0.0.0.0:*               LISTEN      1/systemd           
@@ -490,7 +490,7 @@ Run the following commands on `node1`, `node2`, and `node3`.
 
 1. If you are using Patroni, change its configuration to use `pgBackRest` for archiving and restoring WAL files. Run this command only on one node, for example, on `node1`:
 
-   ```
+   ```bash
    $ patronictl -c /etc/patroni/patroni.yml edit-config
    ```
 
@@ -504,7 +504,7 @@ The following configuration is an example of PostgreSQL parameters used for pgBa
 
 /etc/patroni/patroni.yml
 
-```
+```yaml
 postgresql:
   parameters:
     archive_command: pgbackrest --stanza=cluster_1 archive-push /var/lib/postgresql/14/main/pg_wal/%f
@@ -517,7 +517,7 @@ postgresql:
 
 1. Reload the changed configurations. Provide the cluster name or the node name for the following command. In our example we use the `cluster_1` cluster name:
 
-   ```
+   ```bash
    $ patronictl -c /etc/patroni/patroni.yml restart cluster_1
    ```
 
@@ -533,28 +533,28 @@ Run the following commands on the **backup server**:
 
 1. Create the stanza. A stanza is the configuration for a PostgreSQL database cluster that defines where it is located, how it will be backed up, archiving options, etc.
 
-   ```
+   ```bash
    $ sudo -iu postgres pgbackrest --stanza=cluster_1 stanza-create
    ```
 
 1. Create a full backup
 
-   ```
+   ```bash
    $ sudo -iu postgres pgbackrest --stanza=cluster_1 --type=full backup
    ```
 
 1. Check backup info
 
-   ```
+   ```bash
    $ sudo -iu postgres pgbackrest --stanza=cluster_1 info
    ```
 
 1. Expire (remove) a backup:
 
-   ```
+   ```bash
    $ sudo -iu postgres pgbackrest --stanza=cluster_1 expire --set=<BACKUP_ID>
    ```
 
 ## Next steps
 
-[Configure HAProxy](https://docs.percona.com/postgresql/14/solutions/ha-haproxy.html)
+[Configure HAProxy](https://docs.percona.com/postgresql/14/solutions/ha-haproxy.md)

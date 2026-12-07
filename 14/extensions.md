@@ -6,9 +6,9 @@ Percona Distribution for PostgreSQL includes a set of extensions that have been 
 
 The set of extensions includes the following:
 
-- [PostgreSQL contrib modules and utilities](https://docs.percona.com/postgresql/14/contrib.html)
-- [Extensions authored by Percona](https://docs.percona.com/postgresql/14/percona-ext.html)
-- [Third-party components](https://docs.percona.com/postgresql/14/third-party.html)
+- [PostgreSQL contrib modules and utilities](https://docs.percona.com/postgresql/14/contrib.md)
+- [Extensions authored by Percona](https://docs.percona.com/postgresql/14/percona-ext.md)
+- [Third-party components](https://docs.percona.com/postgresql/14/third-party.md)
 
 Additionally, see the list of [PostgreSQL software](https://www.percona.com/postgresql/support/) covered by Percona Support.
 

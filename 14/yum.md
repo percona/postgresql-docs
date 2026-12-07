@@ -2,7 +2,7 @@
 
 # Install Percona Distribution for PostgreSQL on Red Hat Enterprise Linux and derivatives
 
-This document describes how to install Percona Distribution for PostgreSQL from Percona repositories on RPM-based distributions such as Red Hat Enterprise Linux and compatible derivatives. [Read more about Percona repositories](https://docs.percona.com/postgresql/14/repo-overview.html).
+This document describes how to install Percona Distribution for PostgreSQL from Percona repositories on RPM-based distributions such as Red Hat Enterprise Linux and compatible derivatives. [Read more about Percona repositories](https://docs.percona.com/postgresql/14/repo-overview.md).
 
 ## Platform specific notes
 
@@ -14,7 +14,7 @@ To install Percona Distribution for PostgreSQL, do the following:
 
 Install the `epel-release` package:
 
-```
+```bash
 $ sudo yum -y install epel-release
 $ sudo yum repolist
 ```
@@ -23,7 +23,7 @@ $ sudo yum repolist
 
 Disable the `postgresql` module:
 
-```
+```bash
 $ sudo dnf module disable postgresql
 ```
 
@@ -33,42 +33,42 @@ You may need to install the `percona-postgresql14-devel` package when working wi
 
 **RHEL8**
 
-```
+```bash
 $ sudo yum --enablerepo=codeready-builder-for-rhel-8-rhui-rpms 
 $ sudo dnf install perl-IPC-Run -y
 ```
 
 **Rocky Linux 8**
 
-```
+```bash
 $ sudo dnf install dnf-plugins-core
 $ sudo dnf config-manager --set-enabled powertools
 ```
 
 **Oracle Linux 8**
 
-```
+```bash
 $ sudo dnf config-manager --set-enabled ol8_codeready_builder 
 $ sudo dnf install perl-IPC-Run -y
 ```
 
 **RHEL9**
 
-```
+```bash
 $ sudo dnf config-manager --set-enabled codeready-builder-for-rhel-9-rhui-rpms
 $ sudo dnf install perl-IPC-Run -y
 ```
 
 If the required packages are not available in RHEL repos, install EPEL:
 
-```
+```bash
 $ sudo dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
 $ sudo dnf install perl-IPC-Run -y
 ```
 
 **Rocky Linux 9**
 
-```
+```bash
 $ sudo dnf install dnf-plugins-core
 $ sudo dnf config-manager --set-enabled crb
 $ sudo dnf install perl-IPC-Run -y
@@ -76,28 +76,28 @@ $ sudo dnf install perl-IPC-Run -y
 
 **Oracle Linux 9**
 
-```
+```bash
 $ sudo dnf config-manager --set-enabled ol9_codeready_builder 
 $ sudo dnf install perl-IPC-Run -y
 ```
 
 **RHEL10**
 
-```
+```bash
 $ sudo dnf config-manager --set-enabled codeready-builder-for-rhel-10-rhui-rpms
 $ sudo dnf install perl-IPC-Run -y
 ```
 
 If the required packages are not available in RHEL repos, install EPEL:
 
-```
+```bash
 $ sudo dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm
 $ sudo dnf install perl-IPC-Run -y
 ```
 
 **Rocky Linux 10**
 
-```
+```bash
 $ sudo dnf install dnf-plugins-core
 $ sudo dnf config-manager --set-enabled crb
 $ sudo dnf install perl-IPC-Run -y
@@ -105,7 +105,7 @@ $ sudo dnf install perl-IPC-Run -y
 
 **Oracle Linux 10**
 
-```
+```bash
 $ sudo dnf config-manager --set-enabled ol10_codeready_builder 
 $ sudo dnf install perl-IPC-Run -y
 ```
@@ -114,7 +114,7 @@ $ sudo dnf install perl-IPC-Run -y
 
 To install Patroni on Red Hat Enterprise Linux 9 and compatible derivatives, enable the `epel` repository
 
-```
+```bash
 $ sudo yum install epel-release
 ```
 
@@ -126,19 +126,19 @@ The following are commands for Red Hat Enterprise Linux 9 and derivatives. For R
 
 **RHEL 9**
 
-```
+```bash
 $ sudo dnf config-manager --set-enabled codeready-builder-for-rhel-9-x86_64-rpms
 ```
 
 **Rocky Linux 9**
 
-```
+```bash
 $ sudo dnf config-manager --set-enabled crb
 ```
 
 **Oracle Linux 9**
 
-```
+```bash
 $ sudo dnf config-manager --set-enabled ol9_codeready_builder
 ```
 
@@ -152,25 +152,25 @@ Run the following commands:
 
 1. Install DNF plugin utilities
 
-   ```
+   ```bash
    $ sudo dnf install dnf-plugins-core
    ```
 
 1. Install the EPEL repository
 
-   ```
+   ```bash
    $ sudo dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
    ```
 
 1. Enable the CodeReady Builder repository to resolve dependency conflicts
 
-   ```
+   ```bash
    $ sudo dnf config-manager --set-enabled codeready-builder-for-rhel-8-rhui-rpms
    ```
 
 1. Disable the default PostgreSQL module
 
-   ```
+   ```bash
    $ sudo dnf module disable postgresql
    ```
 
@@ -180,19 +180,19 @@ Run the following commands:
 
 1. Install DNF plugin utilities
 
-   ```
+   ```bash
    $ sudo dnf install dnf-plugins-core
    ```
 
 1. Install the EPEL repository
 
-   ```
+   ```bash
    $ sudo dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
    ```
 
 1. Enable the CodeReady Builder repository to resolve dependency conflicts
 
-   ```
+   ```bash
    $ sudo dnf config-manager --set-enabled codeready-builder-for-rhel-9-rhui-rpms
    ```
 
@@ -202,31 +202,31 @@ Run the following commands:
 
 1. Install the EPEL repository
 
-   ```
+   ```bash
    $ sudo dnf install -y epel-release
    ```
 
 1. Install DNF plugin utilities
 
-   ```
+   ```bash
    $ sudo dnf install dnf-plugins-core
    ```
 
 1. Enable the CodeReady Builder repository to resolve dependency conflicts
 
-   ```
+   ```bash
    $ sudo dnf config-manager --set-enabled ol8_codeready_builder
    ```
 
 1. (Alternative) Install the latest EPEL release
 
-   ```
+   ```bash
    $ sudo dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
    ```
 
 1. Disable the default PostgreSQL module
 
-   ```
+   ```bash
    $ sudo dnf module disable postgresql
    ```
 
@@ -236,19 +236,19 @@ Run the following commands:
 
 1. Install the EPEL repository
 
-   ```
+   ```bash
    $ sudo dnf install -y epel-release
    ```
 
 1. Install DNF plugin utilities
 
-   ```
+   ```bash
    $ sudo dnf install dnf-plugins-core
    ```
 
 1. Enable the CodeReady Builder repository to resolve dependency conflicts
 
-   ```
+   ```bash
    $ sudo dnf config-manager --set-enabled ol9_codeready_builder
    ```
 
@@ -258,25 +258,25 @@ Run the following commands:
 
 1. Install the EPEL release package
 
-   ```
+   ```bash
    $ sudo dnf install -y epel-release
    ```
 
 1. Install DNF plugin utilities
 
-   ```
+   ```bash
    $ sudo dnf install dnf-plugins-core
    ```
 
 1. Enable the PowerTools repository
 
-   ```
+   ```bash
    $ sudo dnf config-manager --set-enabled powertools
    ```
 
 1. Disable the default PostgreSQL module
 
-   ```
+   ```bash
    $ sudo dnf module disable postgresql
    ```
 
@@ -286,19 +286,19 @@ Run the following commands:
 
 1. Install the EPEL repository
 
-   ```
+   ```bash
    $ sudo dnf install -y epel-release
    ```
 
 1. Install DNF plugin utilities
 
-   ```
+   ```bash
    $ sudo dnf install dnf-plugins-core
    ```
 
 1. Enable the CodeReady Builder repository to resolve dependency conflicts
 
-   ```
+   ```bash
    $ sudo dnf config-manager --set-enabled crb
    ```
 
@@ -310,7 +310,7 @@ Run the following commands:
 
    /etc/yum.repos.d/oracle-linux-ol9.repo
 
-   ```
+   ```text
    [ol9_baseos_latest]
    name=Oracle Linux 9 BaseOS Latest ($basearch)
    baseurl=https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/$basearch/
@@ -335,13 +335,13 @@ Run the following commands:
 
 1. Download the right GPG key for the Oracle Yum Repository:
 
-   ```
+   ```bash
    $ wget https://yum.oracle.com/RPM-GPG-KEY-oracle-ol9 -O /etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
    ```
 
 1. Install `epel` repository
 
-   ```
+   ```bash
    $ sudo yum install epel-release
    ```
 
@@ -351,9 +351,9 @@ Run all the commands in the following sections as root or using the `sudo` comma
 
 ### Install dependencies
 
-Install `curl` for [Telemetry](https://docs.percona.com/postgresql/14/telemetry.html). We use it to better understand the use of our products and improve them.
+Install `curl` for [Telemetry](https://docs.percona.com/postgresql/14/telemetry.md). We use it to better understand the use of our products and improve them.
 
-```
+```bash
 $ sudo yum -y install curl
 ```
 
@@ -361,15 +361,15 @@ $ sudo yum -y install curl
 
 1. Install the `percona-release` repository management tool to subscribe to Percona repositories:
 
-   ```
+   ```bash
    $ sudo yum install https://repo.percona.com/yum/percona-release-latest.noarch.rpm
    ```
 
 1. Enable the repository
 
-Percona provides [two repositories](https://docs.percona.com/postgresql/14/repo-overview.html) for Percona Distribution for PostgreSQL. We recommend enabling the Major release repository to timely receive the latest updates.
+Percona provides [two repositories](https://docs.percona.com/postgresql/14/repo-overview.md) for Percona Distribution for PostgreSQL. We recommend enabling the Major release repository to timely receive the latest updates.
 
-```
+```bash
 $ sudo percona-release setup ppg14
 ```
 
@@ -377,9 +377,9 @@ $ sudo percona-release setup ppg14
 
 **Install using meta-package (deprecated)**
 
-The [meta package](https://docs.percona.com/postgresql/14/repo-overview.html#percona-ppg-server) enables you to install several components of the distribution in one go.
+The [meta package](https://docs.percona.com/postgresql/14/repo-overview.md#percona-ppg-server) enables you to install several components of the distribution in one go.
 
-```
+```bash
 $ sudo yum install percona-ppg-server14
 ```
 
@@ -389,7 +389,7 @@ Run the following commands:
 
 1. Install the PostgreSQL server package:
 
-   ```
+   ```bash
    $ sudo yum install percona-postgresql14-server
    ```
 
@@ -397,25 +397,25 @@ Run the following commands:
 
    Install `pg_repack`:
 
-   ```
+   ```bash
    $ sudo yum install percona-pg_repack14
    ```
 
    Install `pgaudit`:
 
-   ```
+   ```bash
    $ sudo yum install percona-pgaudit14
    ```
 
    Install `pgBackRest`:
 
-   ```
+   ```bash
    $ sudo yum install percona-pgbackrest14
    ```
 
    Install `Patroni`:
 
-   ```
+   ```bash
    $ sudo yum install percona-patroni
    ```
 
@@ -423,43 +423,43 @@ Run the following commands:
 
    Install `pgBouncer`:
 
-   ```
+   ```bash
    $ sudo yum install percona-pgbouncer
    ```
 
    Install `pgAudit-set_user`:
 
-   ```
+   ```bash
    $ sudo yum install percona-pgaudit14_set_user
    ```
 
    Install `pgBadger`:
 
-   ```
+   ```bash
    $ sudo yum install percona-pgbadger
    ```
 
    Install `wal2json`:
 
-   ```
+   ```bash
    $ sudo yum install percona-wal2json14
    ```
 
    Install PostgreSQL contrib extensions:
 
-   ```
+   ```bash
    $ sudo yum install percona-postgresql14-contrib
    ```
 
    Install HAProxy:
 
-   ```
+   ```bash
    $ sudo yum install percona-haproxy
    ```
 
    Install `pg_gather`:
 
-   ```
+   ```bash
    $ sudo yum install percona-pg_gather
    ```
 
@@ -469,29 +469,29 @@ Run the following commands:
 
    1. Install the extension
 
-      ```
+      ```bash
       $ sudo yum install percona-pgpool-II-pg14
       ```
 
    Install `pgvector` package suite:
 
-   ```
+   ```bash
    $ sudo yum install percona-pgvector_14 percona-pgvector_14-debuginfo percona-pgvector_14-debugsource percona-pgvector_14-llvmjit
    ```
 
-   Some extensions require additional setup in order to use them with Percona Distribution for PostgreSQL. For more information, refer to [Enabling extensions](https://docs.percona.com/postgresql/14/enable-extensions.html).
+   Some extensions require additional setup in order to use them with Percona Distribution for PostgreSQL. For more information, refer to [Enabling extensions](https://docs.percona.com/postgresql/14/enable-extensions.md).
 
 ### Start the service
 
 After the installation, the default database storage is not automatically initialized. To complete the installation and start Percona Distribution for PostgreSQL, initialize the database using the following command:
 
-```
+```bash
 $ /usr/pgsql-14/bin/postgresql-14-setup initdb
 ```
 
 Start the PostgreSQL service:
 
-```
+```bash
 $ sudo systemctl start postgresql-14
 ```
 
@@ -499,6 +499,6 @@ Congratulations! Your Percona Distribution for PostgreSQL is up and running.
 
 ## Next steps
 
-[Enable extensions](https://docs.percona.com/postgresql/14/enable-extensions.html)
+[Enable extensions](https://docs.percona.com/postgresql/14/enable-extensions.md)
 
-[Connect to PostgreSQL](https://docs.percona.com/postgresql/14/connect.html)
+[Connect to PostgreSQL](https://docs.percona.com/postgresql/14/connect.md)

@@ -2,7 +2,7 @@
 
 # Percona Distribution for PostgreSQL 14.19 (2025-09-16)
 
-[Installation](https://docs.percona.com/postgresql/14/installing.html)
+[Installation](https://docs.percona.com/postgresql/14/installing.md)
 
 Percona Distribution for PostgreSQL is a solution with the collection of tools from PostgreSQL community that are tested to work together and serve to assist you in deploying and managing PostgreSQL. The aim of Percona Distribution for PostgreSQL is to address the operational issues like High-Availability, Disaster Recovery, Security, Observability, Spatial data handling, Performance and Scalability and others that enterprises are facing.
 
@@ -12,7 +12,7 @@ This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 14.1
 
 ### Tarball updates
 
-The [installation preconditions for tarballs](https://docs.percona.com/postgresql/14/tarball.html) now include an extra step for RHEL, Rocky Linux, or Oracle Linux 10: installing the `acl` package.
+The [installation preconditions for tarballs](https://docs.percona.com/postgresql/14/tarball.md) now include an extra step for RHEL, Rocky Linux, or Oracle Linux 10: installing the `acl` package.
 
 The binary tarballs for x86_64 and ARM64 architectures have been updated in this release. The following libraries and components have new versions:
 
@@ -24,15 +24,15 @@ The binary tarballs for x86_64 and ARM64 architectures have been updated in this
 - PGBACKREST: 2.56.0
 - PATRONI: 4.0.6
 
-See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/14/tarball.html) for the download links.
+See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/14/tarball.md) for the download links.
 
-The [installation preconditions for tarballs](https://docs.percona.com/postgresql/14/tarball.html) now include an extra step for RHEL, Rocky Linux, or Oracle Linux 10: installing the `acl` package.
+The [installation preconditions for tarballs](https://docs.percona.com/postgresql/14/tarball.md) now include an extra step for RHEL, Rocky Linux, or Oracle Linux 10: installing the `acl` package.
 
 ### SBOMs available for download
 
 Percona now provides Software Bill of Materials (SBOMs) to support compliance and security audits. SBOM files are available for tarball builds.
 
-See [Software Bill of Materials (SBOMs)](https://docs.percona.com/postgresql/14/sboms.html) for the full list.
+See [Software Bill of Materials (SBOMs)](https://docs.percona.com/postgresql/14/sboms.md) for the full list.
 
 ### Addressed CVEs
 
@@ -44,7 +44,7 @@ This release includes important security measures that address the following CVE
 
 During an upgrade on RHEL, you may encounter the following error:
 
-```
+```text
 Unknown Error occurred: Transaction test error:
   file /usr/share/postgresql-common/server/postgresql.mk from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
   file /usr/share/postgresql-common/t/040_upgrade.t from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev

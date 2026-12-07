@@ -17,7 +17,7 @@ These versions were part of a release that included known issues affecting stabi
 
 To prevent unintended usage, these repositories were removed from distribution. These versions are not recommended for production use.
 
-For additional details, see the [relevant release notes](https://docs.percona.com/postgresql/14/release-notes/release-notes-v14.20.html).
+For additional details, see the [relevant release notes](https://docs.percona.com/postgresql/14/release-notes/release-notes-v14.20.md).
 
 ## What should you do instead?
 
@@ -27,4 +27,4 @@ Examples:
 
 - Replace `ppg-14.19` with the latest available `ppg-14.x`
 
-For upgrade instructions, see the [minor upgrade guide](https://docs.percona.com/postgresql/14/minor-upgrade.html).
+For upgrade instructions, see the [minor upgrade guide](https://docs.percona.com/postgresql/14/minor-upgrade.md).

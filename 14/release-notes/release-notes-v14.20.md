@@ -2,7 +2,7 @@
 
 # Percona Distribution for PostgreSQL 14.20 (2025-12-04)
 
-[Installation](https://docs.percona.com/postgresql/14/installing.html)
+[Installation](https://docs.percona.com/postgresql/14/installing.md)
 
 Percona Distribution for PostgreSQL is a solution with the collection of tools from PostgreSQL community that are tested to work together and serve to assist you in deploying and managing PostgreSQL. The aim of Percona Distribution for PostgreSQL is to address the operational issues like High-Availability, Disaster Recovery, Security, Observability, Spatial data handling, Performance and Scalability and others that enterprises are facing.
 
@@ -43,9 +43,9 @@ The binary tarballs for x86_64 and ARM64 architectures have been updated in this
 - pgvector: 0.8.1
 - libxml2: 2.12.10
 
-See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/14/tarball.html) for the download links.
+See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/14/tarball.md) for the download links.
 
-The [installation preconditions for tarballs](https://docs.percona.com/postgresql/14/tarball.html) now include an extra step for RHEL, Rocky Linux, or Oracle Linux 10: installing the `acl` package.
+The [installation preconditions for tarballs](https://docs.percona.com/postgresql/14/tarball.md) now include an extra step for RHEL, Rocky Linux, or Oracle Linux 10: installing the `acl` package.
 
 ### Addressed CVEs
 
@@ -57,7 +57,7 @@ This release includes important security measures that address the following CVE
 
 During an upgrade on RHEL, you may encounter the following error:
 
-```
+```text
 Unknown Error occurred: Transaction test error:
   file /usr/share/postgresql-common/server/postgresql.mk from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
   file /usr/share/postgresql-common/t/040_upgrade.t from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev

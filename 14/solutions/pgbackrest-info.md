@@ -32,4 +32,4 @@ Similarly, during the restore process, `pgBackRest` reads the backup data from t
 
 ## Next step
 
-[How components work together](https://docs.percona.com/postgresql/14/solutions/ha-components.html)
+[How components work together](https://docs.percona.com/postgresql/14/solutions/ha-components.md)

@@ -2,7 +2,7 @@
 
 # Percona Distribution for PostgreSQL 14.18 (2025-06-30)
 
-[Installation](https://docs.percona.com/postgresql/14/installing.html)
+[Installation](https://docs.percona.com/postgresql/14/installing.md)
 
 Percona Distribution for PostgreSQL is a solution with the collection of tools from PostgreSQL community that are tested to work together and serve to assist you in deploying and managing PostgreSQL. The aim of Percona Distribution for PostgreSQL is to address the operational issues like High-Availability, Disaster Recovery, Security, Observability, Spatial data handling, Performance and Scalability and others that enterprises are facing.
 
@@ -12,7 +12,7 @@ This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 14.1
 
 ### Updated Major upgrade topic in documentation
 
-The [Upgrading Percona Distribution for PostgreSQL from 13 to 14](https://docs.percona.com/postgresql/14/major-upgrade.html) guide has been updated with revised steps for the [On Debian and Ubuntu using `apt`](https://docs.percona.com/postgresql/14/major-upgrade.html#on-debian-and-ubuntu-using-apt) section, improving clarity and reliability of the upgrade process.
+The [Upgrading Percona Distribution for PostgreSQL from 13 to 14](https://docs.percona.com/postgresql/14/major-upgrade.md) guide has been updated with revised steps for the [On Debian and Ubuntu using `apt`](https://docs.percona.com/postgresql/14/major-upgrade.md#on-debian-and-ubuntu-using-apt) section, improving clarity and reliability of the upgrade process.
 
 ## Supplied third-party extensions
 

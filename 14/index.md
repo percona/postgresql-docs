@@ -8,7 +8,7 @@ Percona Distribution for PostgreSQL includes [PostgreSQL server](https://www.pos
 
 Part of the solution, Percona Operator for PostgreSQL, makes it easy to orchestrate the cluster reliably and repeatably in Kubernetes.
 
-[What’s included in Percona Distribution for PostgreSQL?](https://docs.percona.com/postgresql/14/extensions.html)
+[What’s included in Percona Distribution for PostgreSQL?](https://docs.percona.com/postgresql/14/extensions.md)
 
 ## What’s in it for you?
 
@@ -23,22 +23,22 @@ Part of the solution, Percona Operator for PostgreSQL, makes it easy to orchestr
 
 Get started quickly with the step-by-step installation instructions.
 
-[Quickstart guide](https://docs.percona.com/postgresql/14/quick-start.html)
+[Quickstart guide](https://docs.percona.com/postgresql/14/quick-start.md)
 
 ### Solutions
 
 Check our solutions to build the database infrastructure that meets the requirements of your organization - be it high-availability, disaster recovery or spatial data handling.
 
-[Solutions](https://docs.percona.com/postgresql/14/solutions.html)
+[Solutions](https://docs.percona.com/postgresql/14/solutions.md)
 
 ### Troubleshooting and FAQ
 
 Our comprehensive resources will help you overcome challenges, from everyday issues to specific doubts.
 
-[Troubleshooting](https://docs.percona.com/postgresql/14/troubleshooting.html)
+[Troubleshooting](https://docs.percona.com/postgresql/14/troubleshooting.md)
 
 ### What’s new?
 
 Learn about the releases and changes in the Distribution.
 
-[Release notes](https://docs.percona.com/postgresql/14/release-notes/release-notes-v14.25.html)
+[Release notes](https://docs.percona.com/postgresql/14/release-notes/release-notes-v14.25.md)

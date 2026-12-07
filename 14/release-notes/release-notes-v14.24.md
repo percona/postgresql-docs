@@ -2,7 +2,7 @@
 
 # Percona Distribution for PostgreSQL 14.24 (2026-09-29)
 
-[Installation](https://docs.percona.com/postgresql/14/installing.html)
+[Installation](https://docs.percona.com/postgresql/14/installing.md)
 
 Percona Distribution for PostgreSQL is a solution with the collection of tools from PostgreSQL community that are tested to work together and serve to assist you in deploying and managing PostgreSQL. The aim of Percona Distribution for PostgreSQL is to address the operational issues like High-Availability, Disaster Recovery, Security, Observability, Spatial data handling, Performance and Scalability and others that enterprises are facing.
 
@@ -16,13 +16,13 @@ This release continues to deliver Percona’s open source value-add components f
 
 Note
 
-To upgrade from earlier versions (e.g. Percona Distribution for PostgreSQL 13.x), follow the steps in [Upgrading Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/14/major-upgrade.html).
+To upgrade from earlier versions (e.g. Percona Distribution for PostgreSQL 13.x), follow the steps in [Upgrading Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/14/major-upgrade.md).
 
 ### Removed dependency on percona-telemetry-agent
 
 The hard depencency on `percona-pg-telemetry`, which has been a stub since 1.2.0, has been replaced by a weak one and additionally the `percona-pg-telemetry`package no longer installs the telemertry agent (`percona-telemetry-agent`).
 
-See [Telemetry Agent dependencies and removal considerations](https://docs.percona.com/postgresql/14/telemetry.html#telemetry-agent-dependencies-and-removal-considerations) for details.
+See [Telemetry Agent dependencies and removal considerations](https://docs.percona.com/postgresql/14/telemetry.md#telemetry-agent-dependencies-and-removal-considerations) for details.
 
 ### Tarball updates
 
@@ -37,7 +37,7 @@ The binary tarballs for x86_64 and ARM64 architectures have been updated in this
 - postgis: 3.5.7
 - postgres-common: 293
 
-See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/14/tarball.html) for the download links.
+See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/14/tarball.md) for the download links.
 
 ### Addressed CVEs
 
@@ -80,7 +80,7 @@ For more details, see the [PostgreSQL 14.24 release notes](https://www.postgresq
 
 During an upgrade on RHEL, you may encounter the following error:
 
-```
+```text
 Unknown Error occurred: Transaction test error:
   file /usr/share/postgresql-common/server/postgresql.mk from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
   file /usr/share/postgresql-common/t/040_upgrade.t from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev

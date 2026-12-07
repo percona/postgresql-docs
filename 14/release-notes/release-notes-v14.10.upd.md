@@ -2,7 +2,7 @@
 
 # Percona Distribution for PostgreSQL 14.10 Update (2024-01-19)
 
-[Installation](https://docs.percona.com/postgresql/14/installing.html)
+[Installation](https://docs.percona.com/postgresql/14/installing.md)
 
 Percona Distribution for PostgreSQL is a solution with the collection of tools from PostgreSQL community that are tested to work together and serve to assist you in deploying and managing PostgreSQL. The aim of Percona Distribution for PostgreSQL is to address the operational issues like High-Availability, Disaster Recovery, Security, Observability, Spatial data handling, Performance and Scalability and others that enterprises are facing.
 

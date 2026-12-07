@@ -2,7 +2,7 @@
 
 # Initial setup for high availability
 
-This guide provides instructions on how to set up a highly available PostgreSQL cluster with Patroni. This guide relies on the provided [architecture](https://docs.percona.com/postgresql/14/solutions/ha-architecture.html) for high-availability.
+This guide provides instructions on how to set up a highly available PostgreSQL cluster with Patroni. This guide relies on the provided [architecture](https://docs.percona.com/postgresql/14/solutions/ha-architecture.md) for high-availability.
 
 ## Considerations
 
@@ -36,13 +36,13 @@ Run the following commands on each node.
 
 1. Set the hostname for nodes. Change the node name to `node1`, `node2`, `node3`, `HAProxy1`, `HAProxy2` and `backup`, respectively:
 
-   ```
+   ```bash
    $ sudo hostnamectl set-hostname node1
    ```
 
 1. Modify the `/etc/hosts` file of each node to include the hostnames and IP addresses of the remaining nodes. Add the following at the end of the `/etc/hosts` file on all nodes:
 
-   ```
+   ```text
    # Cluster IP and names
 
    10.104.0.7 node1    
@@ -66,26 +66,26 @@ Run the following commands on each node as the root user or with `sudo` privileg
 
    1. Install the `curl` download utility if it’s not installed already:
 
-      ```
+      ```bash
       $ sudo apt update
       $ sudo apt install curl
       ```
 
    1. Download the `percona-release` repository package:
 
-      ```
+      ```bash
       $ curl -O https://repo.percona.com/apt/percona-release_latest.generic_all.deb
       ```
 
    1. Install the downloaded repository package and its dependencies using `apt`:
 
-      ```
+      ```bash
       $ sudo apt install gnupg2 lsb-release ./percona-release_latest.generic_all.deb
       ```
 
    1. Refresh the local cache to update the package information:
 
-      ```
+      ```bash
       $ sudo apt update
       ```
 
@@ -93,16 +93,16 @@ Run the following commands on each node as the root user or with `sudo` privileg
 
    Run the following command as the `root` user or with `sudo` privileges:
 
-   ```
+   ```bash
    $ sudo yum install -y https://repo.percona.com/yum/percona-release-latest.noarch.rpm
    ```
 
 1. Enable the repository:
 
-   ```
+   ```bash
    $ sudo percona-release setup ppg14
    ```
 
 ## Next steps
 
-[Set up etcd](https://docs.percona.com/postgresql/14/solutions/ha-etcd-config.html)
+[Set up etcd](https://docs.percona.com/postgresql/14/solutions/ha-etcd-config.md)

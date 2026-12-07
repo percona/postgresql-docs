@@ -32,7 +32,7 @@ The Docker image of Percona Distribution for PostgreSQL includes the following c
 
 1. Start a Percona Distribution for PostgreSQL container as follows:
 
-   ```
+   ```bash
    $ docker run --name container-name -e POSTGRES_PASSWORD=secret -d percona/percona-distribution-postgresql:14.25
    ```
 
@@ -48,19 +48,19 @@ The Docker image of Percona Distribution for PostgreSQL includes the following c
 
    1. Export the password to the environment file:
 
-      ```
+      ```bash
       $ echo "POSTGRES_PASSWORD=secret" > .my-pg.env
       ```
 
    1. Start the container:
 
-      ```
+      ```bash
       $ docker run --name container-name --env-file ./.my-pg.env -d percona/percona-distribution-postgresql:14.25
       ```
 
 1. Connect to the container’s interactive terminal:
 
-   ```
+   ```bash
    $ docker exec -it container-name bash
    ```
 
@@ -70,7 +70,7 @@ The Docker image of Percona Distribution for PostgreSQL includes the following c
 
 This image exposes the standard PostgreSQL port (`5432`), so container linking makes the instance available to other containers. Start other containers like this in order to link it to the Percona Distribution for PostgreSQL container:
 
-```
+```bash
 $ docker run --name app-container-name --network container:container-name -d app-that-uses-postgresql
 ```
 
@@ -84,7 +84,7 @@ where:
 
 The following command starts another container instance and runs the `psql` command line client against your original container, allowing you to execute SQL statements against your database:
 
-```
+```bash
 $ docker run -it --network container:db-container-name --name container-name percona/percona-distribution-postgresql:14.25 psql -h address -U postgres
 ```
 
@@ -102,19 +102,19 @@ To enable the `pg_stat_monitor` extension after launching the container, do the 
 - connect to the server,
 - select the desired database and enable the `pg_stat_monitor` view for that database:
 
-```
+```sql
 create extension pg_stat_monitor;
 ```
 
 - to ensure that everything is set up correctly, run:
 
-```
+```sql
 \d pg_stat_monitor;
 ```
 
 Output
 
-```
+```text
                          View "public.pg_stat_monitor"
       Column        |           Type           | Collation | Nullable | Default
 ---------------------+--------------------------+-----------+----------+---------
