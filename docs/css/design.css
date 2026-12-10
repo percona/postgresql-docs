@@ -139,6 +139,19 @@
     /* Code */
     --md-code-bg-color: var(--stone50);
     --md-code-bg-color: var(--stone800);
+    --md-code-fg-color: var(--md-typeset-color);
+    --md-code-hl-number-color: #EE988E;
+    --md-code-hl-special-color: #F591B2;
+    --md-code-hl-function-color: #D899E3;
+    --md-code-hl-constant-color: #B2A6EA;
+    --md-code-hl-keyword-color: #91B0E9;
+    --md-code-hl-string-color: #35C77E;
+    --md-code-hl-name-color: var(--md-code-fg-color);
+    --md-code-hl-operator-color: var(--md-default-fg-color--light);
+    --md-code-hl-punctuation-color: var(--md-default-fg-color--light);
+    --md-code-hl-comment-color: var(--md-default-fg-color--light);
+    --md-code-hl-generic-color: var(--md-default-fg-color--light);
+    --md-code-hl-variable-color: var(--md-default-fg-color--light);
 
     /* Tables */
     --md-typeset-table-color: hsla(var(--md-hue),0%,100%,0.25)
