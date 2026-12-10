@@ -6,14 +6,14 @@ Summary
 
 - Overview
 - Architecture
-- [Deployment](https://docs.percona.com/postgresql/18/solutions/dr-pgbackrest-setup.html)
-- [Testing](https://docs.percona.com/postgresql/18/solutions/dr-pgbackrest-setup.html#testing-backup-and-restore-with-pgbackrest)
+- [Deployment](https://docs.percona.com/postgresql/18/solutions/dr-pgbackrest-setup.md)
+- [Testing](https://docs.percona.com/postgresql/18/solutions/dr-pgbackrest-setup.md#testing-backup-and-restore-with-pgbackrest)
 
 ## Overview
 
 A Disaster Recovery (DR) solution ensures that a system can be quickly restored to a normal operational state if something unexpected happens. When operating a database, you would back up the data as frequently as possible and have a mechanism to restore that data when needed. Disaster Recovery is often mistaken for high availability (HA), but they are two different concepts altogether:
 
-- High availability ensures guaranteed service levels at all times. This solution involves configuring one or more standby systems to an active database, and the ability to switch seamlessly to that standby when the primary database becomes unavailable, for example, during a power outage or a server crash. To learn more about high-availability solutions with Percona Distribution for PostgreSQL, refer to [High Availability in PostgreSQL with Patroni](https://docs.percona.com/postgresql/18/solutions/high-availability.html).
+- High availability ensures guaranteed service levels at all times. This solution involves configuring one or more standby systems to an active database, and the ability to switch seamlessly to that standby when the primary database becomes unavailable, for example, during a power outage or a server crash. To learn more about high-availability solutions with Percona Distribution for PostgreSQL, refer to [High Availability in PostgreSQL with Patroni](https://docs.percona.com/postgresql/18/solutions/high-availability.md).
 - Disaster Recovery protects the database instance against accidental or malicious data loss or data corruption. Disaster recovery can be achieved by using either the options provided by PostgreSQL, or external extensions.
 
 **PostgreSQL disaster recovery options**
@@ -46,7 +46,7 @@ This backup tool is provided by PostgreSQL. It is used to back up data when the 
 
 To achieve a production grade PostgreSQL disaster recovery solution, you need something that can take full or incremental database backups from a running instance, and restore from those backups at any point in time. Percona Distribution for PostgreSQL is supplied with [pgBackRest](#pgbackrest): a reliable, open-source backup and recovery solution for PostgreSQL.
 
-This document focuses on the Disaster recovery solution in Percona Distribution for PostgreSQL. The [Deploying backup and disaster recovery solution in Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/18/solutions/dr-pgbackrest-setup.html) tutorial provides guidelines of how to set up and test this solution.
+This document focuses on the Disaster recovery solution in Percona Distribution for PostgreSQL. The [Deploying backup and disaster recovery solution in Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/18/solutions/dr-pgbackrest-setup.md) tutorial provides guidelines of how to set up and test this solution.
 
 ### pgBackRest
 
@@ -66,7 +66,7 @@ Finally, `pgBackRest` also supports restoring PostgreSQL databases to a differen
 
 ## Setup overview
 
-This section describes the architecture of the backup and disaster recovery solution. For the configuration steps, refer to the [Deploying backup and disaster recovery solution in Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/18/solutions/dr-pgbackrest-setup.html).
+This section describes the architecture of the backup and disaster recovery solution. For the configuration steps, refer to the [Deploying backup and disaster recovery solution in Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/18/solutions/dr-pgbackrest-setup.md).
 
 ### System architecture
 
@@ -77,6 +77,8 @@ Important
 Passwordless SSH may not be an ideal solution for your environment. In this case, consider using other methods, for example, [TLS with client certificates](https://pgbackrest.org/user-guide-rhel.html#repo-host/config) .
 
 The following diagram illustrates the architecture layout:
+
+*Image: pgBackRest implementation architecture*
 
 #### Components:
 
@@ -92,4 +94,4 @@ For simplicity, we use a single-node PostgreSQL instance as the primary database
 
 ### Deployment
 
-Refer to the [Deploying backup and disaster recovery solution in Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/18/solutions/dr-pgbackrest-setup.html) tutorial.
+Refer to the [Deploying backup and disaster recovery solution in Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/18/solutions/dr-pgbackrest-setup.md) tutorial.

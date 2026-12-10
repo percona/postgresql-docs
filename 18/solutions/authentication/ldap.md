@@ -12,7 +12,7 @@ Follow these steps to set up LDAP authentication for your PostgreSQL database.
 
 1. Add in the `pg_hba.conf` file (usually located in `/data/db/...`) the `ldap` authentication method. For example:
 
-   ```
+   ```ini
    host all all 192.168.1.0/24 ldap ldapserver=ldap.example.com ldapport=389 ldapbinddn="cn=admin,dc=example,dc=com" ldapbindpasswd="password"
    ```
 

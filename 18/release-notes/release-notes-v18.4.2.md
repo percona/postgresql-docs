@@ -18,7 +18,7 @@ Warning
 
 Percona Server for PostgreSQL 18.4.2 and `pg_tde` 2.2.1 are only supported together. Combining either with an earlier version of the other is not supported.
 
-To upgrade from an earlier version of Percona Distribution for PostgreSQL, follow the steps in [Upgrading Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/18/major-upgrade.html).
+To upgrade from an earlier version of Percona Distribution for PostgreSQL, follow the steps in [Upgrading Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/18/major-upgrade.md).
 
 ### Docker image updates
 
@@ -30,7 +30,7 @@ Docker images have been rebuilt to address high-severity CVEs where fixes were a
 
 During an upgrade on RHEL, you may encounter the following error:
 
-```
+```bash
 Unknown Error occurred: Transaction test error:
   file /usr/share/postgresql-common/server/postgresql.mk from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
   file /usr/share/postgresql-common/t/040_upgrade.t from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev

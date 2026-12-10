@@ -1,90 +1,90 @@
-# Percona Distribution for PostgreSQL
+# Percona Distribution for PostgreSQL 18
 
-> Documentation
+> Percona Distribution for PostgreSQL 18, a tested suite of PostgreSQL with open source extensions for high availability, backups, security and monitoring, with installation, upgrade and operations guides
 
 Each page below is also available as markdown. For the documentation of all Percona products, see https://docs.percona.com/llms.txt.
 
 ## Overview
 
-- [Home](https://docs.percona.com/postgresql/18/index.md)
-- [Percona Server for PostgreSQL](https://docs.percona.com/postgresql/18/postgresql-server.md)
-- [Get help from Percona](https://docs.percona.com/postgresql/18/get-help.md)
-- [Quickstart guide](https://docs.percona.com/postgresql/18/quick-start.md)
-- [FAQ](https://docs.percona.com/postgresql/18/faq.md)
-- [Troubleshooting guide](https://docs.percona.com/postgresql/18/troubleshooting.md)
-- [Uninstall](https://docs.percona.com/postgresql/18/uninstalling.md)
-- [Legal Notice](https://docs.percona.com/postgresql/18/legal-notice.md)
+- [Home](https://docs.percona.com/postgresql/18/index.md): Percona Distribution for PostgreSQL is a suite of open source software, tools and services required to deploy and maintain a reliable production cluster for PostgreSQL.
+- [Percona Server for PostgreSQL](https://docs.percona.com/postgresql/18/postgresql-server.md): Percona Server for PostgreSQL is a binary-compatible, open source drop-in replacement for PostgreSQL 18. It functions identically to upstream PostgreSQL, allowing you to migrate seamlessly between…
+- [Get help from Percona](https://docs.percona.com/postgresql/18/get-help.md): Our documentation guides are packed with information, but they can’t cover everything you need to know about Percona Distribution for PostgreSQL. They also won’t cover every scenario you might come…
+- [Quickstart guide](https://docs.percona.com/postgresql/18/quick-start.md): This guide shows how to install and start Percona Distribution for PostgreSQL on Debian- and RHEL-based Linux systems. After completing this guide, you will have:
+- [FAQ](https://docs.percona.com/postgresql/18/faq.md): This FAQ answers common questions about using Percona Server for PostgreSQL 18.
+- [Troubleshooting guide](https://docs.percona.com/postgresql/18/troubleshooting.md): This guide helps you identify and resolve common issues when installing, configuring, or running Percona Server for PostgreSQL 18.
+- [Uninstall](https://docs.percona.com/postgresql/18/uninstalling.md): To uninstall Percona Distribution for PostgreSQL, remove all the installed packages and data / configuration files.
+- [Legal Notice](https://docs.percona.com/postgresql/18/legal-notice.md): You are interacting with an AI-powered chatbot that provides automated responses for general information about our IT services and software. Responses may be inaccurate or incomplete and do not…
 
 ## Get started
 
-- [Overview](https://docs.percona.com/postgresql/18/installing.md)
-- [Via apt](https://docs.percona.com/postgresql/18/apt.md)
-- [Via yum](https://docs.percona.com/postgresql/18/yum.md)
-- [From tarballs](https://docs.percona.com/postgresql/18/tarball.md)
-- [Overview](https://docs.percona.com/postgresql/18/docker/docker.md)
-- [Upgrade in Docker](https://docs.percona.com/postgresql/18/docker/docker-upgrade.md)
-- [Enable pg_tde for securing data at rest](https://docs.percona.com/postgresql/18/docker/docker-enable-pg-tde.md)
-- [Enable stat-monitor for performance statistics](https://docs.percona.com/postgresql/18/docker/docker-enable-pg-stat-monitor.md)
-- [Enable Percona Distribution for PostgreSQL components](https://docs.percona.com/postgresql/18/enable-extensions.md)
-- [Repositories overview](https://docs.percona.com/postgresql/18/repo-overview.md)
-- [Software Bill of Materials (SBOMs)](https://docs.percona.com/postgresql/18/sboms.md)
-- [2. Connect to PostgreSQL](https://docs.percona.com/postgresql/18/connect.md)
-- [3. Manipulate data in PostgreSQL](https://docs.percona.com/postgresql/18/crud.md)
-- [4. What's next](https://docs.percona.com/postgresql/18/whats-next.md)
+- [1. Install: Overview](https://docs.percona.com/postgresql/18/installing.md): Percona Distribution for PostgreSQL packages PostgreSQL together with a curated set of open source extensions and tools that are tested to work together reliably.
+- [1. Install: Via apt](https://docs.percona.com/postgresql/18/apt.md): This document describes how to install Percona Server for PostgreSQL from Percona repositories on DEB-based distributions such as Debian and Ubuntu. Read more about Percona repositories.
+- [1. Install: Via yum](https://docs.percona.com/postgresql/18/yum.md): This document describes how to install Percona Distribution for PostgreSQL from Percona repositories on RPM-based distributions such as Red Hat Enterprise Linux and compatible derivatives. Read more…
+- [1. Install: From tarballs](https://docs.percona.com/postgresql/18/tarball.md): You can download the tarballs using the links below.
+- [1. Install: Run in Docker: Overview](https://docs.percona.com/postgresql/18/docker/docker.md): Docker images of Percona Distribution for PostgreSQL are hosted publicly on Docker Hub.
+- [1. Install: Run in Docker: Upgrade in Docker](https://docs.percona.com/postgresql/18/docker/docker-upgrade.md): To upgrade Percona Distribution for PostgreSQL in Docker to a new major version, use the dedicated percona/percona-distribution-postgresql-upgrade image. It bundles the server binaries for several…
+- [1. Install: Run in Docker: Enable pg_tde for securing data at rest](https://docs.percona.com/postgresql/18/docker/docker-enable-pg-tde.md): Percona Distribution for PostgreSQL Docker image includes the pg_tde extension to provide data encryption.
+- [1. Install: Run in Docker: Enable stat-monitor for performance statistics](https://docs.percona.com/postgresql/18/docker/docker-enable-pg-stat-monitor.md): pg_stat_monitor is a query performance monitoring tool for PostgreSQL which aggregates collected performance statistics.
+- [Enable Percona Distribution for PostgreSQL components](https://docs.percona.com/postgresql/18/enable-extensions.md): Some components require additional configuration before using them with Percona Distribution for PostgreSQL. This sections provides configuration instructions per component.
+- [Repositories overview](https://docs.percona.com/postgresql/18/repo-overview.md): Percona provides two repositories for Percona Distribution for PostgreSQL.
+- [Software Bill of Materials (SBOMs)](https://docs.percona.com/postgresql/18/sboms.md): Percona provides Software Bill of Materials (SBOMs), these files can help with compliance and security audits.
+- [2. Connect to PostgreSQL](https://docs.percona.com/postgresql/18/connect.md): With PostgreSQL server up and running, let’s connect to it.
+- [3. Manipulate data in PostgreSQL](https://docs.percona.com/postgresql/18/crud.md): On the previous step, you have connected to PostgreSQL as the superuser postgres. Now, let’s insert some sample data and operate with it in PostgreSQL.
+- [4. What's next](https://docs.percona.com/postgresql/18/whats-next.md): You’ve just had your first hands-on experience with PostgreSQL! That’s a great start.
 
 ## Extensions
 
-- [Extensions](https://docs.percona.com/postgresql/18/extensions.md)
-- [PostgreSQL contrib modules and utilities](https://docs.percona.com/postgresql/18/contrib.md)
-- [Percona-authored extensions](https://docs.percona.com/postgresql/18/percona-ext.md)
-- [Third-party components](https://docs.percona.com/postgresql/18/third-party.md)
+- [Extensions](https://docs.percona.com/postgresql/18/extensions.md): Percona Distribution for PostgreSQL is not only Percona Server for PostgreSQL. It also includes extensions - the add-ons that enhance the functionality of PostgreSQL database. By installing these…
+- [PostgreSQL contrib modules and utilities](https://docs.percona.com/postgresql/18/contrib.md): This list mirrors PostgreSQL contrib modules shipped with Percona Distribution for PostgreSQL.
+- [Percona-authored extensions](https://docs.percona.com/postgresql/18/percona-ext.md): Percona-authored extensions provide additional capabilities that go beyond upstream PostgreSQL, enabling advanced observability and data-at-rest encryption. These extensions are developed and…
+- [Third-party components](https://docs.percona.com/postgresql/18/third-party.md): Percona Distribution for PostgreSQL is supplied with the set of third-party open source components and tools that provide additional functionality such as high-availability or disaster recovery…
 
 ## Solutions
 
-- [Overview](https://docs.percona.com/postgresql/18/solutions.md)
-- [Overview](https://docs.percona.com/postgresql/18/solutions/high-availability.md)
-- [Measuring high availability](https://docs.percona.com/postgresql/18/solutions/ha-measure.md)
-- [Architecture](https://docs.percona.com/postgresql/18/solutions/ha-architecture.md)
-- [ETCD](https://docs.percona.com/postgresql/18/solutions/etcd-info.md)
-- [Patroni](https://docs.percona.com/postgresql/18/solutions/patroni-info.md)
-- [HAProxy](https://docs.percona.com/postgresql/18/solutions/haproxy-info.md)
-- [pgBackRest](https://docs.percona.com/postgresql/18/solutions/pgbackrest-info.md)
-- [How components work together](https://docs.percona.com/postgresql/18/solutions/ha-components.md)
-- [Initial setup](https://docs.percona.com/postgresql/18/solutions/ha-init-setup.md)
-- [etcd setup](https://docs.percona.com/postgresql/18/solutions/ha-etcd-config.md)
-- [Patroni setup](https://docs.percona.com/postgresql/18/solutions/ha-patroni.md)
-- [pgBackRest setup](https://docs.percona.com/postgresql/18/solutions/pgbackrest.md)
-- [HAProxy setup](https://docs.percona.com/postgresql/18/solutions/ha-haproxy.md)
-- [Testing the Patroni PostgreSQL Cluster](https://docs.percona.com/postgresql/18/solutions/ha-test.md)
-- [Overview](https://docs.percona.com/postgresql/18/solutions/backup-recovery.md)
-- [Deploying backup and disaster recovery solution in Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/18/solutions/dr-pgbackrest-setup.md)
-- [Overview](https://docs.percona.com/postgresql/18/solutions/postgis.md)
-- [Deployment](https://docs.percona.com/postgresql/18/solutions/postgis-deploy.md)
-- [Query spatial data](https://docs.percona.com/postgresql/18/solutions/postgis-testing.md)
-- [Upgrade spatial database](https://docs.percona.com/postgresql/18/solutions/postgis-upgrade.md)
-- [Overview](https://docs.percona.com/postgresql/18/solutions/authentication/overview.md)
-- [OIDC authentication](https://docs.percona.com/postgresql/18/solutions/authentication/oidc.md)
-- [LDAP authentication](https://docs.percona.com/postgresql/18/solutions/authentication/ldap.md)
+- [Overview](https://docs.percona.com/postgresql/18/solutions.md): Find the right solution to help you achieve your organization’s goals, such as high availability, backup and disaster recovery, spatial data handling, authentication, and data-at-rest encryption.
+- [High availability: Overview](https://docs.percona.com/postgresql/18/solutions/high-availability.md): Whether you are a small startup or a big enterprise, downtime of your services may cause severe consequences, such as loss of customers, impact on your reputation, and penalties for not meeting the…
+- [Measuring high availability](https://docs.percona.com/postgresql/18/solutions/ha-measure.md): The need for high availability is determined by the business requirements, potential risks, and operational limitations. For example, the more components you add to your infrastructure, the more…
+- [High availability: Architecture](https://docs.percona.com/postgresql/18/solutions/ha-architecture.md): In the overview of high availability, we discussed the required components to achieve high-availability.
+- [High availability: Components: ETCD](https://docs.percona.com/postgresql/18/solutions/etcd-info.md): etcd is one of the key components in high availability architecture, therefore, it’s important to understand it.
+- [High availability: Components: Patroni](https://docs.percona.com/postgresql/18/solutions/patroni-info.md): Patroni is an open-source tool designed to manage and automate the high availability (HA) of PostgreSQL clusters. It ensures that your PostgreSQL database remains available even in the event of…
+- [High availability: Components: HAProxy](https://docs.percona.com/postgresql/18/solutions/haproxy-info.md): HAProxy (High Availability Proxy) is a powerful, open-source load balancer and proxy server used to improve the performance and reliability of web services by distributing network traffic across…
+- [High availability: Components: pgBackRest](https://docs.percona.com/postgresql/18/solutions/pgbackrest-info.md): pgBackRest is an advanced backup and restore tool designed specifically for PostgreSQL databases. pgBackRest emphasizes simplicity, speed, and scalability. Its architecture is focused on minimizing…
+- [How components work together](https://docs.percona.com/postgresql/18/solutions/ha-components.md): This document explains how components of the proposed high-availability architecture work together.
+- [High availability: Deployment: Initial setup](https://docs.percona.com/postgresql/18/solutions/ha-init-setup.md): This guide provides instructions on how to set up a highly available PostgreSQL cluster with Patroni. This guide relies on the provided architecture for high-availability.
+- [High availability: Deployment: etcd setup](https://docs.percona.com/postgresql/18/solutions/ha-etcd-config.md): In our solutions, we use etcd distributed configuration store. Refresh your knowledge about etcd.
+- [High availability: Deployment: Patroni setup](https://docs.percona.com/postgresql/18/solutions/ha-patroni.md): Run the following commands as root or with sudo privileges on node1, node2 and node3.
+- [pgBackRest setup](https://docs.percona.com/postgresql/18/solutions/pgbackrest.md): pgBackRest is a tool used to perform PostgreSQL database backups, archiving, restoration, and point-in-time recovery.
+- [High availability: Deployment: HAProxy setup](https://docs.percona.com/postgresql/18/solutions/ha-haproxy.md): HAproxy is the connection router and acts as a single point of entry to your PostgreSQL cluster for client applications. Additionally, HAProxy provides load-balancing for read-only connections.
+- [Testing the Patroni PostgreSQL Cluster](https://docs.percona.com/postgresql/18/solutions/ha-test.md): This document covers the following scenarios to test the PostgreSQL cluster:
+- [Backup and disaster recovery: Overview](https://docs.percona.com/postgresql/18/solutions/backup-recovery.md): A Disaster Recovery (DR) solution ensures that a system can be quickly restored to a normal operational state if something unexpected happens.
+- [Deploying backup and disaster recovery solution in Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/18/solutions/dr-pgbackrest-setup.md): This document provides instructions of how to set up and test the backup and disaster recovery solution in Percona Distribution for PostgreSQL with pgBackRest. For technical overview and architecture…
+- [Spatial data handling: Overview](https://docs.percona.com/postgresql/18/solutions/postgis.md): Organizations dealing with spatial data need to store it somewhere and manipulate it. PostGIS is the open source extension for PostgreSQL that allows doing just that. It adds support for storing the…
+- [Spatial data handling: Deployment](https://docs.percona.com/postgresql/18/solutions/postgis-deploy.md): The following document provides guidelines how to install PostGIS and how to run the basic queries.
+- [Spatial data handling: Query spatial data](https://docs.percona.com/postgresql/18/solutions/postgis-testing.md): After you installed and set up PostGIS, let’s find answers to the following questions by querying the database:
+- [Spatial data handling: Upgrade spatial database](https://docs.percona.com/postgresql/18/solutions/postgis-upgrade.md): When using PostgreSQL and PostGIS for some time, you may eventually come to the decision to upgrade your spatial database. There can be different reasons for that: to receive improvements and/or bug…
+- [Authentication: Overview](https://docs.percona.com/postgresql/18/solutions/authentication/overview.md): Centralized authentication allows you to manage database access using external identity systems instead of local PostgreSQL users.
+- [Authentication: OIDC authentication](https://docs.percona.com/postgresql/18/solutions/authentication/oidc.md): OpenID Connect (or OIDC) authentication allows you to authenticate using tokens issued by an external identity provider. Instead of managing database passwords, you can delegate authentication to…
+- [Authentication: LDAP authentication](https://docs.percona.com/postgresql/18/solutions/authentication/ldap.md): Percona’s PostgreSQL allows you to use LDAP, which uses a central authentication server for storing usernames, passwords and their resource permissions.
 
 ## Upgrade
 
-- [Major upgrade](https://docs.percona.com/postgresql/18/major-upgrade.md)
-- [Minor Upgrade of Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/18/minor-upgrade.md)
-- [Migrate from PostgreSQL to Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/18/migration.md)
-
-## Release notes
-
-- [Release notes index](https://docs.percona.com/postgresql/18/release-notes/release-notes.md)
-- [18.7.1 (2026-11-13)](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.7.1.md)
-- [18.6.1 (2026-09-29)](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.6.1.md)
-- [18.4.2 (2026-07-06)](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.4.2.md)
-- [18.4.1 (2026-05-20)](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.4.1.md)
-- [18.3.1 (2026-03-02)](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.3.1.md)
-- [18.1.1 (2025-11-28)](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.1.1.md)
+- [Major upgrade](https://docs.percona.com/postgresql/18/major-upgrade.md): This document describes the in-place upgrade of Percona Distribution for PostgreSQL using the pg_upgrade tool.
+- [Minor Upgrade of Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/18/minor-upgrade.md): Minor releases of PostgreSQL include bug fixes and feature enhancements. We recommend that you keep your Percona Distribution for PostgreSQL updated to the latest minor version.
+- [Migrate from PostgreSQL to Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/18/migration.md): Percona Distribution for PostgreSQL includes the PostgreSQL database and additional extensions that have been selected to cover the needs of the enterprise and are guaranteed to work together.…
 
 ## Reference
 
-- [Licensing](https://docs.percona.com/postgresql/18/licensing.md)
-- [Versioning](https://docs.percona.com/postgresql/18/versioning.md)
-- [Trademark policy](https://docs.percona.com/postgresql/18/trademark-policy.md)
+- [Licensing](https://docs.percona.com/postgresql/18/licensing.md): Percona Distribution for PostgreSQL is licensed under the PostgreSQL license and licenses of all components included in the Distribution.
+- [Versioning](https://docs.percona.com/postgresql/18/versioning.md): Starting with PostgreSQL 18, Percona uses the following format:
+- [Trademark policy](https://docs.percona.com/postgresql/18/trademark-policy.md): This Trademark Policy is to ensure that users of Percona-branded products or services know that what they receive has really been developed, approved, tested and maintained by Percona. Trademarks…
+
+## Optional
+
+- [Release notes: Release notes index](https://docs.percona.com/postgresql/18/release-notes/release-notes.md): This page lists all release notes for Percona Server for PostgreSQL 18, organized by year and version. Use it to track new features, fixes, and updates across major and minor versions.
+- [Release notes: 18.7.1 ({{date.18_7_1}})](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.7.1.md)
+- [Release notes: 18.6.1 ({{date.18_6_1}})](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.6.1.md)
+- [Release notes: 18.4.2 ({{date.18_4_2}})](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.4.2.md)
+- [Release notes: 18.4.1 ({{date.18_4_1}})](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.4.1.md)
+- [Release notes: 18.3.1 ({{date.18_3_1}})](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.3.1.md)
+- [Release notes: 2025: 18.1.1 ({{date.18_1_1}})](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.1.1.md)
 

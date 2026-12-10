@@ -20,6 +20,6 @@ An open-source extension designed to enhance PostgreSQL security by encrypting d
 
 ## pg_oidc_validator
 
-An OAuth validator library for PostgreSQL 18 that validates OpenID Connect (OIDC) JWT access tokens. It integrates with PostgreSQL’s OAuth framework to verify tokens issued by compliant OIDC providers.
+An OAuth validator library for PostgreSQL 18 and later that validates OpenID Connect (OIDC) JWT access tokens. It integrates with PostgreSQL’s OAuth framework to verify tokens issued by compliant OIDC providers.
 
 [Check the pg_oidc_validator GitHub repository](https://github.com/Percona-Lab/pg_oidc_validator)

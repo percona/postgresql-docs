@@ -10,22 +10,22 @@ Explore the available solutions below:
 
 Check out how you can ensure continuous access to your database.
 
-[High availability](https://docs.percona.com/postgresql/18/solutions/high-availability.html)
+[High availability](https://docs.percona.com/postgresql/18/solutions/high-availability.md)
 
 ### Backup and disaster recovery
 
 Protect your database against accidental or malicious data loss or data corruption.
 
-[Backup and disaster recovery](https://docs.percona.com/postgresql/18/solutions/backup-recovery.html)
+[Backup and disaster recovery](https://docs.percona.com/postgresql/18/solutions/backup-recovery.md)
 
 ### Spatial data handling
 
 Dealing with spatial data? Learn how you can store and manipulate it.
 
-[Spatial data handling](https://docs.percona.com/postgresql/18/solutions/postgis.html)
+[Spatial data handling](https://docs.percona.com/postgresql/18/solutions/postgis.md)
 
 ### Authentication
 
 Need centralized authentication? Learn how to integrate PostgreSQL with identity providers such as LDAP directories or OpenID Connect.
 
-[Authentication](https://docs.percona.com/postgresql/18/solutions/authentication/overview.html)
+[Authentication](https://docs.percona.com/postgresql/18/solutions/authentication/overview.md)

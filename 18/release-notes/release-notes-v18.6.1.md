@@ -18,7 +18,7 @@ Note
 
 `pg_tde` 2.2.2 requires Percona Distribution for PostgreSQL 18.4.2 at minimum. Earlier versions of PPG are not supported with this release of `pg_tde`.
 
-To upgrade from earlier versions (e.g. Percona Distribution for PostgreSQL 17.x), follow the steps in [Upgrading Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/18/major-upgrade.html).
+To upgrade from earlier versions (e.g. Percona Distribution for PostgreSQL 17.x), follow the steps in [Upgrading Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/18/major-upgrade.md).
 
 Note
 
@@ -39,7 +39,7 @@ The binary tarballs for x86_64 and ARM64 architectures have been updated in this
 - postgis: 3.5.7
 - postgres-common: 293
 
-See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/18/tarball.html) for the download links.
+See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/18/tarball.md) for the download links.
 
 ### Addressed CVEs
 
@@ -82,7 +82,7 @@ For more details, see the [PostgreSQL 18.6 release notes](https://www.postgresql
 
 During an upgrade on RHEL, you may encounter the following error:
 
-```
+```bash
 Unknown Error occurred: Transaction test error:
   file /usr/share/postgresql-common/server/postgresql.mk from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
   file /usr/share/postgresql-common/t/040_upgrade.t from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
@@ -122,7 +122,7 @@ The following extension versions were updated after this release’s initial pub
 | [PgBouncer](https://www.pgbouncer.org/)                                     | 1.26.0  | A lightweight connection pooler for PostgreSQL                                                                  |
 | [pg_cron](https://github.com/citusdata/pg_cron)                             | 1.6.8   | A simple cron-based job scheduler for PostgreSQL                                                                |
 | [pg_gather](https://github.com/jobinau/pg_gather)                           | v33     | An SQL script for running diagnostics on the health of a PostgreSQL cluster                                     |
-| [pg_oidc_validator](https://github.com/Percona-Lab/pg_oidc_validator)       | 1.1     | OAuth validator library for PostgreSQL 18                                                                       |
+| [pg_oidc_validator](https://github.com/Percona-Lab/pg_oidc_validator)       | 1.1     | OAuth validator library for PostgreSQL 18+                                                                      |
 | [pg_repack](https://github.com/reorg/pg_repack)                             | 1.5.3   | Rebuilds PostgreSQL database objects                                                                            |
 | [pg_stat_monitor](https://github.com/percona/pg_stat_monitor)               | 2.4.0   | Collects and aggregates statistics for PostgreSQL and provides histogram information                            |
 | [pg_tde](https://github.com/percona/pg_tde)                                 | v2.2.2  | A PostgreSQL extension that provides Transparent Data Encryption (TDE) to protect data at rest                  |
