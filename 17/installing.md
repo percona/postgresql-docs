@@ -21,7 +21,7 @@ If you are on Debian or Ubuntu, use `apt` for installation.
 
 If you are on Red Hat Enterprise Linux or compatible derivatives, use `yum`.
 
-[Install via apt](https://docs.percona.com/postgresql/17/apt.html) [Install via yum](https://docs.percona.com/postgresql/17/yum.html)
+[Install via apt](https://docs.percona.com/postgresql/17/apt.md) [Install via yum](https://docs.percona.com/postgresql/17/yum.md)
 
 **Docker**
 
@@ -29,7 +29,7 @@ Run Percona Distribution for PostgreSQL in a Docker container for quick evaluati
 
 Check below to get access to a detailed step-by-step guide.
 
-[Run in Docker](https://docs.percona.com/postgresql/17/docker.html)
+[Run in Docker](https://docs.percona.com/postgresql/17/docker.md)
 
 **Kubernetes**
 
@@ -49,4 +49,4 @@ Note
 
 This method is **not recommended** for mission-critical environments.
 
-[Install from tarballs](https://docs.percona.com/postgresql/17/tarball.html)
+[Install from tarballs](https://docs.percona.com/postgresql/17/tarball.md)

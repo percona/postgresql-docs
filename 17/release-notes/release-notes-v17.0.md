@@ -2,7 +2,7 @@
 
 # Percona Distribution for PostgreSQL 17.0.1 (2024-10-03)
 
-[Installation](https://docs.percona.com/postgresql/17/installing.html) [Upgrade](https://docs.percona.com/postgresql/17/major-upgrade.html)
+[Installation](https://docs.percona.com/postgresql/17/installing.md) [Upgrade](https://docs.percona.com/postgresql/17/major-upgrade.md)
 
 We are pleased to announce the launch of Percona Distribution for PostgreSQL 17.0.1 - a solution with the collection of tools from PostgreSQL community that are tested to work together and serve to assist you in deploying and managing PostgreSQL. The aim of Percona Distribution for PostgreSQL is to address the operational issues like High-Availability, Disaster Recovery, Security, Observability, Spatial data handling, Performance and Scalability and others that enterprises are facing.
 
@@ -14,13 +14,13 @@ Percona Server for PostgreSQL 17.0.1 has the extra digit in version which repres
 
 To check what software you’re running, run the following SQL query:
 
-```
+```sql
 SELECT version();
 ```
 
 Sample output
 
-```
+```sql
  version
 ----------------------------------------------------------------------------------------------------------------------------------------------
  PostgreSQL 17.0 - Percona Server for PostgreSQL 17.0.1
@@ -28,13 +28,13 @@ Sample output
 
 Alternatively, you can pass the `--version` flag when you establish the `psql` session:
 
-```
+```bash
 $ psql --version
 ```
 
 Sample output
 
-```
+```sql
 psql (PostgreSQL) 17.0 - Percona Server for PostgreSQL 17.0.1
 ```
 

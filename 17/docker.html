@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="_images/postgresql-fav.svg">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -125,8 +125,8 @@
                  <meta property="og:title" content="Percona Distribution for PostgreSQL - Run in Docker" />
                  <meta property="og:image" content="https://docs.percona.com/postgresql/17/_images/postgresql.png">
                  <meta property="og:url" content="https://docs.percona.com/postgresql/">
-                </head>
-                <body><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/17/llms.txt" tabindex="-1">llms.txt</a>.</div>
+                <link rel="alternate" type="text/markdown" href="https://docs.percona.com/postgresql/17/docker.md"></head>
+                <body><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/17/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/postgresql/17/docker.md" tabindex="-1">https://docs.percona.com/postgresql/17/docker.md</a>.</div>
                 </body>
               </html>
   
@@ -3740,7 +3740,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Start a Percona Distribution for PostgreSQL container as follows:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>container-name<span class="w"> </span>-e<span class="w"> </span><span class="nv">POSTGRES_PASSWORD</span><span class="o">=</span>secret<span class="w"> </span>-d<span class="w"> </span>percona/percona-distribution-postgresql:17.12
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>container-name<span class="w"> </span>-e<span class="w"> </span><span class="nv">POSTGRES_PASSWORD</span><span class="o">=</span>secret<span class="w"> </span>-d<span class="w"> </span>percona/percona-distribution-postgresql:17.12
 </code></pre></div>
 <p>Where:</p>
 <ul>
@@ -3754,27 +3754,34 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Export the password to the environment file:    </p>
-<div class="highlight" data-prompt="$"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"POSTGRES_PASSWORD=secret"</span><span class="w"> </span>&gt;<span class="w"> </span>.my-pg.env
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"POSTGRES_PASSWORD=secret"</span><span class="w"> </span>&gt;<span class="w"> </span>.my-pg.env
 </code></pre></div>
 </li>
 <li>
 <p>Start the container:       </p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>container-name<span class="w"> </span>--env-file<span class="w"> </span>./.my-pg.env<span class="w"> </span>-d<span class="w"> </span>percona/percona-distribution-postgresql:17.12
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>container-name<span class="w"> </span>--env-file<span class="w"> </span>./.my-pg.env<span class="w"> </span>-d<span class="w"> </span>percona/percona-distribution-postgresql:17.12
 </code></pre></div>
 </li>
 </ol>
 </div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>To persist the data even after you remove the container, mount a named volume using the <code>-v</code> option:</p>
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>container-name<span class="w"> </span>-e<span class="w"> </span><span class="nv">POSTGRES_PASSWORD</span><span class="o">=</span>secret<span class="w"> </span>-v<span class="w"> </span>pg-data:/data/db<span class="w"> </span>-d<span class="w"> </span>percona/percona-distribution-postgresql:17.12
+</code></pre></div>
+<p><code>pg-data</code> is a volume name of your choice. <code>/data/db</code> is the data directory, as provided by this Docker image. To reuse the data, start the new container with the same <code>-v</code> option: <code>-v pg-data:/data/db</code>.</p>
+</div>
 </li>
 <li>
 <p>Connect to the container&rsquo;s interactive terminal:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>container-name<span class="w"> </span>bash
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>container-name<span class="w"> </span>bash
 </code></pre></div>
 <p>The <code>container-name</code> is the name of the container that you started in the previous step.</p>
 </li>
 </ol>
 <h2 id="connect-to-percona-distribution-for-postgresql-from-an-application-in-another-docker-container">Connect to Percona Distribution for PostgreSQL from an application in another Docker container<a data-markdown-ignore class="headerlink" href="#connect-to-percona-distribution-for-postgresql-from-an-application-in-another-docker-container" title="Permanent link">&para;</a></h2>
 <p>This image exposes the standard PostgreSQL port (<code>5432</code>), so container linking makes the instance available to other containers. Start other containers like this in order to link it to the Percona Distribution for PostgreSQL container:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>app-container-name<span class="w"> </span>--network<span class="w"> </span>container:container-name<span class="w"> </span>-d<span class="w"> </span>app-that-uses-postgresql<span class="w"> </span>
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>app-container-name<span class="w"> </span>--network<span class="w"> </span>container:container-name<span class="w"> </span>-d<span class="w"> </span>app-that-uses-postgresql<span class="w"> </span>
 </code></pre></div>
 <p>where:</p>
 <ul>
@@ -3782,9 +3789,18 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li><code>container name</code> is the name of your Percona Distribution for PostgreSQL container, and</li>
 <li><code>app-that-uses-postgresql</code> is the name of your PostgreSQL client.</li>
 </ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>To connect from an application running on the host machine itself, start the database container with the <code>-p</code> option (<code>-p host-port:container-port</code>):</p>
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>container-name<span class="w"> </span>-e<span class="w"> </span><span class="nv">POSTGRES_PASSWORD</span><span class="o">=</span>secret<span class="w"> </span>-p<span class="w"> </span><span class="m">127</span>.0.0.1:5432:5432<span class="w"> </span>-d<span class="w"> </span>percona/percona-distribution-postgresql:17.12
+</code></pre></div>
+<p>Binding the port to <code>127.0.0.1</code> keeps the database unreachable from any other machine.</p>
+<p>Then, from your application, connect to <code>127.0.0.1</code> on the host port, for example <code>127.0.0.1:5432</code>.</p>
+<p>If port 5432 is already in use on the host machine, specify a different host port, for example <code>-p 127.0.0.1:5433:5432</code>, and connect to <code>127.0.0.1:5433</code>.</p>
+</div>
 <h2 id="connect-to-percona-distribution-for-postgresql-from-the-psql-command-line-client">Connect to Percona Distribution for PostgreSQL from the <code>psql</code> command line client<a data-markdown-ignore class="headerlink" href="#connect-to-percona-distribution-for-postgresql-from-the-psql-command-line-client" title="Permanent link">&para;</a></h2>
 <p>The following command starts another container instance and runs the <code>psql</code> command line client against your original container, allowing you to execute SQL statements against your database:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--network<span class="w"> </span>container:db-container-name<span class="w"> </span>--name<span class="w"> </span>container-name<span class="w"> </span>percona/percona-distribution-postgresql:17.12<span class="w"> </span>psql<span class="w"> </span>-h<span class="w"> </span>address<span class="w"> </span>-U<span class="w"> </span>postgres
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--network<span class="w"> </span>container:db-container-name<span class="w"> </span>--name<span class="w"> </span>container-name<span class="w"> </span>percona/percona-distribution-postgresql:17.12<span class="w"> </span>psql<span class="w"> </span>-h<span class="w"> </span>address<span class="w"> </span>-U<span class="w"> </span>postgres
 </code></pre></div>
 <p>Where:</p>
 <ul>
@@ -3799,7 +3815,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Start the container with <code>pg_tde</code> added to <code>shared_preload_libraries</code>:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>container-name<span class="w"> </span>-e<span class="w"> </span><span class="nv">POSTGRES_PASSWORD</span><span class="o">=</span>sUpers3cRet<span class="w"> </span>-d<span class="w"> </span>percona/percona-distribution-postgresql:17.12<span class="w"> </span>-c<span class="w"> </span><span class="s1">'shared_preload_libraries=pg_tde'</span>
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>container-name<span class="w"> </span>-e<span class="w"> </span><span class="nv">POSTGRES_PASSWORD</span><span class="o">=</span>sUpers3cRet<span class="w"> </span>-d<span class="w"> </span>percona/percona-distribution-postgresql:17.12<span class="w"> </span>-c<span class="w"> </span><span class="s1">'shared_preload_libraries=pg_tde'</span>
 </code></pre></div>
 <p>where:</p>
 <ul>
@@ -3814,11 +3830,11 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
 <li>
 <p>Connect to the container and start the interactive <code>psql</code> session:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>container-name<span class="w"> </span>psql
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>container-name<span class="w"> </span>psql
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>psql (17.12 - Percona Server for PostgreSQL 17.12)
+<div class="language-text no-copy highlight"><pre><span></span><code>psql (17.12 - Percona Server for PostgreSQL 17.12)
 Type "help" for help.
 
 postgres=#
@@ -3827,7 +3843,7 @@ postgres=#
 </li>
 <li>
 <p>Create the extension in the database where you want to encrypt data. This requires superuser privileges.</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">pg_tde</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">pg_tde</span><span class="p">;</span>
 </code></pre></div>
 </li>
 <li>
@@ -3837,26 +3853,26 @@ postgres=#
 <p>For production use, we <strong>strongly recommend</strong> setting up an external key management store and configure an external key provider. Refer to the <a href="https://docs.percona.com/pg-tde/setup.html#key-provider-configuration">Setup <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a> topic in the <code>pg_tde</code> documentation.</p>
 </div>
 <p><i warning><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 9h-2V7h2m0 10h-2v-6h2m-1-9A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg></span> Warning:</i> This example is for testing purposes only:</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_tde_add_database_key_provider_file</span><span class="p">(</span><span class="s1">'file-vault'</span><span class="p">,</span><span class="w"> </span><span class="s1">'/tmp/pg_tde_test_001_basic.per'</span><span class="p">);</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_tde_add_database_key_provider_file</span><span class="p">(</span><span class="s1">'file-vault'</span><span class="p">,</span><span class="w"> </span><span class="s1">'/tmp/pg_tde_test_001_basic.per'</span><span class="p">);</span>
 </code></pre></div>
 </li>
 <li>
 <p>Create the key:</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_tde_create_key_using_database_key_provider</span><span class="p">(</span><span class="s1">'test-db-key'</span><span class="p">,</span><span class="w"> </span><span class="s1">'file-vault'</span><span class="p">);</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_tde_create_key_using_database_key_provider</span><span class="p">(</span><span class="s1">'test-db-key'</span><span class="p">,</span><span class="w"> </span><span class="s1">'file-vault'</span><span class="p">);</span>
 </code></pre></div>
 </li>
 <li>
 <p>Set the principal key:</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_tde_set_key_using_database_key_provider</span><span class="p">(</span><span class="s1">'test-db-key'</span><span class="p">,</span><span class="w"> </span><span class="s1">'file-vault'</span><span class="p">);</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">pg_tde_set_key_using_database_key_provider</span><span class="p">(</span><span class="s1">'test-db-key'</span><span class="p">,</span><span class="w"> </span><span class="s1">'file-vault'</span><span class="p">);</span>
 </code></pre></div>
 </li>
 <li>
 <p>Create a table with encryption enabled. Pass the <code>USING tde_heap</code> clause to the <code>CREATE TABLE</code> command:</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="o">&lt;</span><span class="k">table_name</span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span><span class="o">&lt;</span><span class="n">field</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&lt;</span><span class="n">datatype</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">tde_heap</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="o">&lt;</span><span class="k">table_name</span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span><span class="o">&lt;</span><span class="n">field</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&lt;</span><span class="n">datatype</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">tde_heap</span><span class="p">;</span>
 </code></pre></div>
 <details class="example">
 <summary>CREATE TABLE example</summary>
-<div class="no-copy highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">test_users</span><span class="w"> </span><span class="p">(</span>
+<div class="language-sql no-copy highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">test_users</span><span class="w"> </span><span class="p">(</span>
 <span class="w">    </span><span class="n">user_id</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
 <span class="w">    </span><span class="n">username</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">50</span><span class="p">),</span>
 <span class="w">    </span><span class="n">email</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">100</span><span class="p">),</span>
@@ -3872,16 +3888,16 @@ postgres=#
 <li>connect to the server,</li>
 <li>select the desired database and enable the <code>pg_stat_monitor</code> view for that database:</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="k">create</span><span class="w"> </span><span class="n">extension</span><span class="w"> </span><span class="n">pg_stat_monitor</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">create</span><span class="w"> </span><span class="n">extension</span><span class="w"> </span><span class="n">pg_stat_monitor</span><span class="p">;</span>
 </code></pre></div>
 <ul>
 <li>to ensure that everything is set up correctly, run:</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="err">\</span><span class="n">d</span><span class="w"> </span><span class="n">pg_stat_monitor</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="err">\</span><span class="n">d</span><span class="w"> </span><span class="n">pg_stat_monitor</span><span class="p">;</span>
 </code></pre></div>
 <details class="example">
 <summary>Output</summary>
-<div class="highlight"><pre><span></span><code>                         View "public.pg_stat_monitor"
+<div class="language-text highlight"><pre><span></span><code>                         View "public.pg_stat_monitor"
       Column        |           Type           | Collation | Nullable | Default
 ---------------------+--------------------------+-----------+----------+---------
 bucket              | integer                  |           |          |
@@ -3952,7 +3968,7 @@ wait_event_type     | text                     |           |          |
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="May 18, 2026 12:43:30 UTC">May 18, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 16, 2026 13:42:57 UTC">November 16, 2026</span>
   </span>
 
     
@@ -3980,6 +3996,16 @@ wait_event_type     | text                     |           |          |
     
     <nav>
       
+        <a href="https://github.com/pcimring" class="md-author" title="@pcimring">
+          
+          <img src="https://avatars.githubusercontent.com/u/6210449?v=4&size=72" alt="pcimring">
+        </a>
+      
+        <a href="https://github.com/jeltz" class="md-author" title="@jeltz">
+          
+          <img src="https://avatars.githubusercontent.com/u/78469?v=4&size=72" alt="jeltz">
+        </a>
+      
         <a href="https://github.com/Andriciuc" class="md-author" title="@Andriciuc">
           
           <img src="https://avatars.githubusercontent.com/u/9531841?v=4&size=72" alt="Andriciuc">
@@ -3990,12 +4016,13 @@ wait_event_type     | text                     |           |          |
           <img src="https://avatars.githubusercontent.com/u/19864447?v=4&size=72" alt="web-flow">
         </a>
       
-        <a href="https://github.com/nastena1606" class="md-author" title="@nastena1606">
-          
-          <img src="https://avatars.githubusercontent.com/u/60600800?v=4&size=72" alt="nastena1606">
-        </a>
       
       
+        
+          <a href="https://github.com/percona/postgresql-docs/blob/17/docs/docker.md" class="md-author md-author--more">
+            +1
+          </a>
+        
       
     </nav>
   </span>
@@ -4087,8 +4114,6 @@ wait_event_type     | text                     |           |          |
     
 
       <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="js/print-site.js"></script>
       
         <script src="js/version-select.js"></script>
       

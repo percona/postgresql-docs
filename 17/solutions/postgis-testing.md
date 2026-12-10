@@ -2,18 +2,18 @@
 
 # Query spatial data
 
-After you [installed and set up PostGIS](https://docs.percona.com/postgresql/17/solutions/postgis-deploy.html), let’s find answers to the following questions by querying the database:
+After you [installed and set up PostGIS](https://docs.percona.com/postgresql/17/solutions/postgis-deploy.md), let’s find answers to the following questions by querying the database:
 
 ## *What is the population of the New York City?*
 
-```
+```sql
 SELECT Sum(popn_total) AS population
   FROM nyc_census_blocks;
 ```
 
 Output:
 
-```
+```sql
 population
 ------------
     8175032
@@ -24,7 +24,7 @@ population
 
 To get the answer we will use the `ST_Area` function that returns the areas of polygons.
 
-```
+```sql
 SELECT ST_Area(geom) / 1000000
   FROM nyc_neighborhoods
   WHERE name = 'Central Park';
@@ -32,7 +32,7 @@ SELECT ST_Area(geom) / 1000000
 
 Output:
 
-```
+```sql
       st_area
 --------------------
  3.5198365965413293
@@ -43,7 +43,7 @@ By default, the output is given in square meters. To get the value in square kil
 
 ## *How long is Columbus Circle?*
 
-```
+```sql
 SELECT ST_Length(geom)
   FROM nyc_streets
   WHERE name = 'Columbus Cir';
@@ -51,7 +51,7 @@ SELECT ST_Length(geom)
 
 Output:
 
-```
+```sql
      st_length
 -------------------
  308.3419936909855

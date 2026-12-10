@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="_images/postgresql-fav.svg">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -125,8 +125,8 @@
                  <meta property="og:title" content="Percona Distribution for PostgreSQL - Enable Percona Distribution for PostgreSQL components" />
                  <meta property="og:image" content="https://docs.percona.com/postgresql/17/_images/postgresql.png">
                  <meta property="og:url" content="https://docs.percona.com/postgresql/">
-                </head>
-                <body><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/17/llms.txt" tabindex="-1">llms.txt</a>.</div>
+                <link rel="alternate" type="text/markdown" href="https://docs.percona.com/postgresql/17/enable-extensions.md"></head>
+                <body><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/17/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/postgresql/17/enable-extensions.md" tabindex="-1">https://docs.percona.com/postgresql/17/enable-extensions.md</a>.</div>
                 </body>
               </html>
   
@@ -3822,7 +3822,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>See the configuration guidelines for <a href="solutions/ha-patroni.html">Patroni</a> and <a href="solutions/ha-etcd-config.html">etcd</a>. </p>
 <h2 id="etcd">etcd<a data-markdown-ignore class="headerlink" href="#etcd" title="Permanent link">&para;</a></h2>
 <p>If you <a href="tarball.html">installed etcd from binary tarballs</a>, you need to create the <code>etcd.service</code> file. This file allows <code>systemd</code> to start, stop, restart, and manage the <code>etcd</code> service. This includes handling dependencies, monitoring the service, and ensuring it runs as expected. </p>
-<div class="highlight"><span class="filename">/etc/systemd/system/etcd.service</span><pre><span></span><code><span class="k">[Unit]</span>
+<div class="language-ini highlight"><span class="filename">/etc/systemd/system/etcd.service</span><pre><span></span><code><span class="k">[Unit]</span>
 <span class="na">After</span><span class="o">=</span><span class="s">network.target</span>
 <span class="na">Description</span><span class="o">=</span><span class="s">etcd - highly-available key value store</span>
 
@@ -3838,7 +3838,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </code></pre></div>
 <h2 id="pgbadger">pgBadger<a data-markdown-ignore class="headerlink" href="#pgbadger" title="Permanent link">&para;</a></h2>
 <p>Enable the following options in <code>postgresql.conf</code> configuration file before starting the service:</p>
-<div class="highlight"><pre><span></span><code>log_min_duration_statement = 0
+<div class="language-text highlight"><pre><span></span><code>log_min_duration_statement = 0
 log_line_prefix = '%t [%p]: '
 log_checkpoints = on
 log_connections = on
@@ -3851,7 +3851,7 @@ log_error_verbosity = default
 <p>For details about each option, see <a href="https://github.com/darold/pgbadger/#POSTGRESQL-CONFIGURATION">pdBadger documentation <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a>.</p>
 <h2 id="pgaudit">pgaudit<a data-markdown-ignore class="headerlink" href="#pgaudit" title="Permanent link">&para;</a></h2>
 <p>Add the <code>pgaudit</code> to <code>shared_preload_libraries</code> in <code>postgresql.conf</code>. The recommended way is to use the <a href="https://www.postgresql.org/docs/17/sql-altersystem.html">ALTER SYSTEM <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a> command. <a href="connect.html">Connect to psql</a> and use the following command:</p>
-<div class="highlight"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">SYSTEM</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">shared_preload_libraries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pgaudit'</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">SYSTEM</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">shared_preload_libraries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pgaudit'</span><span class="p">;</span>
 </code></pre></div>
 <p>Start / restart the server to apply the configuration.</p>
 <p>To configure <code>pgaudit</code>, you must have the privileges of a superuser. You can specify the settings in one of these ways:</p>
@@ -3862,15 +3862,15 @@ log_error_verbosity = default
 </ul>
 <p>Refer to the <a href="https://github.com/pgaudit/pgaudit/blob/master/README.md#settings">pgaudit documentation</a> for details about available settings.</p>
 <p>To enable <code>pgaudit</code>, connect to psql and run the CREATE EXTENSION command:</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">pgaudit</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">pgaudit</span><span class="p">;</span>
 </code></pre></div>
 <h2 id="pgaudit-set-user">pgaudit set-user<a data-markdown-ignore class="headerlink" href="#pgaudit-set-user" title="Permanent link">&para;</a></h2>
 <p>Add the <code>set-user</code> to <code>shared_preload_libraries</code> in <code>postgresql.conf</code>. The recommended way is to use the <a href="https://www.postgresql.org/docs/17/sql-altersystem.html">ALTER SYSTEM <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a> command. <a href="connect.html">Connect to psql</a> and use the following command:</p>
-<div class="highlight"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">SYSTEM</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">shared_preload_libraries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'set-user'</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">SYSTEM</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">shared_preload_libraries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'set-user'</span><span class="p">;</span>
 </code></pre></div>
 <p>Start / restart the server to apply the configuration.</p>
 <p>Install the extension into your database:</p>
-<div class="highlight"><pre><span></span><code><span class="n">psql</span><span class="w"> </span><span class="o">&lt;</span><span class="k">database</span><span class="o">&gt;</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="n">psql</span><span class="w"> </span><span class="o">&lt;</span><span class="k">database</span><span class="o">&gt;</span>
 <span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">set_user</span><span class="p">;</span>
 </code></pre></div>
 <p>You can fine-tune user behavior with the <a href="https://github.com/pgaudit/set_user#configuration-options">custom parameters <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a> supplied with the extension.</p>
@@ -3880,21 +3880,21 @@ log_error_verbosity = default
 <h2 id="pgpool2">pgpool2<a data-markdown-ignore class="headerlink" href="#pgpool2" title="Permanent link">&para;</a></h2>
 <p><code>pgpool-II</code> requires the configuration file to start. When you install pgpool from a package, the configuration file is automatically created for you at the path <code>/etc/pgpool2/pgpool.conf</code> on Debian and Ubuntu and <code>/etc/pgpool-II/pgpool.conf</code> on RHEL and derivatives.</p>
 <p>When you installed pgpool from tarballs, you can use the sample configuration file <code>&lt;tarballsdir&gt;/percona-pgpool-II/etc/pgpool2/pgpool.conf.sample</code>:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>cp<span class="w"> </span>&lt;tarballsdir&gt;/percona-pgpool-II/etc/pgpool2/pgpool.conf.sample<span class="w"> </span>&lt;config-gile-path&gt;/pgpool.conf
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>cp<span class="w"> </span>&lt;tarballsdir&gt;/percona-pgpool-II/etc/pgpool2/pgpool.conf.sample<span class="w"> </span>&lt;config-gile-path&gt;/pgpool.conf
 </code></pre></div>
 <p>Specify the path to it when starting pgpool:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>pgpool<span class="w"> </span>-f<span class="w"> </span>&lt;config-gile-path&gt;/pgpool.conf
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>pgpool<span class="w"> </span>-f<span class="w"> </span>&lt;config-gile-path&gt;/pgpool.conf
 </code></pre></div>
 <h2 id="pg_stat_monitor">pg_stat_monitor<a data-markdown-ignore class="headerlink" href="#pg_stat_monitor" title="Permanent link">&para;</a></h2>
 <p>Please refer to <a href="https://docs.percona.com/pg-stat-monitor/setup.html"><code>pg_stat_monitor</code></a> for setup steps.</p>
 <h2 id="wal2json">wal2json<a data-markdown-ignore class="headerlink" href="#wal2json" title="Permanent link">&para;</a></h2>
 <p>After the installation, enable the following option in <code>postgresql.conf</code> configuration file before starting the service:</p>
-<div class="highlight"><pre><span></span><code>wal_level = logical
+<div class="language-text highlight"><pre><span></span><code>wal_level = logical
 </code></pre></div>
 <p>Start / restart the server to apply the changes.</p>
 <h2 id="pgvector">pgvector<a data-markdown-ignore class="headerlink" href="#pgvector" title="Permanent link">&para;</a></h2>
 <p>To get started, enable the extension for the database where you want to use it:</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">vector</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">vector</span><span class="p">;</span>
 </code></pre></div>
 <h2 id="next-steps">Next steps<a data-markdown-ignore class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <p><a class="md-button" href="connect.html">Connect to PostgreSQL <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg></span></a></p>
@@ -4055,8 +4055,6 @@ log_error_verbosity = default
     
 
       <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="js/print-site.js"></script>
       
         <script src="js/version-select.js"></script>
       

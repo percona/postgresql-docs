@@ -25,4 +25,4 @@ Examples:
 
 - Replace `ppg-17.6` with the latest available `ppg-17.x`
 
-For upgrade instructions, see the [minor upgrade guide](https://docs.percona.com/postgresql/17/minor-upgrade.html).
+For upgrade instructions, see the [minor upgrade guide](https://docs.percona.com/postgresql/17/minor-upgrade.md).

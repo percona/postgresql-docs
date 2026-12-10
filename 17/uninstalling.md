@@ -14,19 +14,19 @@ Run all commands as root or via **sudo**.
 
 1. Stop the Percona Distribution for PostgreSQL service.
 
-   ```
+   ```bash
    $ sudo systemctl stop postgresql.service
    ```
 
 1. Remove the **percona-postgresql** packages.
 
-   ```
+   ```bash
    $ sudo apt remove percona-postgresql-17* percona-patroni percona-pgbackrest  percona-pgbadger percona-pgbouncer
    ```
 
 1. Remove configuration and data files.
 
-   ```
+   ```bash
    $ rm -rf /etc/postgresql/17/main
    ```
 
@@ -38,41 +38,41 @@ Run all commands as root or via **sudo**.
 
 1. Stop the Percona Distribution for PostgreSQL service.
 
-   ```
+   ```bash
    $ sudo systemctl stop postgresql-17
    ```
 
 1. Remove the **percona-postgresql** packages
 
-   ```
+   ```bash
    $ sudo yum remove percona-postgresql17* percona-pgbadger
    ```
 
 1. Remove configuration and data files
 
-   ```
+   ```bash
    $ rm -rf /var/lib/pgsql/17/data
    ```
 
 ## Uninstall from tarballs
 
-If you [installed Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/17/tarball.html), stop the PostgreSQL server and remove the folder with the binary tarballs.
+If you [installed Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/17/tarball.md), stop the PostgreSQL server and remove the folder with the binary tarballs.
 
 1. Stop the `postgres` server:
 
-   ```
+   ```bash
    $ /path/to/tarballs/percona-postgresql17/bin/pg_ctl -D path/to/datadir -l logfile stop
    ```
 
    Sample output
 
-   ```
+   ```text
    waiting for server to shut down.... done
    server stopped
    ```
 
 1. Remove the directory with extracted tarballs
 
-   ```
+   ```bash
    $ sudo rm -rf /path/to/tarballs/
    ```

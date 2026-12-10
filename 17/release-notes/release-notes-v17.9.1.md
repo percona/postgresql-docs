@@ -14,7 +14,7 @@ This release continues to deliver Percona’s open source value-add components f
 
 Note
 
-To upgrade from earlier versions, follow the steps in [Upgrading Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/17/major-upgrade.html).
+To upgrade from earlier versions, follow the steps in [Upgrading Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/17/major-upgrade.md).
 
 ### Tarball updates
 
@@ -33,7 +33,7 @@ The binary tarballs for x86_64 and ARM64 architectures have been updated in this
 - pg_tde: 2.1.2
 - ydiff: 1.4.2
 
-See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/17/tarball.html) for the download links.
+See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/17/tarball.md) for the download links.
 
 ### Addressed CVEs
 
@@ -45,7 +45,7 @@ This release includes important security measures that address the following CVE
 
 During an upgrade on RHEL, you may encounter the following error:
 
-```
+```text
 Unknown Error occurred: Transaction test error:
   file /usr/share/postgresql-common/server/postgresql.mk from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
   file /usr/share/postgresql-common/t/040_upgrade.t from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev

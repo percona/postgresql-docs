@@ -4,11 +4,11 @@
 
 Percona Distribution for PostgreSQL is a suite of open source software, tools and services required to deploy and maintain a reliable production cluster for PostgreSQL.
 
-Percona Distribution for PostgreSQL includes [Percona Server for PostgreSQL](https://docs.percona.com/postgresql/17/postgresql-server.html) packaged with extensions from open source community that are certified and tested to work together for high availability, backups, security, and monitoring that help ensure the cluster’s peak performance.
+Percona Distribution for PostgreSQL includes [Percona Server for PostgreSQL](https://docs.percona.com/postgresql/17/postgresql-server.md) packaged with extensions from open source community that are certified and tested to work together for high availability, backups, security, and monitoring that help ensure the cluster’s peak performance.
 
 Part of the solution, Percona Operator for PostgreSQL, makes it easy to orchestrate the cluster reliably and repeatably in Kubernetes.
 
-[What’s included in Percona Distribution for PostgreSQL?](https://docs.percona.com/postgresql/17/extensions.html)
+[What’s included in Percona Distribution for PostgreSQL?](https://docs.percona.com/postgresql/17/extensions.md)
 
 ## What’s in it for you?
 
@@ -24,22 +24,22 @@ Part of the solution, Percona Operator for PostgreSQL, makes it easy to orchestr
 
 Get started quickly with these step-by-step installation instructions.
 
-[Quickstart guide](https://docs.percona.com/postgresql/17/quick-start.html)
+[Quickstart guide](https://docs.percona.com/postgresql/17/quick-start.md)
 
 ### Solutions
 
 Check our solutions to build the database infrastructure that meets the requirements of your organization - be it high-availability, disaster recovery or spatial data handling.
 
-[Solutions](https://docs.percona.com/postgresql/17/solutions.html)
+[Solutions](https://docs.percona.com/postgresql/17/solutions.md)
 
 ### Troubleshooting and FAQ
 
 Our comprehensive resources will help you overcome challenges, from everyday issues to specific doubts.
 
-[Troubleshooting](https://docs.percona.com/postgresql/17/troubleshooting.html)
+[Troubleshooting](https://docs.percona.com/postgresql/17/troubleshooting.md)
 
 ### What’s new?
 
 Learn about the releases and changes in the Distribution.
 
-[Release notes](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.12.1.html)
+[Release notes](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.12.1.md)

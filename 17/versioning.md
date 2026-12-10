@@ -29,4 +29,4 @@ Since PPG 13 to 16 are pure community versions, only the first 2 digits scheme i
 
 Note
 
-If you’re looking for more information, check the [FAQ](https://docs.percona.com/postgresql/17/faq.html#does-minor-cover-both-upstream-feature-and-patch-releases).
+If you’re looking for more information, check the [FAQ](https://docs.percona.com/postgresql/17/faq.md#does-minor-cover-both-upstream-feature-and-patch-releases).

@@ -2,7 +2,7 @@
 
 # Percona Server for PostgreSQL
 
-Percona Server for PostgreSQL is a binary-compatible, open source drop-in replacement for PostgreSQL 17. It functions identically to upstream PostgreSQL, allowing you to [migrate](https://docs.percona.com/postgresql/17/migration.html) seamlessly between the two.
+Percona Server for PostgreSQL is a binary-compatible, open source drop-in replacement for PostgreSQL 17. It functions identically to upstream PostgreSQL, allowing you to [migrate](https://docs.percona.com/postgresql/17/migration.md) seamlessly between the two.
 
 In addition to upstream functionality, Percona Server includes enhancements that enable advanced extension capabilities.
 
@@ -17,9 +17,9 @@ These changes do not affect existing use cases and PostgreSQL behavior. They ena
 
 Percona Server and the upstream PostgreSQL operate identically, making migrations between the two straightforward.
 
-For details about available extensions, see the [Percona-authored extensions topic](https://docs.percona.com/postgresql/17/percona-ext.html).
+For details about available extensions, see the [Percona-authored extensions topic](https://docs.percona.com/postgresql/17/percona-ext.md).
 
-For a broader overview of integrated tooling and deployment guidance, start with the [Percona Distribution for PostgreSQL Quickstart guide](https://docs.percona.com/postgresql/17/quick-start.html).
+For a broader overview of integrated tooling and deployment guidance, start with the [Percona Distribution for PostgreSQL Quickstart guide](https://docs.percona.com/postgresql/17/quick-start.md).
 
 Note
 

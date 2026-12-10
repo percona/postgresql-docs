@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="_images/postgresql-fav.svg">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -125,8 +125,8 @@
                  <meta property="og:title" content="Percona Distribution for PostgreSQL - LDAP authentication" />
                  <meta property="og:image" content="https://docs.percona.com/postgresql/17/_images/postgresql.png">
                  <meta property="og:url" content="https://docs.percona.com/postgresql/">
-                </head>
-                <body><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/17/llms.txt" tabindex="-1">llms.txt</a>.</div>
+                <link rel="alternate" type="text/markdown" href="https://docs.percona.com/postgresql/17/ldap.md"></head>
+                <body><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/17/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/postgresql/17/ldap.md" tabindex="-1">https://docs.percona.com/postgresql/17/ldap.md</a>.</div>
                 </body>
               </html>
   
@@ -3588,7 +3588,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Add in the <code>pg_hba.conf</code> file (usually located in <code>/data/db/...</code>) the <code>ldap</code> authentication method. For example:</p>
-<div class="highlight"><pre><span></span><code><span class="na">host all all 192.168.1.0/24 ldap ldapserver=ldap.example.com ldapport=389 ldapbinddn</span><span class="o">=</span><span class="s">"cn=admin,dc=example,dc=com"</span><span class="w"> </span><span class="na">ldapbindpasswd</span><span class="o">=</span><span class="s">"password"</span>
+<div class="language-ini highlight"><pre><span></span><code><span class="na">host all all 192.168.1.0/24 ldap ldapserver=ldap.example.com ldapport=389 ldapbinddn</span><span class="o">=</span><span class="s">"cn=admin,dc=example,dc=com"</span><span class="w"> </span><span class="na">ldapbindpasswd</span><span class="o">=</span><span class="s">"password"</span>
 </code></pre></div>
 </li>
 <li>
@@ -3771,8 +3771,6 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     
 
       <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="js/print-site.js"></script>
       
         <script src="js/version-select.js"></script>
       

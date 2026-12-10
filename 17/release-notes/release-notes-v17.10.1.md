@@ -16,7 +16,7 @@ Note
 
 `pg_tde` 2.2.0 requires Percona Distribution for PostgreSQL 17.10 at minimum. Earlier versions of PPG are not supported with this release of `pg_tde`.
 
-To upgrade from earlier versions (e.g. Percona Distribution for PostgreSQL 16.x), follow the steps in [Upgrading Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/17/major-upgrade.html).
+To upgrade from earlier versions (e.g. Percona Distribution for PostgreSQL 16.x), follow the steps in [Upgrading Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/17/major-upgrade.md).
 
 Note
 
@@ -46,7 +46,7 @@ The binary tarballs for x86_64 and ARM64 architectures have been updated in this
 - pg_cron: 1.6.7
 - pg_tde: 2.2.0
 
-See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/17/tarball.html) for the download links.
+See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/17/tarball.md) for the download links.
 
 ### Addressed CVEs
 
@@ -58,7 +58,7 @@ This release includes important security measures that address the following CVE
 
 During an upgrade on RHEL, you may encounter the following error:
 
-```
+```bash
 Unknown Error occurred: Transaction test error:
   file /usr/share/postgresql-common/server/postgresql.mk from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
   file /usr/share/postgresql-common/t/040_upgrade.t from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev

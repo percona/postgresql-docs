@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="_images/postgresql-fav.svg">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -125,8 +125,8 @@
                  <meta property="og:title" content="Percona Distribution for PostgreSQL - Uninstall" />
                  <meta property="og:image" content="https://docs.percona.com/postgresql/17/_images/postgresql.png">
                  <meta property="og:url" content="https://docs.percona.com/postgresql/">
-                </head>
-                <body><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/17/llms.txt" tabindex="-1">llms.txt</a>.</div>
+                <link rel="alternate" type="text/markdown" href="https://docs.percona.com/postgresql/17/uninstalling.md"></head>
+                <body><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/17/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/postgresql/17/uninstalling.md" tabindex="-1">https://docs.percona.com/postgresql/17/uninstalling.md</a>.</div>
                 </body>
               </html>
   
@@ -3590,17 +3590,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Stop the Percona Distribution for PostgreSQL service.</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>postgresql.service
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>postgresql.service
 </code></pre></div>
 </li>
 <li>
 <p>Remove the <strong>percona-postgresql</strong> packages.</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>remove<span class="w"> </span>percona-postgresql-17*<span class="w"> </span>percona-patroni<span class="w"> </span>percona-pgbackrest<span class="w">  </span>percona-pgbadger<span class="w"> </span>percona-pgbouncer
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>remove<span class="w"> </span>percona-postgresql-17*<span class="w"> </span>percona-patroni<span class="w"> </span>percona-pgbackrest<span class="w">  </span>percona-pgbadger<span class="w"> </span>percona-pgbouncer
 </code></pre></div>
 </li>
 <li>
 <p>Remove configuration and data files.</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/etc/postgresql/17/main
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/etc/postgresql/17/main
 </code></pre></div>
 </li>
 </ol>
@@ -3612,17 +3612,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Stop the Percona Distribution for PostgreSQL service.</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>postgresql-17
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>postgresql-17
 </code></pre></div>
 </li>
 <li>
 <p>Remove the <strong>percona-postgresql</strong> packages</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>yum<span class="w"> </span>remove<span class="w"> </span>percona-postgresql17*<span class="w"> </span>percona-pgbadger
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>yum<span class="w"> </span>remove<span class="w"> </span>percona-postgresql17*<span class="w"> </span>percona-pgbadger
 </code></pre></div>
 </li>
 <li>
 <p>Remove configuration and data files</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/lib/pgsql/17/data
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/lib/pgsql/17/data
 </code></pre></div>
 </li>
 </ol>
@@ -3634,18 +3634,18 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Stop the <code>postgres</code> server:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>/path/to/tarballs/percona-postgresql17/bin/pg_ctl<span class="w"> </span>-D<span class="w"> </span>path/to/datadir<span class="w"> </span>-l<span class="w"> </span>logfile<span class="w"> </span>stop
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>/path/to/tarballs/percona-postgresql17/bin/pg_ctl<span class="w"> </span>-D<span class="w"> </span>path/to/datadir<span class="w"> </span>-l<span class="w"> </span>logfile<span class="w"> </span>stop
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>waiting for server to shut down.... done
+<div class="language-text no-copy highlight"><pre><span></span><code>waiting for server to shut down.... done
 server stopped
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Remove the directory with extracted tarballs</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/path/to/tarballs/
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/path/to/tarballs/
 </code></pre></div>
 </li>
 </ol>
@@ -3801,8 +3801,6 @@ server stopped
     
 
       <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="js/print-site.js"></script>
       
         <script src="js/version-select.js"></script>
       

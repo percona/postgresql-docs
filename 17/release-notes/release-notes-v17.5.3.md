@@ -16,10 +16,10 @@ Percona Distribution for PostgreSQL includes the 2.0 release of `pg_tde`. This v
 
 ### Major documentation update in Percona Distribution for PostgreSQL
 
-- Expanded and improved the [High Availability](https://docs.percona.com/postgresql/17/solutions/high-availability.html) topic with more information and example deployments.
-- Updated the [PostGIS installation commands via yum](https://docs.percona.com/postgresql/17/yum.html#for-postgis) topic.
-- Updated the [Telemetry](https://docs.percona.com/postgresql/17/telemetry.html) topic with revised steps and commands.
-- Added new [FAQ](https://docs.percona.com/postgresql/17/faq.html) and [Versioning](https://docs.percona.com/postgresql/17/versioning.html) topics.
+- Expanded and improved the [High Availability](https://docs.percona.com/postgresql/17/solutions/high-availability.md) topic with more information and example deployments.
+- Updated the [PostGIS installation commands via yum](https://docs.percona.com/postgresql/17/yum.md#for-postgis) topic.
+- Updated the [Telemetry](https://docs.percona.com/postgresql/17/telemetry.md) topic with revised steps and commands.
+- Added new [FAQ](https://docs.percona.com/postgresql/17/faq.md) and [Versioning](https://docs.percona.com/postgresql/17/versioning.md) topics.
 
 The following is the list of extensions available in Percona Distribution for PostgreSQL.
 

@@ -18,7 +18,7 @@ Note
 
 `pg_tde` 2.2.2 requires Percona Distribution for PostgreSQL 17.10.2 at minimum. Earlier versions of PPG are not supported with this release of `pg_tde`.
 
-To upgrade from earlier versions (e.g. Percona Distribution for PostgreSQL 16.x), follow the steps in [Upgrading Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/17/major-upgrade.html).
+To upgrade from earlier versions (e.g. Percona Distribution for PostgreSQL 16.x), follow the steps in [Upgrading Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/17/major-upgrade.md).
 
 Note
 
@@ -28,7 +28,7 @@ Starting with this release, `shared_preload_libraries` is empty by default. Exte
 
 The hard depencency on `percona-pg-telemetry`, which has been a stub since 1.2.0, has been replaced by a weak one and additionally the `percona-pg-telemetry`package no longer installs the telemertry agent (`percona-telemetry-agent`).
 
-See [Telemetry Agent dependencies and removal considerations](https://docs.percona.com/postgresql/17/telemetry.html#telemetry-agent-dependencies-and-removal-considerations) for details.
+See [Telemetry Agent dependencies and removal considerations](https://docs.percona.com/postgresql/17/telemetry.md#telemetry-agent-dependencies-and-removal-considerations) for details.
 
 ### Tarball updates
 
@@ -44,7 +44,7 @@ The binary tarballs for x86_64 and ARM64 architectures have been updated in this
 - postgis: 3.5.7
 - postgres-common: 293
 
-See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/17/tarball.html) for the download links.
+See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/17/tarball.md) for the download links.
 
 ### Addressed CVEs
 
@@ -87,7 +87,7 @@ For more details, see the [PostgreSQL 17.11 release notes](https://www.postgresq
 
 During an upgrade on RHEL, you may encounter the following error:
 
-```
+```bash
 Unknown Error occurred: Transaction test error:
   file /usr/share/postgresql-common/server/postgresql.mk from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
   file /usr/share/postgresql-common/t/040_upgrade.t from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev

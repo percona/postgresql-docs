@@ -30,7 +30,7 @@ Upgrade">
       
       
       <link rel="icon" href="../_images/postgresql-fav.svg">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -126,8 +126,8 @@ Upgrade">
                  <meta property="og:title" content="Percona Distribution for PostgreSQL - 17.0.1 (2024-10-03)" />
                  <meta property="og:image" content="https://docs.percona.com/postgresql/17/_images/postgresql.png">
                  <meta property="og:url" content="https://docs.percona.com/postgresql/">
-                </head>
-                <body><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/17/llms.txt" tabindex="-1">llms.txt</a>.</div>
+                <link rel="alternate" type="text/markdown" href="https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.0.md"></head>
+                <body><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/17/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.0.md" tabindex="-1">https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.0.md</a>.</div>
                 </body>
               </html>
   
@@ -3835,21 +3835,21 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>Both Percona Server for PostgreSQL and PostgreSQL Community function identically enabling you to migrate from one to another.</p>
 <p>Percona Server for PostgreSQL 17.0.1 has the extra digit in version which represents Percona version number.</p>
 <p>To check what software you&rsquo;re running, run the following SQL query:</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">version</span><span class="p">();</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">version</span><span class="p">();</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="highlight"><pre><span></span><code><span class="w"> </span><span class="k">version</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="w"> </span><span class="k">version</span>
 <span class="c1">----------------------------------------------------------------------------------------------------------------------------------------------</span>
 <span class="w"> </span><span class="n">PostgreSQL</span><span class="w"> </span><span class="mi">17</span><span class="p">.</span><span class="mi">0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Percona</span><span class="w"> </span><span class="n">Server</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">PostgreSQL</span><span class="w"> </span><span class="mi">17</span><span class="p">.</span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span>
 </code></pre></div>
 </details>
 <p>Alternatively, you can pass the <code>--version</code> flag when you establish the <code>psql</code> session:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>psql<span class="w"> </span>--version
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>psql<span class="w"> </span>--version
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="highlight"><pre><span></span><code><span class="n">psql</span><span class="w"> </span><span class="p">(</span><span class="n">PostgreSQL</span><span class="p">)</span><span class="w"> </span><span class="mi">17</span><span class="p">.</span><span class="mi">0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Percona</span><span class="w"> </span><span class="n">Server</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">PostgreSQL</span><span class="w"> </span><span class="mi">17</span><span class="p">.</span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="n">psql</span><span class="w"> </span><span class="p">(</span><span class="n">PostgreSQL</span><span class="p">)</span><span class="w"> </span><span class="mi">17</span><span class="p">.</span><span class="mi">0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Percona</span><span class="w"> </span><span class="n">Server</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">PostgreSQL</span><span class="w"> </span><span class="mi">17</span><span class="p">.</span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span>
 </code></pre></div>
 </details>
 <h2 id="release-highlights">Release Highlights<a data-markdown-ignore class="headerlink" href="#release-highlights" title="Permanent link">&para;</a></h2>
@@ -4162,8 +4162,6 @@ backend server and to receive the results of these queries.&rdquo;</p>
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/version-select.js"></script>
       

@@ -39,6 +39,7 @@ The general in-place upgrade flow for Percona Distribution for PostgreSQL is the
 1. Upgrade Percona Distribution for PostgreSQL.
 1. Start PostgreSQL service.
 1. Execute the **analyze_new_cluster.sh** script to generate statistics so the system is usable.
+1. If you use `pgaudit`, recreate the extension in each database where it is installed. See [pgaudit after a major upgrade](#pgaudit-after-a-major-upgrade).
 1. Delete old packages and configuration files.
 
 The exact steps may differ depending on the package manager of your operating system.
@@ -56,19 +57,19 @@ Run **all** commands as root or via **sudo**:
    - [Install percona-release :octicons-link-external-17:](https://docs.percona.com/percona-software-repositories/installing.html). If you have installed it before, [update it to the latest version](https://docs.percona.com/percona-software-repositories/updating.html)
    - Enable Percona repository
 
-   ```
+   ```bash
    $ sudo percona-release setup ppg-17
    ```
 
    - Install Percona Distribution for PostgreSQL 17 package
 
-   ```
+   ```bash
    $ sudo apt install percona-postgresql-17
    ```
 
 1. Stop the `postgresql` service.
 
-   ```
+   ```bash
    $ sudo systemctl stop postgresql.service
    ```
 
@@ -78,13 +79,13 @@ Run **all** commands as root or via **sudo**:
 
    - Log in as the `postgres` user
 
-   ```
+   ```bash
    $ sudo su postgres
    ```
 
    - Check if you can upgrade Percona Distribution for PostgreSQL from 16 to 17
 
-   ```
+   ```bash
    $ pg_upgradecluster 16 main --check
    # Sample output: pg_upgradecluster pre-upgrade checks ok
    ```
@@ -93,13 +94,13 @@ Run **all** commands as root or via **sudo**:
 
    - Upgrade the Percona Distribution for PostgreSQL
 
-   ```
+   ```bash
    $ pg_upgradecluster 16 main
    ```
 
    Sample output (click to expand)
 
-   ```
+   ```bash
    Upgrading cluster 16/main to 17/main ...
    Stopping old cluster...
    Restarting old cluster with restricted connections...
@@ -183,7 +184,7 @@ Run **all** commands as root or via **sudo**:
 
 1. Start the `postgresql` service.
 
-   ```
+   ```bash
    $ sudo systemctl start postgresql.service
    ```
 
@@ -191,13 +192,13 @@ Run **all** commands as root or via **sudo**:
 
    - Log in as a postgres user
 
-   ```
+   ```bash
    $ sudo su postgres
    ```
 
    - Check the database version
 
-   ```
+   ```bash
    $ psql -c "SELECT version();"
    ```
 
@@ -207,7 +208,7 @@ Run **all** commands as root or via **sudo**:
 
    Before deleting the old cluster, verify that the newly upgraded cluster is fully operational. Keeping the old cluster does not negatively affect the functionality or performance of your upgraded cluster.
 
-   ```
+   ```bash
    $ pg_dropcluster 16 main
    ```
 
@@ -220,13 +221,13 @@ Run **all** commands as root or via **sudo**:
    - [Install percona-release](https://docs.percona.com/percona-software-repositories/installing.html)
    - Enable Percona repository:
 
-   ```
+   ```bash
    $ sudo percona-release setup ppg-17
    ```
 
    - Install Percona Distribution for PostgreSQL 17:
 
-   ```
+   ```bash
    $ sudo yum install percona-postgresql17-server
    ```
 
@@ -234,26 +235,26 @@ Run **all** commands as root or via **sudo**:
 
 1. Log is as the postgres user
 
-   ```
+   ```bash
    $ sudo su postgres
    ```
 
 1. Set up locale settings
 
-   ```
+   ```ini
    export LC_ALL="en_US.UTF-8"
    export LC_CTYPE="en_US.UTF-8"
    ```
 
 1. Initialize cluster with the new data directory
 
-   ```
+   ```bash
    $ /usr/pgsql-17/bin/initdb -D /var/lib/pgsql/17/data
    ```
 
 1. Stop the `postgresql` 16 service
 
-   ```
+   ```bash
    $ systemctl stop postgresql-16
    ```
 
@@ -261,13 +262,13 @@ Run **all** commands as root or via **sudo**:
 
    - Log in as the `postgres` user
 
-   ```
+   ```bash
    $ sudo su postgres
    ```
 
    - Check the ability to upgrade Percona Distribution for PostgreSQL from 16 to 17:
 
-   ```
+   ```bash
    $ /usr/pgsql-17/bin/pg_upgrade \
    --old-bindir /usr/pgsql-16/bin \
    --new-bindir /usr/pgsql-17/bin  \
@@ -280,7 +281,7 @@ Run **all** commands as root or via **sudo**:
 
    **Sample output**
 
-   ```
+   ```text
    Performing Consistency Checks
    -----------------------------
    Checking cluster versions                                   ok
@@ -300,7 +301,7 @@ Run **all** commands as root or via **sudo**:
 
    - Upgrade the Percona Distribution for PostgreSQL
 
-   ```
+   ```bash
    $ /usr/pgsql-17/bin/pg_upgrade \
    --old-bindir /usr/pgsql-16/bin \
    --new-bindir /usr/pgsql-17/bin  \
@@ -313,13 +314,13 @@ Run **all** commands as root or via **sudo**:
 
 1. Start the `postgresql` 17 service.
 
-   ```
+   ```bash
    $ systemctl start postgresql-17
    ```
 
 1. Check postgresql status
 
-   ```
+   ```bash
    $ systemctl status postgresql-17
    ```
 
@@ -327,37 +328,48 @@ Run **all** commands as root or via **sudo**:
 
    - Log in as the postgres user
 
-   ```
+   ```bash
    $ sudo su postgres
    ```
 
    - Run the script to analyze the new cluster:
 
-   ```
+   ```bash
    $ /usr/pgsql-17/bin/vacuumdb --all --analyze-in-stages
    ```
 
 1. Delete Percona Distribution for PostgreSQL 16 configuration files
 
-   ```
+   ```bash
    $ ./delete_old_cluster.sh
    ```
 
 1. Delete Percona Distribution old data files
 
-   ```
+   ```bash
    $ rm -rf /var/lib/pgsql/16/data
    ```
 
 Telemetry Agent after upgrading to 17.11 or later
 
-Starting with version 17.11, `percona-pg-telemetry` no longer depends on `percona-telemetry-agent`. If your 16.x installation already has the Telemetry Agent installed, the major upgrade does **not** remove it automatically — it keeps running until you remove it. See [Telemetry Agent dependencies and removal considerations](https://docs.percona.com/postgresql/17/telemetry.html#telemetry-agent-dependencies-and-removal-considerations).
+Starting with version 17.11, `percona-pg-telemetry` no longer depends on `percona-telemetry-agent`. If your 16.x installation already has the Telemetry Agent installed, the major upgrade does **not** remove it automatically — it keeps running until you remove it. See [Telemetry Agent dependencies and removal considerations](https://docs.percona.com/postgresql/17/telemetry.md#telemetry-agent-dependencies-and-removal-considerations).
+
+pgaudit after a major upgrade
+
+After a major upgrade with `pg_upgrade`, the `pgaudit` extension stays at its old version, and `ALTER EXTENSION pgaudit UPDATE` fails with a `no update path` error. This is expected, because `pgaudit` doesn’t support updates between major versions.
+
+Auditing keeps working, but to move the extension to the new version, drop and recreate it in each database where it is installed:
+
+```sql
+DROP EXTENSION pgaudit;
+CREATE EXTENSION pgaudit;
+```
 
 For major upgrades (RHEL only)
 
 During a major upgrade on RHEL, you may encounter the following error:
 
-```
+```text
 Unknown Error occurred: Transaction test error:
 file /usr/share/postgresql-common/server/postgresql.mk from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
 file /usr/share/postgresql-common/t/040_upgrade.t from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
