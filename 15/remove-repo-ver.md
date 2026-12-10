@@ -17,7 +17,7 @@ These versions were part of a release that included known issues affecting stabi
 
 To prevent unintended usage, these repositories were removed from distribution. These versions are not recommended for production use.
 
-For additional details, see the [relevant release notes](https://docs.percona.com/postgresql/15/release-notes-v15.15.html).
+For additional details, see the [relevant release notes](https://docs.percona.com/postgresql/15/release-notes-v15.15.md).
 
 ## What should you do instead?
 
@@ -27,4 +27,4 @@ Examples:
 
 - Replace `ppg-15.14` with the latest available `ppg-15.x`
 
-For upgrade instructions, see the [minor upgrade guide](https://docs.percona.com/postgresql/15/minor-upgrade.html).
+For upgrade instructions, see the [minor upgrade guide](https://docs.percona.com/postgresql/15/minor-upgrade.md).

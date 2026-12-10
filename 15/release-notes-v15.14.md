@@ -2,7 +2,7 @@
 
 # Percona Distribution for PostgreSQL 15.14 (2025-09-15)
 
-[Installation](https://docs.percona.com/postgresql/15/installing.html)
+[Installation](https://docs.percona.com/postgresql/15/installing.md)
 
 Percona Distribution for PostgreSQL is a solution that includes PostgreSQL server and the collection of tools from PostgreSQL community. These tools are tested to work together and serve to assist you in deploying and managing PostgreSQL.
 
@@ -14,7 +14,7 @@ This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 15.1
 
 ### Tarball updates
 
-The [installation preconditions for tarballs](https://docs.percona.com/postgresql/15/tarball.html) now include an extra step for RHEL, Rocky Linux, or Oracle Linux 10: installing the `acl` package.
+The [installation preconditions for tarballs](https://docs.percona.com/postgresql/15/tarball.md) now include an extra step for RHEL, Rocky Linux, or Oracle Linux 10: installing the `acl` package.
 
 The binary tarballs for x86_64 and ARM64 architectures have been updated in this release. The following libraries and components have new versions:
 
@@ -26,13 +26,13 @@ The binary tarballs for x86_64 and ARM64 architectures have been updated in this
 - PGBACKREST: 2.56.0
 - PATRONI: 4.0.6
 
-See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/15/tarball.html) for the download links.
+See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/15/tarball.md) for the download links.
 
 ### SBOMs available for download
 
 Percona now provides Software Bill of Materials (SBOMs) to support compliance and security audits. SBOM files are available for tarball builds.
 
-See [Software Bill of Materials (SBOMs)](https://docs.percona.com/postgresql/15/sboms.html) for the full list.
+See [Software Bill of Materials (SBOMs)](https://docs.percona.com/postgresql/15/sboms.md) for the full list.
 
 ### Addressed CVEs
 
@@ -44,7 +44,7 @@ This release includes important security measures that address the following CVE
 
 During an upgrade on RHEL, you may encounter the following error:
 
-```
+```text
 Unknown Error occurred: Transaction test error:
   file /usr/share/postgresql-common/server/postgresql.mk from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
   file /usr/share/postgresql-common/t/040_upgrade.t from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev

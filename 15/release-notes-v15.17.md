@@ -2,7 +2,7 @@
 
 # Percona Distribution for PostgreSQL 15.17 (2026-02-26)
 
-[Installation](https://docs.percona.com/postgresql/15/installing.html)
+[Installation](https://docs.percona.com/postgresql/15/installing.md)
 
 Percona Distribution for PostgreSQL is a solution that includes PostgreSQL server and the collection of tools from PostgreSQL community. These tools are tested to work together and serve to assist you in deploying and managing PostgreSQL.
 
@@ -27,7 +27,7 @@ The binary tarballs for x86_64 and ARM64 architectures have been updated in this
 - postgis: 3.5.5
 - ydiff: 1.4.2
 
-See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/15/tarball.html) for the download links.
+See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/15/tarball.md) for the download links.
 
 ### Addressed CVEs
 
@@ -39,7 +39,7 @@ This release includes important security measures that address the following CVE
 
 During an upgrade on RHEL, you may encounter the following error:
 
-```
+```text
 Unknown Error occurred: Transaction test error:
   file /usr/share/postgresql-common/server/postgresql.mk from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
   file /usr/share/postgresql-common/t/040_upgrade.t from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev

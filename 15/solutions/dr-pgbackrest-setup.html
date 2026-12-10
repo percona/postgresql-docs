@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../_images/postgresql-fav.svg">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -126,7 +126,7 @@
                  <meta property="og:image" content="https://docs.percona.com/postgresql/15/_images/postgresql.png">
                  <meta property="og:url" content="https://docs.percona.com/postgresql/">
   
-  </head>
+  <link rel="alternate" type="text/markdown" href="https://docs.percona.com/postgresql/15/solutions/dr-pgbackrest-setup.md"></head>
   
   
     
@@ -136,7 +136,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/15/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/15/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/postgresql/15/solutions/dr-pgbackrest-setup.md" tabindex="-1">https://docs.percona.com/postgresql/15/solutions/dr-pgbackrest-setup.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -4137,13 +4137,13 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Define the hostname for every server in the <code>/etc/hostname</code> file. The following are the examples of how the <code>/etc/hostname</code> file in three nodes looks like:</p>
-<div class="highlight"><pre><span></span><code>cat /etc/hostname
+<div class="language-text highlight"><pre><span></span><code>cat /etc/hostname
 pg-primary
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>cat /etc/hostname
+<div class="language-text highlight"><pre><span></span><code>cat /etc/hostname
 pg-repo
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>cat /etc/hostname
+<div class="language-text highlight"><pre><span></span><code>cat /etc/hostname
 pg-secondary
 </code></pre></div>
 </li>
@@ -4152,14 +4152,14 @@ pg-secondary
 </li>
 </ol>
 <p>The <code>/etc/hosts</code> file  for the <code>pg-primary node</code> looks like this:</p>
-<div class="highlight"><pre><span></span><code>```
+<div class="language-text highlight"><pre><span></span><code>```
 127.0.1.1 pg-primary pg-primary
 127.0.0.1 localhost
 10.104.0.5 pg-repo
 ```
 </code></pre></div>
 <p>The <code>/etc/hosts</code> file in the <code>pg-repo</code> node looks like this:</p>
-<div class="highlight"><pre><span></span><code>```
+<div class="language-text highlight"><pre><span></span><code>```
 127.0.1.1 pg-repo pg-repo
 127.0.0.1 localhost
 10.104.0.3 pg-primary
@@ -4167,7 +4167,7 @@ pg-secondary
 ```
 </code></pre></div>
 <p>The <code>/etc/hosts</code> file in the <code>pg-secondary</code> node is shown below:</p>
-<div class="highlight"><pre><span></span><code>```
+<div class="language-text highlight"><pre><span></span><code>```
 127.0.1.1 pg-secondary pg-secondary
 127.0.0.1 localhost
 10.104.0.3 pg-primary
@@ -4179,7 +4179,7 @@ pg-secondary
 <ol>
 <li>
 <p>To set or change the password, run the following command <strong>as a root user</strong>:</p>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>passwd<span class="w"> </span>postgres
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>passwd<span class="w"> </span>postgres
 </code></pre></div>
 </li>
 <li>
@@ -4187,12 +4187,12 @@ pg-secondary
 </li>
 <li>
 <p>After setting up the password, edit the <code>/etc/ssh/sshd_config</code> file and ensure the <code>PasswordAuthentication</code> variable is set as <code>yes</code>. </p>
-<div class="highlight"><pre><span></span><code>PasswordAuthentication yes 
+<div class="language-text highlight"><pre><span></span><code>PasswordAuthentication yes 
 </code></pre></div>
 </li>
 <li>
 <p>In the <code>pg-repo</code> node, restart the <code>sshd</code> service. Without the restart, the SSH server will not allow you to connect to it using a password while adding the keys.</p>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>service<span class="w"> </span>sshd<span class="w"> </span>restart
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>service<span class="w"> </span>sshd<span class="w"> </span>restart
 </code></pre></div>
 </li>
 <li>
@@ -4204,7 +4204,7 @@ pg-secondary
 <ul>
 <li>
 <p>Generate SSH keys:   </p>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>rsa
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>rsa
 Generating<span class="w"> </span>public/private<span class="w"> </span>rsa<span class="w"> </span>key<span class="w"> </span>pair.
 Enter<span class="w"> </span>file<span class="w"> </span><span class="k">in</span><span class="w"> </span>which<span class="w"> </span>to<span class="w"> </span>save<span class="w"> </span>the<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>/root/.ssh/id_rsa<span class="o">)</span>:<span class="w"> </span>
 Enter<span class="w"> </span>passphrase<span class="w"> </span><span class="o">(</span>empty<span class="w"> </span><span class="k">for</span><span class="w"> </span>no<span class="w"> </span>passphrase<span class="o">)</span>:<span class="w"> </span>
@@ -4217,7 +4217,7 @@ The<span class="w"> </span>key<span class="w"> </span>fingerprint<span class="w"
 </li>
 <li>
 <p>Copy the public key to the <code>pg-repo</code> node:</p>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>ssh-copy-id<span class="w"> </span>-i<span class="w"> </span>~/.ssh/id_rsa.pub<span class="w"> </span>postgres@pg-repo
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>ssh-copy-id<span class="w"> </span>-i<span class="w"> </span>~/.ssh/id_rsa.pub<span class="w"> </span>postgres@pg-repo
 /usr/bin/ssh-copy-id:<span class="w"> </span>INFO:<span class="w"> </span>Source<span class="w"> </span>of<span class="w"> </span>key<span class="o">(</span>s<span class="o">)</span><span class="w"> </span>to<span class="w"> </span>be<span class="w"> </span>installed:<span class="w"> </span><span class="s2">"/root/.ssh/id_rsa.pub"</span>
 /usr/bin/ssh-copy-id:<span class="w"> </span>INFO:<span class="w"> </span>attempting<span class="w"> </span>to<span class="w"> </span>log<span class="w"> </span><span class="k">in</span><span class="w"> </span>with<span class="w"> </span>the<span class="w"> </span>new<span class="w"> </span>key<span class="o">(</span>s<span class="o">)</span>,<span class="w"> </span>to<span class="w"> </span>filter<span class="w"> </span>out<span class="w"> </span>any<span class="w"> </span>that<span class="w"> </span>are<span class="w"> </span>already<span class="w"> </span>installed
 /usr/bin/ssh-copy-id:<span class="w"> </span>INFO:<span class="w"> </span><span class="m">1</span><span class="w"> </span>key<span class="o">(</span>s<span class="o">)</span><span class="w"> </span>remain<span class="w"> </span>to<span class="w"> </span>be<span class="w"> </span>installed<span class="w"> </span>--<span class="w"> </span><span class="k">if</span><span class="w"> </span>you<span class="w"> </span>are<span class="w"> </span>prompted<span class="w"> </span>now<span class="w"> </span>it<span class="w"> </span>is<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>the<span class="w"> </span>new<span class="w"> </span>keys
@@ -4234,7 +4234,7 @@ postgres@pg-repo<span class="s1">'s password: </span>
 </li>
 <li>
 <p>To verify everything has worked as expected, run the following command from the <code>pg-primary</code> node. </p>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>ssh<span class="w"> </span>postgres@pg-repo
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>ssh<span class="w"> </span>postgres@pg-repo
 </code></pre></div>
 <p>You should be able to connect to the <code>pg-repo</code> terminal without a password.</p>
 </li>
@@ -4249,7 +4249,7 @@ postgres@pg-repo<span class="s1">'s password: </span>
 <li><a href="https://www.percona.com/doc/percona-repo-config/installing.html">Install <code>percona-release</code> <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a>.</li>
 <li>
 <p>Enable the repository:</p>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>percona-release<span class="w"> </span>setup<span class="w"> </span>ppg14
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>percona-release<span class="w"> </span>setup<span class="w"> </span>ppg15
 </code></pre></div>
 </li>
 <li>
@@ -4257,11 +4257,11 @@ postgres@pg-repo<span class="s1">'s password: </span>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_1_1">On Debian and Ubuntu</label><label for="__tabbed_1_2">On RedHat Enterprise Linux and derivatives</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>percona-postgresql-14<span class="w"> </span>-y
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>percona-postgresql-15<span class="w"> </span>-y
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>percona-postgresql14-server
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>percona-postgresql15-server
 </code></pre></div>
 </div>
 </div>
@@ -4272,13 +4272,13 @@ postgres@pg-repo<span class="s1">'s password: </span>
 <p>At this step, configure the PostgreSQL instance on the <code>pg-primary</code> node for continuous archiving of the WAL files. </p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>On Debian and Ubuntu, the path to the configuration file is <code>/etc/postgresql/14/main/postgresql.conf</code>.</p>
-<p>On RHEL and CentOS, the path to the configuration file is <code>/var/lib/pgsql/14/data/</code>.</p>
+<p>On Debian and Ubuntu, the path to the configuration file is <code>/etc/postgresql/15/main/postgresql.conf</code>.</p>
+<p>On RHEL and CentOS, the path to the configuration file is <code>/var/lib/pgsql/15/data/</code>.</p>
 </div>
 <ol>
 <li>
 <p>Edit the <code>postgresql.conf</code> configuration file to include the following changes:</p>
-<div class="highlight"><pre><span></span><code>archive_command = 'pgbackrest --stanza=prod_backup archive-push %p'
+<div class="language-text highlight"><pre><span></span><code>archive_command = 'pgbackrest --stanza=prod_backup archive-push %p'
 archive_mode = on
 listen_addresses = '*'
 log_line_prefix = ''
@@ -4288,7 +4288,7 @@ wal_level = replica
 </li>
 <li>
 <p>Once the changes are saved, restart PostgreSQL.</p>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>postgresql
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>postgresql
 </code></pre></div>
 </li>
 </ol>
@@ -4297,11 +4297,11 @@ wal_level = replica
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_2_1">On Debian / Ubuntu</label><label for="__tabbed_2_2">On RHEL / derivatives</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>percona-pgbackrest
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>percona-pgbackrest
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>percona-pgbackrest
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>percona-pgbackrest
 </code></pre></div>
 </div>
 </div>
@@ -4311,7 +4311,7 @@ wal_level = replica
 <ol>
 <li>
 <p>Configure a location and permissions for the <code>pgBackRest</code> log rotation:</p>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>-m<span class="w"> </span><span class="m">770</span><span class="w"> </span>/var/log/pgbackrest
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>-m<span class="w"> </span><span class="m">770</span><span class="w"> </span>/var/log/pgbackrest
 $<span class="w"> </span>sudo<span class="w"> </span>chown<span class="w"> </span>postgres:postgres<span class="w"> </span>/var/log/pgbackrest
 </code></pre></div>
 </li>
@@ -4319,7 +4319,7 @@ $<span class="w"> </span>sudo<span class="w"> </span>chown<span class="w"> </spa
 <p>Configure the location and permissions for the <code>pgBackRest</code> configuration file:</p>
 </li>
 </ol>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/etc/pgbackrest
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/etc/pgbackrest
 $<span class="w"> </span>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/etc/pgbackrest/conf.d
 $<span class="w"> </span>sudo<span class="w"> </span>touch<span class="w"> </span>/etc/pgbackrest/pgbackrest.conf
 $<span class="w"> </span>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</span><span class="w"> </span>/etc/pgbackrest/pgbackrest.conf
@@ -4329,7 +4329,7 @@ $<span class="w"> </span>sudo<span class="w"> </span>chmod<span class="w"> </spa
 </code></pre></div>
 <h3 id="update-pgbackrest-configuration-file-in-the-primary-node">Update <code>pgBackRest</code> configuration file in the primary node<a data-markdown-ignore class="headerlink" href="#update-pgbackrest-configuration-file-in-the-primary-node" title="Permanent link">&para;</a></h3>
 <p>Configure <code>pgBackRest</code> on the <code>pg-primary</code> node by setting up a stanza. A stanza is a set of configuration parameters that tells <code>pgBackRest</code> where to backup its files. Edit the <code>/etc/pgbackrest/pgbackrest.conf</code> file in the <code>pg-primary</code> node to include the following lines:</p>
-<div class="highlight"><pre><span></span><code>[global]
+<div class="language-text highlight"><pre><span></span><code>[global]
 repo1-host=pg-repo 
 repo1-host-user=postgres
 process-max=2
@@ -4342,7 +4342,7 @@ pg1-path=/var/lib/postgresql/15/main
 <p>You can see the <code>pg1-path</code> attribute for the <code>prod_backup</code> stanza has been set to the PostgreSQL data folder.</p>
 <h3 id="update-pgbackrest-configuration-file-in-the-remote-backup-repository-node">Update <code>pgBackRest</code> configuration file in the remote backup repository node<a data-markdown-ignore class="headerlink" href="#update-pgbackrest-configuration-file-in-the-remote-backup-repository-node" title="Permanent link">&para;</a></h3>
 <p>Add a stanza for the <code>pgBackRest</code> in the <code>pg-repo</code> node. Edit the <code>/etc/pgbackrest/pgbackrest.conf</code> configuration file to include the following lines:</p>
-<div class="highlight"><pre><span></span><code>[global]
+<div class="language-text highlight"><pre><span></span><code>[global]
 repo1-path=/home/pgbackrest/pg_backup
 repo1-retention-full=2
 process-max=2
@@ -4352,14 +4352,14 @@ start-fast=y
 stop-auto=y
 
 [prod_backup]
-pg1-path=/var/lib/postgresql/14/main
+pg1-path=/var/lib/postgresql/15/main
 pg1-host=pg-primary
 pg1-host-user=postgres
 pg1-port = 5432
 </code></pre></div>
 <h3 id="initialize-pgbackrest-stanza-in-the-remote-backup-repository-node">Initialize <code>pgBackRest</code> stanza in the remote backup repository node<a data-markdown-ignore class="headerlink" href="#initialize-pgbackrest-stanza-in-the-remote-backup-repository-node" title="Permanent link">&para;</a></h3>
 <p>After the configuration files are set up, it’s now time to initialize the <code>pgBackRest</code> stanza. Run the following command in the remote backup repository node (<code>pg-repo</code>).</p>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>pgbackrest<span class="w"> </span>--stanza<span class="o">=</span>prod_backup<span class="w"> </span>stanza-create
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>pgbackrest<span class="w"> </span>--stanza<span class="o">=</span>prod_backup<span class="w"> </span>stanza-create
 <span class="m">2021</span>-11-07<span class="w"> </span><span class="m">11</span>:08:18.157<span class="w"> </span>P00<span class="w">   </span>INFO:<span class="w"> </span>stanza-create<span class="w"> </span><span class="nb">command</span><span class="w"> </span>begin<span class="w"> </span><span class="m">2</span>.36:<span class="w"> </span>--exec-id<span class="o">=</span><span class="m">155883</span>-2277a3e7<span class="w"> </span>--log-level-console<span class="o">=</span>info<span class="w"> </span>--log-level-file<span class="o">=</span>off<span class="w"> </span>--pg1-host<span class="o">=</span>pg-primary<span class="w"> </span>--pg1-host-user<span class="o">=</span>postgres<span class="w"> </span>--pg1-path<span class="o">=</span>/var/lib/postgresql/14/main<span class="w"> </span>--pg1-port<span class="o">=</span><span class="m">5432</span><span class="w"> </span>--repo1-path<span class="o">=</span>/home/pgbackrest/pg_backup<span class="w"> </span>--stanza<span class="o">=</span>prod_backup
 <span class="m">2021</span>-11-07<span class="w"> </span><span class="m">11</span>:08:19.453<span class="w"> </span>P00<span class="w">   </span>INFO:<span class="w"> </span>stanza-create<span class="w"> </span><span class="k">for</span><span class="w"> </span>stanza<span class="w"> </span><span class="s1">'prod_backup'</span><span class="w"> </span>on<span class="w"> </span>repo1
 <span class="m">2021</span>-11-07<span class="w"> </span><span class="m">11</span>:08:19.566<span class="w"> </span>P00<span class="w">   </span>INFO:<span class="w"> </span>stanza-create<span class="w"> </span><span class="nb">command</span><span class="w"> </span>end:<span class="w"> </span>completed<span class="w"> </span>successfully<span class="w"> </span><span class="o">(</span>1412ms<span class="o">)</span>
@@ -4371,7 +4371,7 @@ pg1-port = 5432
 <ol>
 <li>
 <p>To start our testing, let’s create a table in the <code>postgres</code> database in the <code>pg-primary</code> node and add some data.</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">CUSTOMER</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="nb">text</span><span class="p">);</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">CUSTOMER</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">integer</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="nb">text</span><span class="p">);</span>
 <span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">CUSTOMER</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="s1">'john'</span><span class="p">);</span>
 <span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">CUSTOMER</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="s1">'martha'</span><span class="p">);</span>
 <span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">CUSTOMER</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="s1">'mary'</span><span class="p">);</span>
@@ -4381,18 +4381,18 @@ pg1-port = 5432
 <p>Take a full backup of the database instance. Run the following commands from the <code>pg-repo</code> node:</p>
 </li>
 </ol>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>pgbackrest<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w">  </span>--stanza<span class="o">=</span>prod_backup<span class="w"> </span>backup<span class="w"> </span>--type<span class="o">=</span>full
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>pgbackrest<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w">  </span>--stanza<span class="o">=</span>prod_backup<span class="w"> </span>backup<span class="w"> </span>--type<span class="o">=</span>full
 </code></pre></div>
 <p>If you want an incremental backup, you can omit the <code>type</code> attribute. By default, <code>pgBackRest</code> always takes an incremental backup except the first backup of the cluster which is always a full backup. </p>
 <p>If you need a differential backup,  use <em>diff</em> for the <code>type</code> field:</p>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>pgbackrest<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>--stanza<span class="o">=</span>prod_backup<span class="w"> </span>backup<span class="w"> </span>--type<span class="o">=</span>diff
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>pgbackrest<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>--stanza<span class="o">=</span>prod_backup<span class="w"> </span>backup<span class="w"> </span>--type<span class="o">=</span>diff
 </code></pre></div>
 <h3 id="use-case-2-restore-a-postgresql-instance-from-a-full-backup">Use Case 2: Restore a PostgreSQL Instance from a full backup<a data-markdown-ignore class="headerlink" href="#use-case-2-restore-a-postgresql-instance-from-a-full-backup" title="Permanent link">&para;</a></h3>
 <p>For testing purposes, let&rsquo;s &ldquo;damage&rdquo; the PostgreSQL instance. </p>
 <ol>
 <li>
 <p>Run the following command in the <code>pg-primary</code> node to delete the main data directory.</p>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/lib/postgresql/14/main/*
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/lib/postgresql/15/main/*
 </code></pre></div>
 </li>
 <li>
@@ -4400,17 +4400,17 @@ pg1-port = 5432
 <ul>
 <li>Stop the <code>postgresql</code> instance</li>
 </ul>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>postgresql
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>postgresql
 </code></pre></div>
 <ul>
 <li>Restore the backup:</li>
 </ul>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>pgbackrest<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>--stanza<span class="o">=</span>prod_backup<span class="w"> </span>restore
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>pgbackrest<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>--stanza<span class="o">=</span>prod_backup<span class="w"> </span>restore
 </code></pre></div>
 <ul>
 <li>Start the <code>postgresql</code> instance</li>
 </ul>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>postgresql
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>postgresql
 </code></pre></div>
 </li>
 <li>
@@ -4424,7 +4424,7 @@ pg1-port = 5432
 <ol>
 <li>
 <p>Take a timestamp when the database is stable and error-free. Run the following command from the <code>psql</code>prompt.</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">;</span>
 <span class="w">       </span><span class="k">current_timestamp</span><span class="w">       </span>
 <span class="c1">-------------------------------</span>
 <span class="w"> </span><span class="mi">2021</span><span class="o">-</span><span class="mi">11</span><span class="o">-</span><span class="mi">07</span><span class="w"> </span><span class="mi">11</span><span class="p">:</span><span class="mi">55</span><span class="p">:</span><span class="mi">47</span><span class="p">.</span><span class="mi">952405</span><span class="o">+</span><span class="mi">00</span>
@@ -4434,7 +4434,7 @@ pg1-port = 5432
 </li>
 <li>
 <p>Delete one of the customer records added before.</p>
-<div class="highlight"><pre><span></span><code><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">CUSTOMER</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">ID</span><span class="o">=</span><span class="mi">3</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">CUSTOMER</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">ID</span><span class="o">=</span><span class="mi">3</span><span class="p">;</span>
 </code></pre></div>
 </li>
 <li>
@@ -4442,24 +4442,24 @@ pg1-port = 5432
 <ul>
 <li>Stop the <code>postgresql</code> instance</li>
 </ul>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>postgresql
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>postgresql
 </code></pre></div>
 <ul>
 <li>Restore the backup</li>
 </ul>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>pgbackrest<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>--stanza<span class="o">=</span>prod_backup<span class="w"> </span>--delta<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>pgbackrest<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>--stanza<span class="o">=</span>prod_backup<span class="w"> </span>--delta<span class="w"> </span><span class="se">\</span>
 --type<span class="o">=</span><span class="nb">time</span><span class="w"> </span><span class="s2">"--target= 2021-11-07 11:55:47.952405+00"</span><span class="w"> </span><span class="se">\</span>
 --target-action<span class="o">=</span>promote<span class="w"> </span>restore
 </code></pre></div>
 <ul>
 <li>Start the <code>postgresql</code> instance</li>
 </ul>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>postgresql
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>postgresql
 </code></pre></div>
 </li>
 <li>
 <p>Check the database table to see if the record has been restored.</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">customer</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">customer</span><span class="p">;</span>
 <span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">|</span><span class="w">  </span><span class="n">name</span><span class="w">  </span>
 <span class="c1">----+--------</span>
 <span class="w">  </span><span class="mi">1</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">john</span>
@@ -4472,7 +4472,7 @@ pg1-port = 5432
 <h3 id="use-case-4-restoring-to-a-separate-postgresql-instance">Use Case 4: Restoring to a Separate PostgreSQL Instance<a data-markdown-ignore class="headerlink" href="#use-case-4-restoring-to-a-separate-postgresql-instance" title="Permanent link">&para;</a></h3>
 <p>Sometimes a PostgreSQL server may encounter hardware issues and become completely inaccessible. In such cases, we will need to recover the database to a separate instance where <code>pgBackRest</code> is not initially configured. To restore the instance to a separate host, you have to first install both PostgreSQL and <code>pgBackRest</code> in this host. </p>
 <p>In our test setup, we already have PostgreSQL and <code>pgBackRest</code> installed in the third node, <code>pg-secondary</code>. Change the <code>pgBackRest</code> configuration file in the <code>pg-secondary</code> node as shown below.</p>
-<div class="highlight"><pre><span></span><code>[global]
+<div class="language-text highlight"><pre><span></span><code>[global]
 repo1-host=pg-repo
 repo1-host-user=postgres
 process-max=2
@@ -4480,14 +4480,14 @@ log-level-console=info
 log-level-file=debug
 
 [prod_backup]
-pg1-path=/var/lib/postgresql/14/main
+pg1-path=/var/lib/postgresql/15/main
 </code></pre></div>
 <p>There should be bidirectional passwordless SSH communication between <code>pg-repo</code> and <code>pg-secondary</code>. Refer to the <a href="#set-up-passwordless-ssh">Set up passwordless SSH</a> section for the steps, if you haven’t configured it. </p>
 <p>Stop the PostgreSQL instance</p>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>postgresql
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>postgresql
 </code></pre></div>
 <p>Restore the database backup from <code>pg-repo</code> to <code>pg-secondary</code>.</p>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>pgbackrest<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>--stanza<span class="o">=</span>prod_backup<span class="w"> </span>--delta<span class="w"> </span>restore
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>pgbackrest<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>--stanza<span class="o">=</span>prod_backup<span class="w"> </span>--delta<span class="w"> </span>restore
 
 <span class="m">2021</span>-11-07<span class="w"> </span><span class="m">13</span>:34:08.897<span class="w"> </span>P00<span class="w">   </span>INFO:<span class="w"> </span>restore<span class="w"> </span><span class="nb">command</span><span class="w"> </span>begin<span class="w"> </span><span class="m">2</span>.36:<span class="w"> </span>--delta<span class="w"> </span>--exec-id<span class="o">=</span><span class="m">109728</span>-d81c7b0b<span class="w"> </span>--log-level-console<span class="o">=</span>info<span class="w"> </span>--log-level-file<span class="o">=</span>debug<span class="w"> </span>--pg1-path<span class="o">=</span>/var/lib/postgresql/14/main<span class="w"> </span>--process-max<span class="o">=</span><span class="m">2</span><span class="w"> </span>--repo1-host<span class="o">=</span>pg-repo<span class="w"> </span>--repo1-host-user<span class="o">=</span>postgres<span class="w"> </span>--stanza<span class="o">=</span>prod_backup
 <span class="m">2021</span>-11-07<span class="w"> </span><span class="m">13</span>:34:09.784<span class="w"> </span>P00<span class="w">   </span>INFO:<span class="w"> </span>repo1:<span class="w"> </span>restore<span class="w"> </span>backup<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="m">20211107</span>-111534F_20211107-131807I,<span class="w"> </span>recovery<span class="w"> </span>will<span class="w"> </span>start<span class="w"> </span>at<span class="w"> </span><span class="m">2021</span>-11-07<span class="w"> </span><span class="m">13</span>:18:07
@@ -4498,10 +4498,10 @@ pg1-path=/var/lib/postgresql/14/main
 <span class="m">2021</span>-11-07<span class="w"> </span><span class="m">13</span>:34:11.820<span class="w"> </span>P00<span class="w">   </span>INFO:<span class="w"> </span>restore<span class="w"> </span><span class="nb">command</span><span class="w"> </span>end:<span class="w"> </span>completed<span class="w"> </span>successfully<span class="w"> </span><span class="o">(</span>2924ms<span class="o">)</span>
 </code></pre></div>
 <p>After the restore completes successfully, restart PostgreSQL:</p>
-<div class="highlight" data-promp="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>postgresql
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>postgresql
 </code></pre></div>
 <p>Check the database contents from the local <code>psql</code> shell. </p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">customer</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">customer</span><span class="p">;</span>
 <span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">|</span><span class="w">  </span><span class="n">name</span><span class="w">  </span>
 <span class="c1">----+--------</span>
 <span class="w">  </span><span class="mi">1</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">john</span>
@@ -4531,7 +4531,7 @@ pg1-path=/var/lib/postgresql/14/main
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="July 10, 2025 13:42:37 UTC">July 10, 2025</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 11:06:56 UTC">December 2, 2026</span>
   </span>
 
     
@@ -4633,8 +4633,6 @@ pg1-path=/var/lib/postgresql/14/main
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/version-select.js"></script>
       

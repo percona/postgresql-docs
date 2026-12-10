@@ -2,9 +2,9 @@
 
 # Percona Distribution for PostgreSQL 15.2 Update (2023-05-22)
 
-| Release date:     | May 22, 2023                                                                                             |
-| ----------------- | -------------------------------------------------------------------------------------------------------- |
-| **Installation**: | [Installing Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/15/installing.html) |
+| Release date:     | May 22, 2023                                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------------------------ |
+| **Installation**: | [Installing Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/15/installing.md) |
 
 Percona Distribution for PostgreSQL is a solution with the collection of tools from PostgreSQL community that are tested to work together and serve to assist you in deploying and managing PostgreSQL. The aim of Percona Distribution for PostgreSQL is to address the operational issues like High-Availability, Disaster Recovery, Security, Performance and Scalability and others that enterprises are facing.
 

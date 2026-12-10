@@ -16,9 +16,9 @@ To effectively solve database administration tasks, master these essential topic
 
 - [Backup and restore](https://www.postgresql.org/docs/current/backup.html)
 - [Authentication](https://www.postgresql.org/docs/15/auth-methods.html) and role-based access control
-- [PostgreSQL contrib extensions and modules](https://docs.percona.com/postgresql/15/contrib.html)
+- [PostgreSQL contrib extensions and modules](https://docs.percona.com/postgresql/15/contrib.md)
 - [Monitor PostgreSQL with Percona Monitoring and Management](https://docs.percona.com/percona-monitoring-and-management/quickstart/index.html)
 
 Also, check out our solutions to help you meet the requirements of your organization.
 
-[Solutions](https://docs.percona.com/postgresql/15/solutions.html)
+[Solutions](https://docs.percona.com/postgresql/15/solutions.md)

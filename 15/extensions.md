@@ -6,13 +6,13 @@ Percona Distribution for PostgreSQL includes a set of extensions that have been 
 
 The set of extensions includes the following:
 
-- [PostgreSQL contrib modules and utilities](https://docs.percona.com/postgresql/15/contrib.html)
+- [PostgreSQL contrib modules and utilities](https://docs.percona.com/postgresql/15/contrib.md)
 
 - Extensions authored by Percona:
 
   - [`pg_stat_monitor`](https://docs.percona.com/pg-stat-monitor/index.html.md)
 
-- [Third-party components](https://docs.percona.com/postgresql/15/third-party.html)
+- [Third-party components](https://docs.percona.com/postgresql/15/third-party.md)
 
 - Extra modules, not included in Percona Distribution for PostgreSQL but tested to work with it and supported by Percona.
 

@@ -2,7 +2,7 @@
 
 # Deploying backup and disaster recovery solution in Percona Distribution for PostgreSQL
 
-This document provides instructions of how to set up and test the backup and disaster recovery solution in Percona Distribution for PostgreSQL with `pgBackRest`. For technical overview and architecture description of this solution, refer to [Backup and disaster recovery in Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/15/solutions/backup-recovery.html).
+This document provides instructions of how to set up and test the backup and disaster recovery solution in Percona Distribution for PostgreSQL with `pgBackRest`. For technical overview and architecture description of this solution, refer to [Backup and disaster recovery in Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/15/solutions/backup-recovery.md).
 
 ## Deployment
 
@@ -20,17 +20,17 @@ In our architecture, the `pgBackRest` repository is located on a remote host. To
 
 1. Define the hostname for every server in the `/etc/hostname` file. The following are the examples of how the `/etc/hostname` file in three nodes looks like:
 
-   ```
+   ```text
    cat /etc/hostname
    pg-primary
    ```
 
-   ```
+   ```text
    cat /etc/hostname
    pg-repo
    ```
 
-   ```
+   ```text
    cat /etc/hostname
    pg-secondary
    ```
@@ -39,7 +39,7 @@ In our architecture, the `pgBackRest` repository is located on a remote host. To
 
 The `/etc/hosts` file for the `pg-primary node` looks like this:
 
-```
+```text
 ```
 
 127.0.1.1 pg-primary pg-primary 127.0.0.1 localhost 10.104.0.5 pg-repo
@@ -49,7 +49,7 @@ The `/etc/hosts` file for the `pg-primary node` looks like this:
 
 The `/etc/hosts` file in the `pg-repo` node looks like this:
 
-```
+```text
 ```
 
 127.0.1.1 pg-repo pg-repo 127.0.0.1 localhost 10.104.0.3 pg-primary 10.104.0.4 pg-secondary
@@ -59,7 +59,7 @@ The `/etc/hosts` file in the `pg-repo` node looks like this:
 
 The `/etc/hosts` file in the `pg-secondary` node is shown below:
 
-```
+```text
 ```
 
 127.0.1.1 pg-secondary pg-secondary 127.0.0.1 localhost 10.104.0.3 pg-primary 10.104.0.5 pg-repo
@@ -73,7 +73,7 @@ Before setting up passwordless SSH, ensure that the *postgres* user in all three
 
 1. To set or change the password, run the following command **as a root user**:
 
-   ```
+   ```bash
    $ passwd postgres
    ```
 
@@ -81,13 +81,13 @@ Before setting up passwordless SSH, ensure that the *postgres* user in all three
 
 1. After setting up the password, edit the `/etc/ssh/sshd_config` file and ensure the `PasswordAuthentication` variable is set as `yes`.
 
-   ```
+   ```text
    PasswordAuthentication yes
    ```
 
 1. In the `pg-repo` node, restart the `sshd` service. Without the restart, the SSH server will not allow you to connect to it using a password while adding the keys.
 
-   ```
+   ```bash
    $ sudo service sshd restart
    ```
 
@@ -99,7 +99,7 @@ Before setting up passwordless SSH, ensure that the *postgres* user in all three
 
    - Generate SSH keys:
 
-     ```
+     ```bash
      $ ssh-keygen -t rsa
      Generating public/private rsa key pair.
      Enter file in which to save the key (/root/.ssh/id_rsa): 
@@ -113,7 +113,7 @@ Before setting up passwordless SSH, ensure that the *postgres* user in all three
 
    - Copy the public key to the `pg-repo` node:
 
-     ```
+     ```bash
      $ ssh-copy-id -i ~/.ssh/id_rsa.pub postgres@pg-repo
      /usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/root/.ssh/id_rsa.pub"
      /usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
@@ -129,7 +129,7 @@ Before setting up passwordless SSH, ensure that the *postgres* user in all three
 
 1. To verify everything has worked as expected, run the following command from the `pg-primary` node.
 
-   ```
+   ```bash
    $ ssh postgres@pg-repo
    ```
 
@@ -147,22 +147,22 @@ Install Percona Distribution for PostgreSQL in the primary and the secondary nod
 
 1. Enable the repository:
 
-   ```
-   $ sudo percona-release setup ppg14
+   ```bash
+   $ sudo percona-release setup ppg15
    ```
 
 1. Install Percona Distribution for PostgreSQL packages
 
    **On Debian and Ubuntu**
 
-   ```
-   $ sudo apt install percona-postgresql-14 -y
+   ```bash
+   $ sudo apt install percona-postgresql-15 -y
    ```
 
    **On RedHat Enterprise Linux and derivatives**
 
-   ```
-   $ sudo yum install percona-postgresql14-server
+   ```bash
+   $ sudo yum install percona-postgresql15-server
    ```
 
 ### Configure PostgreSQL on the primary node for continuous backup
@@ -171,13 +171,13 @@ At this step, configure the PostgreSQL instance on the `pg-primary` node for con
 
 Note
 
-On Debian and Ubuntu, the path to the configuration file is `/etc/postgresql/14/main/postgresql.conf`.
+On Debian and Ubuntu, the path to the configuration file is `/etc/postgresql/15/main/postgresql.conf`.
 
-On RHEL and CentOS, the path to the configuration file is `/var/lib/pgsql/14/data/`.
+On RHEL and CentOS, the path to the configuration file is `/var/lib/pgsql/15/data/`.
 
 1. Edit the `postgresql.conf` configuration file to include the following changes:
 
-   ```
+   ```text
    archive_command = 'pgbackrest --stanza=prod_backup archive-push %p'
    archive_mode = on
    listen_addresses = '*'
@@ -188,7 +188,7 @@ On RHEL and CentOS, the path to the configuration file is `/var/lib/pgsql/14/dat
 
 1. Once the changes are saved, restart PostgreSQL.
 
-   ```
+   ```bash
    $ sudo systemctl restart postgresql
    ```
 
@@ -198,13 +198,13 @@ Install `pgBackRest` in all three instances from Percona repository. Use the fol
 
 **On Debian / Ubuntu**
 
-```
+```bash
 $ sudo apt-get install percona-pgbackrest
 ```
 
 **On RHEL / derivatives**
 
-```
+```bash
 $ sudo yum install percona-pgbackrest
 ```
 
@@ -214,14 +214,14 @@ Run the following commands on all three nodes to set up the required configurati
 
 1. Configure a location and permissions for the `pgBackRest` log rotation:
 
-   ```
+   ```bash
    $ sudo mkdir -p -m 770 /var/log/pgbackrest
    $ sudo chown postgres:postgres /var/log/pgbackrest
    ```
 
 1. Configure the location and permissions for the `pgBackRest` configuration file:
 
-```
+```bash
 $ sudo mkdir -p /etc/pgbackrest
 $ sudo mkdir -p /etc/pgbackrest/conf.d
 $ sudo touch /etc/pgbackrest/pgbackrest.conf
@@ -235,7 +235,7 @@ $ sudo chmod postgres:postgres /home/pgbackrest
 
 Configure `pgBackRest` on the `pg-primary` node by setting up a stanza. A stanza is a set of configuration parameters that tells `pgBackRest` where to backup its files. Edit the `/etc/pgbackrest/pgbackrest.conf` file in the `pg-primary` node to include the following lines:
 
-```
+```text
 [global]
 repo1-host=pg-repo 
 repo1-host-user=postgres
@@ -253,7 +253,7 @@ You can see the `pg1-path` attribute for the `prod_backup` stanza has been set t
 
 Add a stanza for the `pgBackRest` in the `pg-repo` node. Edit the `/etc/pgbackrest/pgbackrest.conf` configuration file to include the following lines:
 
-```
+```text
 [global]
 repo1-path=/home/pgbackrest/pg_backup
 repo1-retention-full=2
@@ -264,7 +264,7 @@ start-fast=y
 stop-auto=y
 
 [prod_backup]
-pg1-path=/var/lib/postgresql/14/main
+pg1-path=/var/lib/postgresql/15/main
 pg1-host=pg-primary
 pg1-host-user=postgres
 pg1-port = 5432
@@ -274,7 +274,7 @@ pg1-port = 5432
 
 After the configuration files are set up, it’s now time to initialize the `pgBackRest` stanza. Run the following command in the remote backup repository node (`pg-repo`).
 
-```
+```bash
 $ sudo -u postgres pgbackrest --stanza=prod_backup stanza-create
 2021-11-07 11:08:18.157 P00   INFO: stanza-create command begin 2.36: --exec-id=155883-2277a3e7 --log-level-console=info --log-level-file=off --pg1-host=pg-primary --pg1-host-user=postgres --pg1-path=/var/lib/postgresql/14/main --pg1-port=5432 --repo1-path=/home/pgbackrest/pg_backup --stanza=prod_backup
 2021-11-07 11:08:19.453 P00   INFO: stanza-create for stanza 'prod_backup' on repo1
@@ -291,7 +291,7 @@ This section covers a few use cases where `pgBackRest` can back up and restore d
 
 1. To start our testing, let’s create a table in the `postgres` database in the `pg-primary` node and add some data.
 
-   ```
+   ```sql
    CREATE TABLE CUSTOMER (id integer, name text);
    INSERT INTO CUSTOMER VALUES (1,'john');
    INSERT INTO CUSTOMER VALUES (2,'martha');
@@ -300,7 +300,7 @@ This section covers a few use cases where `pgBackRest` can back up and restore d
 
 1. Take a full backup of the database instance. Run the following commands from the `pg-repo` node:
 
-```
+```bash
 $ pgbackrest -u postgres  --stanza=prod_backup backup --type=full
 ```
 
@@ -308,7 +308,7 @@ If you want an incremental backup, you can omit the `type` attribute. By default
 
 If you need a differential backup, use *diff* for the `type` field:
 
-```
+```bash
 $ pgbackrest -u postgres --stanza=prod_backup backup --type=diff
 ```
 
@@ -318,27 +318,27 @@ For testing purposes, let’s “damage” the PostgreSQL instance.
 
 1. Run the following command in the `pg-primary` node to delete the main data directory.
 
-   ```
-   $ rm -rf /var/lib/postgresql/14/main/*
+   ```bash
+   $ rm -rf /var/lib/postgresql/15/main/*
    ```
 
 1. To restore the backup, run the following commands.
 
    - Stop the `postgresql` instance
 
-   ```
+   ```bash
    $ sudo systemctl stop postgresql
    ```
 
    - Restore the backup:
 
-   ```
+   ```bash
    $ pgbackrest -u postgres --stanza=prod_backup restore
    ```
 
    - Start the `postgresql` instance
 
-   ```
+   ```bash
    $ sudo systemctl start postgresql
    ```
 
@@ -354,7 +354,7 @@ To test this use case, do the following:
 
 1. Take a timestamp when the database is stable and error-free. Run the following command from the `psql`prompt.
 
-   ```
+   ```sql
    SELECT CURRENT_TIMESTAMP;
           current_timestamp       
    -------------------------------
@@ -366,7 +366,7 @@ To test this use case, do the following:
 
 1. Delete one of the customer records added before.
 
-   ```
+   ```sql
    DELETE FROM CUSTOMER WHERE ID=3;
    ```
 
@@ -374,13 +374,13 @@ To test this use case, do the following:
 
    - Stop the `postgresql` instance
 
-   ```
+   ```bash
    $ sudo systemctl stop postgresql
    ```
 
    - Restore the backup
 
-   ```
+   ```bash
    $ pgbackrest -u postgres --stanza=prod_backup --delta \
    --type=time "--target= 2021-11-07 11:55:47.952405+00" \
    --target-action=promote restore
@@ -388,13 +388,13 @@ To test this use case, do the following:
 
    - Start the `postgresql` instance
 
-   ```
+   ```bash
    $ sudo systemctl start postgresql
    ```
 
 1. Check the database table to see if the record has been restored.
 
-   ```
+   ```sql
    SELECT * FROM customer;
     id |  name  
    ----+--------
@@ -410,7 +410,7 @@ Sometimes a PostgreSQL server may encounter hardware issues and become completel
 
 In our test setup, we already have PostgreSQL and `pgBackRest` installed in the third node, `pg-secondary`. Change the `pgBackRest` configuration file in the `pg-secondary` node as shown below.
 
-```
+```text
 [global]
 repo1-host=pg-repo
 repo1-host-user=postgres
@@ -419,20 +419,20 @@ log-level-console=info
 log-level-file=debug
 
 [prod_backup]
-pg1-path=/var/lib/postgresql/14/main
+pg1-path=/var/lib/postgresql/15/main
 ```
 
 There should be bidirectional passwordless SSH communication between `pg-repo` and `pg-secondary`. Refer to the [Set up passwordless SSH](#set-up-passwordless-ssh) section for the steps, if you haven’t configured it.
 
 Stop the PostgreSQL instance
 
-```
+```bash
 $ sudo systemctl stop postgresql
 ```
 
 Restore the database backup from `pg-repo` to `pg-secondary`.
 
-```
+```bash
 $ pgbackrest -u postgres --stanza=prod_backup --delta restore
 
 2021-11-07 13:34:08.897 P00   INFO: restore command begin 2.36: --delta --exec-id=109728-d81c7b0b --log-level-console=info --log-level-file=debug --pg1-path=/var/lib/postgresql/14/main --process-max=2 --repo1-host=pg-repo --repo1-host-user=postgres --stanza=prod_backup
@@ -446,13 +446,13 @@ $ pgbackrest -u postgres --stanza=prod_backup --delta restore
 
 After the restore completes successfully, restart PostgreSQL:
 
-```
+```bash
 $ sudo systemctl start postgresql
 ```
 
 Check the database contents from the local `psql` shell.
 
-```
+```sql
 SELECT * FROM customer;
  id |  name  
 ----+--------

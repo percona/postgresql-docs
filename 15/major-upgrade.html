@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="_images/postgresql-fav.svg">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -126,7 +126,7 @@
                  <meta property="og:image" content="https://docs.percona.com/postgresql/15/_images/postgresql.png">
                  <meta property="og:url" content="https://docs.percona.com/postgresql/">
   
-  </head>
+  <link rel="alternate" type="text/markdown" href="https://docs.percona.com/postgresql/15/major-upgrade.md"></head>
   
   
     
@@ -136,7 +136,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/15/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/15/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/postgresql/15/major-upgrade.md" tabindex="-1">https://docs.percona.com/postgresql/15/major-upgrade.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -3860,6 +3860,9 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 so the system is usable.</p>
 </li>
 <li>
+<p>If you use <code>pgaudit</code>, recreate the extension in each database where it is installed. See <a href="#pgaudit-after-a-major-upgrade">pgaudit after a major upgrade</a>.</p>
+</li>
+<li>
 <p>Delete old packages and configuration files.</p>
 </li>
 </ol>
@@ -3881,17 +3884,17 @@ so the system is usable.</p>
 <p>Enable Percona repository</p>
 </li>
 </ul>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>percona-release<span class="w"> </span>setup<span class="w"> </span>ppg-15
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>percona-release<span class="w"> </span>setup<span class="w"> </span>ppg-15
 </code></pre></div>
 <ul>
 <li>Install Percona Distribution for PostgreSQL 15 package</li>
 </ul>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>percona-postgresql-15
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>percona-postgresql-15
 </code></pre></div>
 </li>
 <li>
 <p>Stop the <code>postgresql</code> service.</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>postgresql.service
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>postgresql.service
 </code></pre></div>
 <p>This stops both Percona Distribution for PostgreSQL 14 and 15.</p>
 </li>
@@ -3900,23 +3903,23 @@ so the system is usable.</p>
 <ul>
 <li>Log in as the <code>postgres</code> user</li>
 </ul>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>su<span class="w"> </span>postgres
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>su<span class="w"> </span>postgres
 </code></pre></div>
 <ul>
 <li>Check if you can upgrade Percona Distribution for PostgreSQL from 14 to 15</li>
 </ul>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>pg_upgradecluster<span class="w"> </span><span class="m">14</span><span class="w"> </span>main<span class="w"> </span>--check
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>pg_upgradecluster<span class="w"> </span><span class="m">14</span><span class="w"> </span>main<span class="w"> </span>--check
 <span class="c1"># Sample output: pg_upgradecluster pre-upgrade checks ok</span>
 </code></pre></div>
 <p>The <code>--check</code> flag here instructs <code>pg_upgrade</code> to only check the upgrade without changing any data.</p>
 <ul>
 <li>Upgrade the Percona Distribution for PostgreSQL</li>
 </ul>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>pg_upgradecluster<span class="w"> </span><span class="m">14</span><span class="w"> </span>main
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>pg_upgradecluster<span class="w"> </span><span class="m">14</span><span class="w"> </span>main
 </code></pre></div>
 <p><details>
     <summary>Sample output (click to expand)</summary>
-    <div class="highlight"><pre><span></span><code>Upgrading<span class="w"> </span>cluster<span class="w"> </span><span class="m">14</span>/main<span class="w"> </span>to<span class="w"> </span><span class="m">15</span>/main<span class="w"> </span>...
+    <div class="language-bash highlight"><pre><span></span><code>Upgrading<span class="w"> </span>cluster<span class="w"> </span><span class="m">14</span>/main<span class="w"> </span>to<span class="w"> </span><span class="m">15</span>/main<span class="w"> </span>...
 Stopping<span class="w"> </span>old<span class="w"> </span>cluster...
 Restarting<span class="w"> </span>old<span class="w"> </span>cluster<span class="w"> </span>with<span class="w"> </span>restricted<span class="w"> </span>connections...
 ...
@@ -4000,7 +4003,7 @@ Ver<span class="w"> </span>Cluster<span class="w"> </span>Port<span class="w"> <
 </li>
 <li>
 <p>Start the <code>postgreqsl</code> service.</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>postgresql.service
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>postgresql.service
 </code></pre></div>
 </li>
 <li>
@@ -4008,12 +4011,12 @@ Ver<span class="w"> </span>Cluster<span class="w"> </span>Port<span class="w"> <
 <ul>
 <li>Log in as a postgres user</li>
 </ul>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>su<span class="w"> </span>postgres
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>su<span class="w"> </span>postgres
 </code></pre></div>
 <ul>
 <li>Check the database version</li>
 </ul>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>psql<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SELECT version();"</span>
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>psql<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SELECT version();"</span>
 </code></pre></div>
 </li>
 <li>
@@ -4022,7 +4025,7 @@ Ver<span class="w"> </span>Cluster<span class="w"> </span>Port<span class="w"> <
 <p class="admonition-title">Note</p>
 <p>Before deleting the old cluster, verify that the newly upgraded cluster is fully operational. Keeping the old cluster does not negatively affect the functionality or performance of your upgraded cluster.</p>
 </div>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>pg_dropcluster<span class="w"> </span><span class="m">14</span><span class="w"> </span>main
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>pg_dropcluster<span class="w"> </span><span class="m">14</span><span class="w"> </span>main
 </code></pre></div>
 </li>
 </ol>
@@ -4039,12 +4042,12 @@ Ver<span class="w"> </span>Cluster<span class="w"> </span>Port<span class="w"> <
 <p>Enable Percona repository:</p>
 </li>
 </ul>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>percona-release<span class="w"> </span>setup<span class="w"> </span>ppg-15
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>percona-release<span class="w"> </span>setup<span class="w"> </span>ppg-15
 </code></pre></div>
 <ul>
 <li>Install Percona Distribution for PostgreSQL 15:</li>
 </ul>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>percona-postgresql15-server
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>percona-postgresql15-server
 </code></pre></div>
 </li>
 <li>
@@ -4052,23 +4055,23 @@ Ver<span class="w"> </span>Cluster<span class="w"> </span>Port<span class="w"> <
 </li>
 <li>
 <p>Log is as the postgres user</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>su<span class="w"> </span>postgres
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>su<span class="w"> </span>postgres
 </code></pre></div>
 </li>
 <li>
 <p>Set up locale settings</p>
-<div class="highlight"><pre><span></span><code>export LC_ALL="en_US.UTF-8"
+<div class="language-text highlight"><pre><span></span><code>export LC_ALL="en_US.UTF-8"
 export LC_CTYPE="en_US.UTF-8"
 </code></pre></div>
 </li>
 <li>
 <p>Initialize cluster with the new data directory</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>/usr/pgsql-15/bin/initdb<span class="w"> </span>-D<span class="w"> </span>/var/lib/pgsql/15/data
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>/usr/pgsql-15/bin/initdb<span class="w"> </span>-D<span class="w"> </span>/var/lib/pgsql/15/data
 </code></pre></div>
 </li>
 <li>
 <p>Stop the <code>postgresql</code> 14 service</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>postgresql-14
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>postgresql-14
 </code></pre></div>
 </li>
 <li>
@@ -4076,12 +4079,12 @@ export LC_CTYPE="en_US.UTF-8"
 <ul>
 <li>Log in as the <code>postgres</code> user</li>
 </ul>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>su<span class="w"> </span>postgres
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>su<span class="w"> </span>postgres
 </code></pre></div>
 <ul>
 <li>Check the ability to upgrade Percona Distribution for PostgreSQL from 14 to 15:</li>
 </ul>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>/usr/pgsql-15/bin/pg_upgrade<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>/usr/pgsql-15/bin/pg_upgrade<span class="w"> </span><span class="se">\</span>
 --old-bindir<span class="w"> </span>/usr/pgsql-14/bin<span class="w"> </span><span class="se">\</span>
 --new-bindir<span class="w"> </span>/usr/pgsql-15/bin<span class="w">  </span><span class="se">\</span>
 --old-datadir<span class="w"> </span>/var/lib/pgsql/14/data<span class="w"> </span><span class="se">\</span>
@@ -4090,7 +4093,7 @@ export LC_CTYPE="en_US.UTF-8"
 </code></pre></div>
 <p>The <code>--check</code> flag here instructs <code>pg_upgrade</code> to only check the upgrade without changing any data.</p>
 <p><strong>Sample output</strong></p>
-<div class="highlight"><pre><span></span><code>Performing Consistency Checks
+<div class="language-text highlight"><pre><span></span><code>Performing Consistency Checks
 -----------------------------
 Checking cluster versions                                   ok
 Checking database user is the install user                  ok
@@ -4109,7 +4112,7 @@ Checking for prepared transactions                          ok
 <ul>
 <li>Upgrade the Percona Distribution for PostgreSQL</li>
 </ul>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>/usr/pgsql-15/bin/pg_upgrade<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>/usr/pgsql-15/bin/pg_upgrade<span class="w"> </span><span class="se">\</span>
 --old-bindir<span class="w"> </span>/usr/pgsql-14/bin<span class="w"> </span><span class="se">\</span>
 --new-bindir<span class="w"> </span>/usr/pgsql-15/bin<span class="w">  </span><span class="se">\</span>
 --old-datadir<span class="w"> </span>/var/lib/pgsql/14/data<span class="w"> </span><span class="se">\</span>
@@ -4121,12 +4124,12 @@ Checking for prepared transactions                          ok
 </li>
 <li>
 <p>Start the <code>postgresql</code> 15 service.</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>postgresql-15
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>postgresql-15
 </code></pre></div>
 </li>
 <li>
 <p>Check postgresql status</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>postgresql-15
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>postgresql-15
 </code></pre></div>
 </li>
 <li>
@@ -4134,22 +4137,22 @@ Checking for prepared transactions                          ok
 <ul>
 <li>Log in as the postgres user</li>
 </ul>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>su<span class="w"> </span>postgres
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>su<span class="w"> </span>postgres
 </code></pre></div>
 <ul>
 <li>Run the <code>vaccumdb</code> command</li>
 </ul>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>/usr/pgsql-15/bin/vacuumdb<span class="w"> </span>--all<span class="w"> </span>--analyze-in-stages
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>/usr/pgsql-15/bin/vacuumdb<span class="w"> </span>--all<span class="w"> </span>--analyze-in-stages
 </code></pre></div>
 </li>
 <li>
 <p>Delete Percona Distribution for PostgreSQL 14 configuration files</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>./delete_old_cluster.sh
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>./delete_old_cluster.sh
 </code></pre></div>
 </li>
 <li>
 <p>Delete Percona Distribution for PostgreSQL old data files</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/lib/pgsql/14/data
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/lib/pgsql/14/data
 </code></pre></div>
 </li>
 </ol>
@@ -4157,9 +4160,18 @@ Checking for prepared transactions                          ok
 <p class="admonition-title">Telemetry Agent after upgrading to 15.19 or later</p>
 <p>Starting with version 15.19, <code>percona-pg-telemetry</code> no longer depends on <code>percona-telemetry-agent</code>. If your 14.x installation already has the Telemetry Agent installed, the major upgrade does <strong>not</strong> remove it automatically — it keeps running until you remove it. See <a href="telemetry.html#telemetry-agent-dependencies-and-removal-considerations">Telemetry Agent dependencies and removal considerations</a>.</p>
 </div>
+<p><a id="pgaudit-after-a-major-upgrade"></a></p>
+<div class="admonition note">
+<p class="admonition-title">pgaudit after a major upgrade</p>
+<p>After a major upgrade with <code>pg_upgrade</code>, the <code>pgaudit</code> extension stays at its old version, and <code>ALTER EXTENSION pgaudit UPDATE</code> fails with a <code>no update path</code> error. This is expected, because <code>pgaudit</code> doesn&rsquo;t support updates between major versions.</p>
+<p>Auditing keeps working, but to move the extension to the new version, drop and recreate it in each database where it is installed:</p>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">DROP</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">pgaudit</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">pgaudit</span><span class="p">;</span>
+</code></pre></div>
+</div>
 <h2 id="for-major-upgrades-rhel-only">For major upgrades (RHEL only)<a data-markdown-ignore class="headerlink" href="#for-major-upgrades-rhel-only" title="Permanent link">&para;</a></h2>
 <p>During a major upgrade on RHEL, you may encounter the following error:</p>
-<div class="highlight"><pre><span></span><code>Unknown Error occurred: Transaction test error:
+<div class="language-text highlight"><pre><span></span><code>Unknown Error occurred: Transaction test error:
   file /usr/share/postgresql-common/server/postgresql.mk from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
   file /usr/share/postgresql-common/t/040_upgrade.t from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
 </code></pre></div>
@@ -4186,7 +4198,7 @@ Checking for prepared transactions                          ok
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="August 13, 2026 07:59:02 UTC">August 13, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 05:26:27 UTC">December 4, 2026</span>
   </span>
 
     
@@ -4214,6 +4226,11 @@ Checking for prepared transactions                          ok
     
     <nav>
       
+        <a href="https://github.com/surbhat1595" class="md-author" title="@surbhat1595">
+          
+          <img src="https://avatars.githubusercontent.com/u/35444149?v=4&size=72" alt="surbhat1595">
+        </a>
+      
         <a href="https://github.com/ImTheKai" class="md-author" title="@ImTheKai">
           
           <img src="https://avatars.githubusercontent.com/u/19579259?v=4&size=72" alt="ImTheKai">
@@ -4229,12 +4246,13 @@ Checking for prepared transactions                          ok
           <img src="https://avatars.githubusercontent.com/u/19864447?v=4&size=72" alt="web-flow">
         </a>
       
-        <a href="https://github.com/nastena1606" class="md-author" title="@nastena1606">
-          
-          <img src="https://avatars.githubusercontent.com/u/60600800?v=4&size=72" alt="nastena1606">
-        </a>
       
       
+        
+          <a href="https://github.com/percona/postgresql-docs/blob/15/docs/major-upgrade.md" class="md-author md-author--more">
+            +1
+          </a>
+        
       
     </nav>
   </span>
@@ -4326,8 +4344,6 @@ Checking for prepared transactions                          ok
     
 
       <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="js/print-site.js"></script>
       
         <script src="js/version-select.js"></script>
       

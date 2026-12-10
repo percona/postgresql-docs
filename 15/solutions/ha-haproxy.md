@@ -18,13 +18,13 @@ If you use a cloud infrastructure, it may be easier to use the load balancer pro
 
 1. Install HAProxy on the HAProxy nodes: `HAProxy1`, `HAProxy2` and `HAProxy3`:
 
-   ```
+   ```bash
    $ sudo apt install percona-haproxy
    ```
 
 1. The HAProxy configuration file path is: `/etc/haproxy/haproxy.cfg`. Specify the following configuration in this file for every node.
 
-   ```
+   ```text
    global
        maxconn 100                # Maximum number of concurrent connections
 
@@ -70,13 +70,13 @@ If you use a cloud infrastructure, it may be easier to use the load balancer pro
 
 1. Restart HAProxy:
 
-   ```
+   ```bash
    $ sudo systemctl restart haproxy
    ```
 
 1. Check the HAProxy logs to see if there are any errors:
 
-   ```
+   ```bash
    $ sudo journalctl -u haproxy.service -n 100 -f
    ```
 
@@ -90,13 +90,13 @@ In this setup we define the basic health check for HAProxy. You may want to use 
 
    **On Debian and Ubuntu**
 
-   ```
+   ```bash
    $ sudo apt install keepalived
    ```
 
    **On RHEL and derivatives**
 
-   ```
+   ```bash
    $ sudo yum install keepalived
    ```
 
@@ -104,7 +104,7 @@ In this setup we define the basic health check for HAProxy. You may want to use 
 
    **Primary HAProxy (HAProxy1)**
 
-   ```
+   ```ini
    vrrp_script chk_haproxy {
        script "killall -0 haproxy"    # Basic check if HAProxy process is running
        interval 3                      # Check every 2 seconds
@@ -134,7 +134,7 @@ In this setup we define the basic health check for HAProxy. You may want to use 
 
    **HAProxy2**
 
-   ```
+   ```ini
    vrrp_script chk_haproxy {
        script "killall -0 haproxy"    # Basic check if HAProxy process is running
        interval 2                      # Check every 2 seconds
@@ -164,7 +164,7 @@ In this setup we define the basic health check for HAProxy. You may want to use 
 
    **HAProxy3**
 
-   ```
+   ```ini
    vrrp_script chk_haproxy {
        script "killall -0 haproxy"    # Basic check if HAProxy process is running
        interval 2                      # Check every 2 seconds
@@ -194,13 +194,13 @@ In this setup we define the basic health check for HAProxy. You may want to use 
 
 1. Start `keepalived`:
 
-   ```
+   ```bash
    $ sudo systemctl start keepalived
    ```
 
 1. Check the `keepalived` status:
 
-   ```
+   ```bash
    $ sudo systemctl status keepalived
    ```
 
@@ -218,7 +218,7 @@ Here’s an example health check script for HAProxy. It performs the following c
 1. Tests if the HAProxy admin socket is accessible
 1. Confirms that HAProxy is binding to the default port `5432`
 
-```
+```bash
 #!/bin/bash
 
 # Exit codes:
@@ -248,13 +248,13 @@ exit 0
 
 Save this script as `/usr/local/bin/check_haproxy.sh` and make it executable:
 
-```
+```bash
 $ sudo chmod +x /usr/local/bin/check_haproxy.sh
 ```
 
 Then define this script in Keepalived configuration on each node:
 
-```
+```ini
 vrrp_script chk_haproxy {
     script "/usr/local/bin/check_haproxy.sh"
     interval 2
@@ -268,4 +268,4 @@ Congratulations! You have successfully configured your HAProxy solution. Now you
 
 ## Next steps
 
-[Test Patroni PostgreSQL cluster](https://docs.percona.com/postgresql/15/solutions/ha-test.html)
+[Test Patroni PostgreSQL cluster](https://docs.percona.com/postgresql/15/solutions/ha-test.md)
