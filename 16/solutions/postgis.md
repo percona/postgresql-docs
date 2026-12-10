@@ -33,4 +33,4 @@ Despite its power and flexibility, PostGIS may not suit your needs if:
 
 ## Next steps:
 
-[Deployment](https://docs.percona.com/postgresql/16/solutions/postgis-deploy.html)
+[Deployment](https://docs.percona.com/postgresql/16/solutions/postgis-deploy.md)

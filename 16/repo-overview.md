@@ -69,12 +69,12 @@ Percona Server for PostgreSQL (PSP) 16.15, built with the [`pg_tde`](https://doc
 
 Enable the testing repository with the `percona-release` utility:
 
-```
+```bash
 $ sudo percona-release enable-only psp-16
 ```
 
-Once the repository is enabled, follow the same package installation steps as [Install via apt](https://docs.percona.com/postgresql/16/apt.html) or [Install via yum](https://docs.percona.com/postgresql/16/yum.html), skipping the `percona-release setup ppg-16` step since the testing repository is already enabled.
+Once the repository is enabled, follow the same package installation steps as [Install via apt](https://docs.percona.com/postgresql/16/apt.md) or [Install via yum](https://docs.percona.com/postgresql/16/yum.md), skipping the `percona-release setup ppg-16` step since the testing repository is already enabled.
 
 To enable and use `pg_tde`, follow the steps in the [pg_tde documentation](https://docs.percona.com/pg-tde/index.html) to configure it.
 
-For the full list of bundled extensions and their versions, see [Percona-authored extensions](https://docs.percona.com/postgresql/16/percona-ext.html). Docker images for this Tech Preview are also available - see [Run in Docker](https://docs.percona.com/postgresql/16/docker.html).
+For the full list of bundled extensions and their versions, see [Percona-authored extensions](https://docs.percona.com/postgresql/16/percona-ext.md). Docker images for this Tech Preview are also available - see [Run in Docker](https://docs.percona.com/postgresql/16/docker.md).

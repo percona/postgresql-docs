@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../_images/postgresql-fav.svg">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -125,8 +125,8 @@
                  <meta property="og:title" content="Percona Distribution for PostgreSQL - Upgrade spatial database" />
                  <meta property="og:image" content="https://docs.percona.com/postgresql/16/_images/postgresql.png">
                  <meta property="og:url" content="https://docs.percona.com/postgresql/">
-                </head>
-                <body><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/16/llms.txt" tabindex="-1">llms.txt</a>.</div>
+                <link rel="alternate" type="text/markdown" href="https://docs.percona.com/postgresql/16/solutions/postgis-upgrade.md"></head>
+                <body><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/16/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/postgresql/16/solutions/postgis-upgrade.md" tabindex="-1">https://docs.percona.com/postgresql/16/solutions/postgis-upgrade.md</a>.</div>
                 </body>
               </html>
   
@@ -3651,17 +3651,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Connect to the database where it is enabled and run the <a href="https://postgis.net/docs/PostGIS_Extensions_Upgrade.html"><code>PostGIS_Extensions_Upgrade()</code> <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a> function:</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">postgis_extensions_upgrade</span><span class="p">();</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">postgis_extensions_upgrade</span><span class="p">();</span>
 </code></pre></div>
 <p>Repeat these steps to upgrade PostGIS on every database where it is enabled.</p>
 </div>
 <div class="tabbed-block">
 <p>Connect to the database with the enabled extension and run the following commands:</p>
-<div class="highlight"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">postgis</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">postgis</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">;</span>
 <span class="k">SELECT</span><span class="w"> </span><span class="n">postgis_extensions_upgrade</span><span class="p">();</span>
 </code></pre></div>
 <p>Starting with version 3, vector and raster functionalities have been separated in two individual extensions. Thus, to upgrade those, you need to run the <code>postgis_extensions_upgrade();</code> twice.</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">postgis_extensions_upgrade</span><span class="p">();</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">postgis_extensions_upgrade</span><span class="p">();</span>
 </code></pre></div>
 <p>TIP: If you don’t need the raster functionality, you can drop the <code>postgis_raster</code> extension after the upgrade.</p>
 <p>Repeat these steps to upgrade PostGIS on every database where it is enabled.</p>
@@ -3795,8 +3795,6 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/version-select.js"></script>
       

@@ -6,7 +6,7 @@ Some components require additional configuration before using them with Percona 
 
 ## Patroni
 
-Patroni is the high availability solution for PostgreSQL. The [High Availability in PostgreSQL with Patroni](https://docs.percona.com/postgresql/16/solutions/high-availability.html) chapter provides details about the solution overview and architecture deployment.
+Patroni is the high availability solution for PostgreSQL. The [High Availability in PostgreSQL with Patroni](https://docs.percona.com/postgresql/16/solutions/high-availability.md) chapter provides details about the solution overview and architecture deployment.
 
 While setting up a high availability PostgreSQL cluster with Patroni, you will need the following components:
 
@@ -14,17 +14,17 @@ While setting up a high availability PostgreSQL cluster with Patroni, you will n
 - Distributed Configuration Store (DCS). Patroni supports such DCSs as etcd, zookeeper, Kubernetes though [etcd](https://etcd.io/) is the most popular one. It is available within Percona Distribution for PostgreSQL for all supported operating systems.
 - [HAProxy](http://www.haproxy.org/) .
 
-If you install the software fom packages, all required dependencies and service unit files are included. If you [install the software from the tarballs](https://docs.percona.com/postgresql/16/tarball.html), you must first enable `etcd`. See the steps in the [etcd](#etcd) section in this document.
+If you install the software fom packages, all required dependencies and service unit files are included. If you [install the software from the tarballs](https://docs.percona.com/postgresql/16/tarball.md), you must first enable `etcd`. See the steps in the [etcd](#etcd) section in this document.
 
-See the configuration guidelines for [Patroni](https://docs.percona.com/postgresql/16/solutions/ha-patroni.html) and [etcd](https://docs.percona.com/postgresql/16/solutions/ha-etcd-config.html).
+See the configuration guidelines for [Patroni](https://docs.percona.com/postgresql/16/solutions/ha-patroni.md) and [etcd](https://docs.percona.com/postgresql/16/solutions/ha-etcd-config.md).
 
 ## etcd
 
-If you [installed etcd from binary tarballs](https://docs.percona.com/postgresql/16/tarball.html), you need to create the `etcd.service` file. This file allows `systemd` to start, stop, restart, and manage the `etcd` service. This includes handling dependencies, monitoring the service, and ensuring it runs as expected.
+If you [installed etcd from binary tarballs](https://docs.percona.com/postgresql/16/tarball.md), you need to create the `etcd.service` file. This file allows `systemd` to start, stop, restart, and manage the `etcd` service. This includes handling dependencies, monitoring the service, and ensuring it runs as expected.
 
 /etc/systemd/system/etcd.service
 
-```
+```ini
 [Unit]
 After=network.target
 Description=etcd - highly-available key value store
@@ -44,7 +44,7 @@ WantedBy=multi-user.target
 
 Enable the following options in `postgresql.conf` configuration file before starting the service:
 
-```
+```text
 log_min_duration_statement = 0
 log_line_prefix = '%t [%p]: '
 log_checkpoints = on
@@ -60,9 +60,9 @@ For details about each option, see [pdBadger documentation](https://github.com/d
 
 ## pgaudit
 
-Add the `pgaudit` to `shared_preload_libraries` in `postgresql.conf`. The recommended way is to use the [ALTER SYSTEM](https://www.postgresql.org/docs/16/sql-altersystem.html) command. [Connect to psql](https://docs.percona.com/postgresql/16/connect.html) and use the following command:
+Add the `pgaudit` to `shared_preload_libraries` in `postgresql.conf`. The recommended way is to use the [ALTER SYSTEM](https://www.postgresql.org/docs/16/sql-altersystem.html) command. [Connect to psql](https://docs.percona.com/postgresql/16/connect.md) and use the following command:
 
-```
+```sql
 ALTER SYSTEM SET shared_preload_libraries = 'pgaudit';
 ```
 
@@ -78,15 +78,15 @@ Refer to the [pgaudit documentation](https://github.com/pgaudit/pgaudit/blob/mas
 
 To enable `pgaudit`, connect to psql and run the CREATE EXTENSION command:
 
-```
+```sql
 CREATE EXTENSION pgaudit;
 ```
 
 ## pgaudit set-user
 
-Add the `set-user` to `shared_preload_libraries` in `postgresql.conf`. The recommended way is to use the [ALTER SYSTEM](https://www.postgresql.org/docs/16/sql-altersystem.html) command. [Connect to psql](https://docs.percona.com/postgresql/16/connect.html) and use the following command:
+Add the `set-user` to `shared_preload_libraries` in `postgresql.conf`. The recommended way is to use the [ALTER SYSTEM](https://www.postgresql.org/docs/16/sql-altersystem.html) command. [Connect to psql](https://docs.percona.com/postgresql/16/connect.md) and use the following command:
 
-```
+```sql
 ALTER SYSTEM SET shared_preload_libraries = 'set-user';
 ```
 
@@ -94,7 +94,7 @@ Start / restart the server to apply the configuration.
 
 Install the extension into your database:
 
-```
+```sql
 psql <database>
 CREATE EXTENSION set_user;
 ```
@@ -103,7 +103,7 @@ You can fine-tune user behavior with the [custom parameters](https://github.com/
 
 ## pgbouncer
 
-`pgbouncer` requires the `pgbouncer.ini` configuration file to start. The default path is `/etc/pgbouncer/pgbouncer.ini`. When installing `pgbouncer` from a [tarball](https://docs.percona.com/postgresql/16/tarball.html), the path is `percona-pgbouncer/etc/pgbouncer.ini`.
+`pgbouncer` requires the `pgbouncer.ini` configuration file to start. The default path is `/etc/pgbouncer/pgbouncer.ini`. When installing `pgbouncer` from a [tarball](https://docs.percona.com/postgresql/16/tarball.md), the path is `percona-pgbouncer/etc/pgbouncer.ini`.
 
 Find detailed information about configuration file options in the [`pgbouncer documentation`](https://www.pgbouncer.org/config.html).
 
@@ -113,13 +113,13 @@ Find detailed information about configuration file options in the [`pgbouncer do
 
 When you installed pgpool from tarballs, you can use the sample configuration file `<tarballsdir>/percona-pgpool-II/etc/pgpool2/pgpool.conf.sample`:
 
-```
+```bash
 $ cp <tarballsdir>/percona-pgpool-II/etc/pgpool2/pgpool.conf.sample <config-gile-path>/pgpool.conf
 ```
 
 Specify the path to it when starting pgpool:
 
-```
+```bash
 $ pgpool -f <config-gile-path>/pgpool.conf
 ```
 
@@ -131,7 +131,7 @@ Please refer to [`pg_stat_monitor`](https://docs.percona.com/pg-stat-monitor/set
 
 After the installation, enable the following option in `postgresql.conf` configuration file before starting the service:
 
-```
+```text
 wal_level = logical
 ```
 
@@ -141,10 +141,10 @@ Start / restart the server to apply the changes.
 
 To get started, enable the extension for the database where you want to use it:
 
-```
+```sql
 CREATE EXTENSION vector;
 ```
 
 ## Next steps
 
-[Connect to PostgreSQL](https://docs.percona.com/postgresql/16/connect.html)
+[Connect to PostgreSQL](https://docs.percona.com/postgresql/16/connect.md)

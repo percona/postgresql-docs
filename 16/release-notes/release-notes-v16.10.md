@@ -2,7 +2,7 @@
 
 # Percona Distribution for PostgreSQL 16.10 (2025-09-11)
 
-[Installation](https://docs.percona.com/postgresql/16/installing.html)
+[Installation](https://docs.percona.com/postgresql/16/installing.md)
 
 Percona Distribution for PostgreSQL is a solution that includes PostgreSQL server and the collection of tools from PostgreSQL community. These tools are tested to work together and serve to assist you in deploying and managing PostgreSQL.
 
@@ -14,14 +14,14 @@ This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 16.1
 
 ### Major documentation updates
 
-- Expanded and improved the [High Availability](https://docs.percona.com/postgresql/16/solutions/high-availability.html) topic with more information and example deployments.
-- Updated the [PostGIS installation commands via yum](https://docs.percona.com/postgresql/16/yum.html#for-postgis) topic.
+- Expanded and improved the [High Availability](https://docs.percona.com/postgresql/16/solutions/high-availability.md) topic with more information and example deployments.
+- Updated the [PostGIS installation commands via yum](https://docs.percona.com/postgresql/16/yum.md#for-postgis) topic.
 
 ### SBOMs available for download
 
 Percona now provides Software Bill of Materials (SBOMs) to support compliance and security audits. SBOM files are available for tarball builds.
 
-See [Software Bill of Materials (SBOMs)](https://docs.percona.com/postgresql/16/sboms.html) for the full list.
+See [Software Bill of Materials (SBOMs)](https://docs.percona.com/postgresql/16/sboms.md) for the full list.
 
 ### Tarball updates
 
@@ -35,7 +35,7 @@ The binary tarballs for x86_64 and ARM64 architectures have been updated in this
 - PGBACKREST: 2.56.0
 - PATRONI: 4.0.6
 
-See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/16/tarball.html) for the download links.
+See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/16/tarball.md) for the download links.
 
 ### Addressed CVEs
 
@@ -47,7 +47,7 @@ This release includes important security measures that address the following CVE
 
 During an upgrade on RHEL, you may encounter the following error:
 
-```
+```text
 Unknown Error occurred: Transaction test error:
   file /usr/share/postgresql-common/server/postgresql.mk from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
   file /usr/share/postgresql-common/t/040_upgrade.t from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev

@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../_images/postgresql-fav.svg">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -125,8 +125,8 @@
                  <meta property="og:title" content="Percona Distribution for PostgreSQL - etcd setup" />
                  <meta property="og:image" content="https://docs.percona.com/postgresql/16/_images/postgresql.png">
                  <meta property="og:url" content="https://docs.percona.com/postgresql/">
-                </head>
-                <body><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/16/llms.txt" tabindex="-1">llms.txt</a>.</div>
+                <link rel="alternate" type="text/markdown" href="https://docs.percona.com/postgresql/16/solutions/ha-etcd-config.md"></head>
+                <body><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/16/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/postgresql/16/solutions/ha-etcd-config.md" tabindex="-1">https://docs.percona.com/postgresql/16/solutions/ha-etcd-config.md</a>.</div>
                 </body>
               </html>
   
@@ -3723,12 +3723,12 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Install etcd:    </p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>etcd<span class="w"> </span>etcd-server<span class="w"> </span>etcd-client<span class="w"> </span>
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>etcd<span class="w"> </span>etcd-server<span class="w"> </span>etcd-client<span class="w"> </span>
 </code></pre></div>
 </li>
 <li>
 <p>Stop and disable etcd:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>etcd
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>etcd
 $<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>disable<span class="w"> </span>etcd
 </code></pre></div>
 </li>
@@ -3738,12 +3738,12 @@ $<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> <
 <ol>
 <li>
 <p>Install etcd. </p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>etcd<span class="w"> </span>python3-python-etcd
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>etcd<span class="w"> </span>python3-python-etcd
 </code></pre></div>
 </li>
 <li>
 <p>Stop and disable etcd:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>etcd
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>etcd
 $<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>disable<span class="w"> </span>etcd
 </code></pre></div>
 </li>
@@ -3770,7 +3770,7 @@ $<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> <
 <div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_2_1">node1</label><label for="__tabbed_2_2">node2</label><label for="__tabbed_2_3">node3</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">/etc/etcd/etcd.conf.yaml</span><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'node1'</span>
+<div class="language-yaml highlight"><span class="filename">/etc/etcd/etcd.conf.yaml</span><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'node1'</span>
 <span class="nt">initial-cluster-token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PostgreSQL_HA_Cluster_1</span>
 <span class="nt">initial-cluster-state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">new</span>
 <span class="nt">initial-cluster</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">node1=http://10.104.0.1:2380,node2=http://10.104.0.2:2380,node3=http://10.104.0.3:2380</span>
@@ -3782,7 +3782,7 @@ $<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> <
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">/etc/etcd/etcd.conf.yaml</span><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'node2'</span>
+<div class="language-yaml highlight"><span class="filename">/etc/etcd/etcd.conf.yaml</span><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'node2'</span>
 <span class="nt">initial-cluster-token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PostgreSQL_HA_Cluster_1</span>
 <span class="nt">initial-cluster-state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">new</span>
 <span class="nt">initial-cluster</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">node1=http://10.104.0.1:2380,node2=http://10.104.0.2:2380,     node3=http://10.104.0.3:2380</span>
@@ -3794,7 +3794,7 @@ $<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> <
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">/etc/etcd/etcd.conf.yaml</span><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'node3'</span>
+<div class="language-yaml highlight"><span class="filename">/etc/etcd/etcd.conf.yaml</span><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'node3'</span>
 <span class="nt">initial-cluster-token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PostgreSQL_HA_Cluster_1</span>
 <span class="nt">initial-cluster-state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">new</span>
 <span class="nt">initial-cluster</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">node1=http://10.104.0.1:2380,node2=http://10.104.0.2:2380,     node3=http://10.104.0.3:2380</span>
@@ -3810,14 +3810,14 @@ $<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> <
 </li>
 <li>
 <p>Enable and start the <code>etcd</code> service on all nodes:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>etcd
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>etcd
 $<span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>etcd
 </code></pre></div>
 <p>During the node start, etcd searches for other cluster nodes defined in the configuration. If the other nodes are not yet running, the start may fail by a quorum timeout. This is expected behavior. Try starting all nodes again at the same time for the etcd cluster to be created.</p>
 </li>
 <li>
 <p>Check the etcd cluster members. Use <code>etcdctl</code> for this purpose. Ensure that <code>etcdctl</code> interacts with etcd using API version 3 and knows which nodes, or endpoints, to communicate with. For this, we will define the required information as environment variables. Run the following commands on one of the nodes:</p>
-<div class="highlight"><pre><span></span><code>export ETCDCTL_API=3
+<div class="language-text highlight"><pre><span></span><code>export ETCDCTL_API=3
 HOST_1=10.104.0.1
 HOST_2=10.104.0.2
 HOST_3=10.104.0.3
@@ -3826,11 +3826,11 @@ ENDPOINTS=$HOST_1:2379,$HOST_2:2379,$HOST_3:2379
 </li>
 <li>
 <p>Now, list the cluster members and output the result as a table as follows:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>etcdctl<span class="w"> </span>--endpoints<span class="o">=</span><span class="nv">$ENDPOINTS</span><span class="w"> </span>-w<span class="w"> </span>table<span class="w"> </span>member<span class="w"> </span>list
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>etcdctl<span class="w"> </span>--endpoints<span class="o">=</span><span class="nv">$ENDPOINTS</span><span class="w"> </span>-w<span class="w"> </span>table<span class="w"> </span>member<span class="w"> </span>list
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="highlight"><pre><span></span><code>+------------------+---------+-------+------------------------+----------------------------+------------+
+<div class="language-text highlight"><pre><span></span><code>+------------------+---------+-------+------------------------+----------------------------+------------+
 |        ID        | STATUS  | NAME  |         PEER ADDRS     |        CLIENT ADDRS        | IS LEARNER |
 +------------------+---------+-------+------------------------+----------------------------+------------+
 | 4788684035f976d3 | started | node2 | http://10.104.0.2:2380 | http://192.168.56.102:2379 |      false |
@@ -3842,11 +3842,11 @@ ENDPOINTS=$HOST_1:2379,$HOST_2:2379,$HOST_3:2379
 </li>
 <li>
 <p>To check what node is currently the leader, use the following command</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>etcdctl<span class="w"> </span>--endpoints<span class="o">=</span><span class="nv">$ENDPOINTS</span><span class="w"> </span>-w<span class="w"> </span>table<span class="w"> </span>endpoint<span class="w"> </span>status
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>etcdctl<span class="w"> </span>--endpoints<span class="o">=</span><span class="nv">$ENDPOINTS</span><span class="w"> </span>-w<span class="w"> </span>table<span class="w"> </span>endpoint<span class="w"> </span>status
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>+-----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+<div class="language-text no-copy highlight"><pre><span></span><code>+-----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
 |      ENDPOINT   |        ID        | VERSION | DB SIZE | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS |
 +-----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
 | 10.104.0.1:2379 | 9d2e318af9306c67 |  3.5.16 |   20 kB |      true |      false |         2 |         10 |                 10 |        |
@@ -3861,7 +3861,7 @@ ENDPOINTS=$HOST_1:2379,$HOST_2:2379,$HOST_3:2379
 <ol>
 <li>
 <p>On each etcd node, set the environment variables for the cluster members, the cluster token and state:</p>
-<div class="highlight"><pre><span></span><code>TOKEN=PostgreSQL_HA_Cluster_1
+<div class="language-text highlight"><pre><span></span><code>TOKEN=PostgreSQL_HA_Cluster_1
 CLUSTER_STATE=new
 NAME_1=node1
 NAME_2=node2
@@ -3877,7 +3877,7 @@ CLUSTER=${NAME_1}=http://${HOST_1}:2380,${NAME_2}=http://${HOST_2}:2380,${NAME_3
 <div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_3_1">node1</label><label for="__tabbed_3_2">node2</label><label for="__tabbed_3_3">node3</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight" data-prompt="$"><pre><span></span><code><span class="nv">THIS_NAME</span><span class="o">=</span><span class="si">${</span><span class="nv">NAME_1</span><span class="si">}</span>
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code><span class="nv">THIS_NAME</span><span class="o">=</span><span class="si">${</span><span class="nv">NAME_1</span><span class="si">}</span>
 <span class="nv">THIS_IP</span><span class="o">=</span><span class="si">${</span><span class="nv">HOST_1</span><span class="si">}</span>
 etcd<span class="w"> </span>--data-dir<span class="o">=</span>data.etcd<span class="w"> </span>--name<span class="w"> </span><span class="si">${</span><span class="nv">THIS_NAME</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--initial-advertise-peer-urls<span class="w"> </span>http://<span class="si">${</span><span class="nv">THIS_IP</span><span class="si">}</span>:2380<span class="w"> </span>--listen-peer-urls<span class="w"> </span>http://<span class="si">${</span><span class="nv">THIS_IP</span><span class="si">}</span>:2380<span class="w"> </span><span class="se">\</span>
@@ -3887,7 +3887,7 @@ etcd<span class="w"> </span>--data-dir<span class="o">=</span>data.etcd<span cla
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight" data-prompt="$"><pre><span></span><code><span class="nv">THIS_NAME</span><span class="o">=</span><span class="si">${</span><span class="nv">NAME_2</span><span class="si">}</span>
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code><span class="nv">THIS_NAME</span><span class="o">=</span><span class="si">${</span><span class="nv">NAME_2</span><span class="si">}</span>
 <span class="nv">THIS_IP</span><span class="o">=</span><span class="si">${</span><span class="nv">HOST_2</span><span class="si">}</span>
 etcd<span class="w"> </span>--data-dir<span class="o">=</span>data.etcd<span class="w"> </span>--name<span class="w"> </span><span class="si">${</span><span class="nv">THIS_NAME</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--initial-advertise-peer-urls<span class="w"> </span>http://<span class="si">${</span><span class="nv">THIS_IP</span><span class="si">}</span>:2380<span class="w"> </span>--listen-peer-urls<span class="w"> </span>http://<span class="si">${</span><span class="nv">THIS_IP</span><span class="si">}</span>:2380<span class="w"> </span><span class="se">\</span>
@@ -3897,7 +3897,7 @@ etcd<span class="w"> </span>--data-dir<span class="o">=</span>data.etcd<span cla
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight" data-prompt="$"><pre><span></span><code><span class="nv">THIS_NAME</span><span class="o">=</span><span class="si">${</span><span class="nv">NAME_3</span><span class="si">}</span>
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code><span class="nv">THIS_NAME</span><span class="o">=</span><span class="si">${</span><span class="nv">NAME_3</span><span class="si">}</span>
 <span class="nv">THIS_IP</span><span class="o">=</span><span class="si">${</span><span class="nv">HOST_3</span><span class="si">}</span>
 etcd<span class="w"> </span>--data-dir<span class="o">=</span>data.etcd<span class="w"> </span>--name<span class="w"> </span><span class="si">${</span><span class="nv">THIS_NAME</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--initial-advertise-peer-urls<span class="w"> </span>http://<span class="si">${</span><span class="nv">THIS_IP</span><span class="si">}</span>:2380<span class="w"> </span>--listen-peer-urls<span class="w"> </span>http://<span class="si">${</span><span class="nv">THIS_IP</span><span class="si">}</span>:2380<span class="w"> </span><span class="se">\</span>
@@ -3911,7 +3911,7 @@ etcd<span class="w"> </span>--data-dir<span class="o">=</span>data.etcd<span cla
 </li>
 <li>
 <p>Check the etcd cluster members. Use <code>etcdctl</code> for this purpose. Ensure that <code>etcdctl</code> interacts with etcd using API version 3 and knows which nodes, or endpoints, to communicate with. For this, we will define the required information as environment variables. Run the following commands on one of the nodes:</p>
-<div class="highlight"><pre><span></span><code>export ETCDCTL_API=3
+<div class="language-text highlight"><pre><span></span><code>export ETCDCTL_API=3
 HOST_1=10.104.0.1
 HOST_2=10.104.0.2
 HOST_3=10.104.0.3
@@ -3920,11 +3920,11 @@ ENDPOINTS=$HOST_1:2379,$HOST_2:2379,$HOST_3:2379
 </li>
 <li>
 <p>Now, list the cluster members and output the result as a table as follows:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>etcdctl<span class="w"> </span>--endpoints<span class="o">=</span><span class="nv">$ENDPOINTS</span><span class="w"> </span>-w<span class="w"> </span>table<span class="w"> </span>member<span class="w"> </span>list
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>etcdctl<span class="w"> </span>--endpoints<span class="o">=</span><span class="nv">$ENDPOINTS</span><span class="w"> </span>-w<span class="w"> </span>table<span class="w"> </span>member<span class="w"> </span>list
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="highlight"><pre><span></span><code>+------------------+---------+-------+------------------------+----------------------------+------------+
+<div class="language-text highlight"><pre><span></span><code>+------------------+---------+-------+------------------------+----------------------------+------------+
 |        ID        | STATUS  | NAME  |         PEER ADDRS     |        CLIENT ADDRS        | IS LEARNER |
 +------------------+---------+-------+------------------------+----------------------------+------------+
 | 4788684035f976d3 | started | node2 | http://10.104.0.2:2380 | http://192.168.56.102:2379 |      false |
@@ -3936,11 +3936,11 @@ ENDPOINTS=$HOST_1:2379,$HOST_2:2379,$HOST_3:2379
 </li>
 <li>
 <p>To check what node is currently the leader, use the following command</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>etcdctl<span class="w"> </span>--endpoints<span class="o">=</span><span class="nv">$ENDPOINTS</span><span class="w"> </span>-w<span class="w"> </span>table<span class="w"> </span>endpoint<span class="w"> </span>status
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>etcdctl<span class="w"> </span>--endpoints<span class="o">=</span><span class="nv">$ENDPOINTS</span><span class="w"> </span>-w<span class="w"> </span>table<span class="w"> </span>endpoint<span class="w"> </span>status
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>+-----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+<div class="language-text no-copy highlight"><pre><span></span><code>+-----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
 |      ENDPOINT   |        ID        | VERSION | DB SIZE | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS |
 +-----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
 | 10.104.0.1:2379 | 9d2e318af9306c67 |  3.5.16 |   20 kB |      true |      false |         2 |         10 |                 10 |        |
@@ -3990,39 +3990,6 @@ ENDPOINTS=$HOST_1:2379,$HOST_2:2379,$HOST_3:2379
 
     
     
-    
-      
-  <span class="md-source-file__fact">
-    
-      
-  <span class="md-icon" title="Contributors">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg>
-  </span>
-  <span>GitHub</span>
-
-    
-    <nav>
-      
-        <a href="https://github.com/ImTheKai" class="md-author" title="@ImTheKai">
-          
-          <img src="https://avatars.githubusercontent.com/u/19579259?v=4&size=72" alt="ImTheKai">
-        </a>
-      
-        <a href="https://github.com/nastena1606" class="md-author" title="@nastena1606">
-          
-          <img src="https://avatars.githubusercontent.com/u/60600800?v=4&size=72" alt="nastena1606">
-        </a>
-      
-        <a href="https://github.com/web-flow" class="md-author" title="@web-flow">
-          
-          <img src="https://avatars.githubusercontent.com/u/19864447?v=4&size=72" alt="web-flow">
-        </a>
-      
-      
-      
-    </nav>
-  </span>
-
     
   </aside>
 
@@ -4110,8 +4077,6 @@ ENDPOINTS=$HOST_1:2379,$HOST_2:2379,$HOST_3:2379
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/version-select.js"></script>
       

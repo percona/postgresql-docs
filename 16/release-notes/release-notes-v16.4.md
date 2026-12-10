@@ -2,7 +2,7 @@
 
 # Percona Distribution for PostgreSQL 16.4 (2024-09-10)
 
-[Installation](https://docs.percona.com/postgresql/16/installing.html)
+[Installation](https://docs.percona.com/postgresql/16/installing.md)
 
 Percona Distribution for PostgreSQL is a solution that includes PostgreSQL server and the collection of tools from PostgreSQL community. These tools are tested to work together and serve to assist you in deploying and managing PostgreSQL.
 
@@ -24,7 +24,7 @@ This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 16.4
   - Debian 11
   - Debian 12
 
-- Percona Distribution for PostgreSQL includes the enhanced telemetry feature and provides comprehensive information about how telemetry works, its components and metrics as well as updated methods how to disable telemetry. Read more in [Telemetry and data collection](https://docs.percona.com/postgresql/16/telemetry.html)
+- Percona Distribution for PostgreSQL includes the enhanced telemetry feature and provides comprehensive information about how telemetry works, its components and metrics as well as updated methods how to disable telemetry. Read more in [Telemetry and data collection](https://docs.percona.com/postgresql/16/telemetry.md)
 
 - Percona Distribution for PostgreSQL includes `pg_stat_monitor` 2.1.0 that provides the ability to [disable the application name tracking for a query](https://docs.percona.com/pg-stat-monitor/configuration.html#pg_stat_monitorpgsm_track_application_names). This way you can optimize query execution performance.
 

@@ -2,7 +2,7 @@
 
 # Percona Distribution for PostgreSQL 16.16 (2026-11-13)
 
-[Installation](https://docs.percona.com/postgresql/16/installing.html)
+[Installation](https://docs.percona.com/postgresql/16/installing.md)
 
 Percona Distribution for PostgreSQL is a solution that includes PostgreSQL server and the collection of tools from PostgreSQL community. These tools are tested to work together and serve to assist you in deploying and managing PostgreSQL.
 
@@ -16,7 +16,7 @@ This release continues to deliver Percona’s open source value-add components f
 
 Note
 
-To upgrade from earlier versions (e.g. Percona Distribution for PostgreSQL 15.x), follow the steps in [Upgrading Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/16/major-upgrade.html).
+To upgrade from earlier versions (e.g. Percona Distribution for PostgreSQL 15.x), follow the steps in [Upgrading Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/16/major-upgrade.md).
 
 ### Added `credcheck` extension
 
@@ -38,7 +38,7 @@ The binary tarballs for x86_64 and ARM64 architectures have been updated in this
 - postgres-common: 294
 - wal2json: 2.7
 
-See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/16/tarball.html) for the download links.
+See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/16/tarball.md) for the download links.
 
 ### Addressed CVEs
 
@@ -96,7 +96,7 @@ For more details, see the [PostgreSQL 16.16 release notes](https://www.postgresq
 
 During an upgrade on RHEL, you may encounter the following error:
 
-```
+```text
 Unknown Error occurred: Transaction test error:
   file /usr/share/postgresql-common/server/postgresql.mk from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
   file /usr/share/postgresql-common/t/040_upgrade.t from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
@@ -106,7 +106,7 @@ To resolve this, remove the `percona-postgresql-common-dev` package and reinstal
 
 On RHEL 10, some earlier releases may have installed the distribution’s PostgreSQL 18 packages, causing the following error:
 
-```
+```text
 file /lib/systemd/system/postgresql.service from install of percona-postgresql-common conflicts with file from package postgresql18-server
 ```
 
@@ -116,7 +116,7 @@ Before you remove anything, make sure your database runs on Percona Distribution
 
 To resolve this, remove the distribution’s PostgreSQL packages before upgrading:
 
-```
+```bash
 sudo dnf remove postgresql18-server postgresql18 postgresql18-private-libs
 ```
 

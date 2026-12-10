@@ -12,32 +12,32 @@ Run the following commands as root or with `sudo` privileges on `node1`, `node2`
 
 1. Install Percona Distribution for PostgreSQL package
 
-   ```
+   ```bash
    $ sudo apt install percona-postgresql-16
    ```
 
 1. Install some Python and auxiliary packages to help with Patroni
 
-   ```
+   ```bash
    $ sudo apt install python3-pip python3-dev binutils
    ```
 
 1. Install Patroni
 
-   ```
+   ```bash
    $ sudo apt install percona-patroni
    ```
 
 1. Stop and disable all installed services:
 
-   ```
+   ```bash
    $ sudo systemctl stop {patroni,postgresql}
    $ sudo systemctl disable {patroni,postgresql}
    ```
 
 1. Even though Patroni can use an existing Postgres installation, our recommendation for a **new cluster that has no data** is to remove the data directory. This forces Patroni to initialize a new Postgres cluster instance.
 
-   ```
+   ```bash
    $ sudo systemctl stop postgresql
    $ sudo rm -rf /var/lib/postgresql/16/main
    ```
@@ -46,27 +46,27 @@ Run the following commands as root or with `sudo` privileges on `node1`, `node2`
 
 1. Install Percona Distribution for PostgreSQL package
 
-   ```
+   ```bash
    $ sudo yum install percona-postgresql16-server
    ```
 
-1. Check the [platform specific notes for Patroni](https://docs.percona.com/postgresql/16/yum.html#for-percona-distribution-for-postgresql-packages)
+1. Check the [platform specific notes for Patroni](https://docs.percona.com/postgresql/16/yum.md#for-percona-distribution-for-postgresql-packages)
 
 1. Install some Python and auxiliary packages to help with Patroni and etcd
 
-   ```
+   ```bash
    $ sudo yum install python3-pip python3-devel binutils
    ```
 
 1. Install Patroni
 
-   ```
+   ```bash
    $ sudo yum install percona-patroni
    ```
 
 1. Stop and disable all installed services:
 
-   ```
+   ```bash
    $ sudo systemctl stop {patroni,postgresql-16}
    $ sudo systemctl disable {patroni,postgresql-16}
    ```
@@ -85,31 +85,31 @@ Environment variables simplify the config file creation:
 
 1. Node name:
 
-   ```
+   ```bash
    $ export NODE_NAME=`hostname -f`
    ```
 
 1. Node IP:
 
-   ```
+   ```bash
    $ export NODE_IP=`getent hosts $(hostname -f) | awk '{ print $1 }' | grep -v grep | grep -v '127.0.1.1'`
    ```
 
    - Check that the correct IP address is defined:
 
-   ```
+   ```bash
    $ echo $NODE_IP
    ```
 
    Sample output `node1`
 
-   ```
+   ```text
    10.104.0.7
    ```
 
    If you have multiple IP addresses defined on your server and the environment variable contains the wrong one, you can manually redefine it. For example, run the following command for `node1`:
 
-   ```
+   ```bash
    $ NODE_IP=10.104.0.7
    ```
 
@@ -117,21 +117,21 @@ Environment variables simplify the config file creation:
 
    **Debian and Ubuntu**
 
-   ```
+   ```bash
    DATA_DIR="/var/lib/postgresql/16/main"
    PG_BIN_DIR="/usr/lib/postgresql/16/bin"
    ```
 
    **RHEL and derivatives**
 
-   ```
-   DATA_DIR="/var/lib/pgsql/data/"
+   ```bash
+   DATA_DIR="/var/lib/pgsql/16/data"
    PG_BIN_DIR="/usr/pgsql-16/bin"
    ```
 
 1. Patroni information:
 
-   ```
+   ```bash
    NAMESPACE="percona_lab"
    SCOPE="cluster_1"
    ```
@@ -140,7 +140,7 @@ Environment variables simplify the config file creation:
 
 Create the directory to store the configuration file and make it owned by the `postgres` user.
 
-```
+```bash
 $ sudo mkdir -p /etc/patroni/
 $ sudo chown -R  postgres:postgres /etc/patroni/
 ```
@@ -149,7 +149,7 @@ $ sudo chown -R  postgres:postgres /etc/patroni/
 
 Use the following command to create the `/etc/patroni/patroni.yml` configuration file and add the following configuration for every node:
 
-```
+```bash
 echo "
 namespace: ${NAMESPACE}
 scope: ${SCOPE}
@@ -252,7 +252,7 @@ The `postgresql.watchdog` section enables the Linux watchdog for STONITH/fencing
 
    /etc/systemd/system/percona-patroni.service
 
-   ```
+   ```ini
    [Unit]
    Description=Runners to orchestrate a high-availability PostgreSQL
    After=syslog.target network.target 
@@ -284,7 +284,7 @@ The `postgresql.watchdog` section enables the Linux watchdog for STONITH/fencing
 
 1. Make `systemd` aware of the new service:
 
-   ```
+   ```bash
    $ sudo systemctl daemon-reload
    ```
 
@@ -296,7 +296,7 @@ Now it’s time to start Patroni. You need the following commands on all nodes b
 
 1. Start Patroni on `node1` first, wait for the service to come to live, and then proceed with the other nodes one-by-one, always waiting for them to sync with the primary node:
 
-   ```
+   ```bash
    $ sudo systemctl enable --now percona-patroni
    ```
 
@@ -304,7 +304,7 @@ Now it’s time to start Patroni. You need the following commands on all nodes b
 
 1. Check the service to see if there are errors:
 
-   ```
+   ```bash
    $ sudo journalctl -fu percona-patroni
    ```
 
@@ -312,7 +312,7 @@ Now it’s time to start Patroni. You need the following commands on all nodes b
 
    If Patroni has started properly, you should be able to locally connect to a PostgreSQL node using the following command:
 
-   ```
+   ```bash
    $ sudo psql -U postgres
 
    psql (16.16)
@@ -323,7 +323,7 @@ Now it’s time to start Patroni. You need the following commands on all nodes b
 
 1. When all nodes are up and running, you can check the cluster status using the following command:
 
-   ```
+   ```bash
    $ sudo patronictl -c /etc/patroni/patroni.yml list
    ```
 
@@ -331,7 +331,7 @@ Now it’s time to start Patroni. You need the following commands on all nodes b
 
    Sample output node1
 
-   ```
+   ```text
    + Cluster: cluster_1 (7440127629342136675) -----+----+-------+
    | Member | Host       | Role    | State     | TL | Lag in MB |
    +--------+------------+---------+-----------+----+-----------+
@@ -340,7 +340,7 @@ Now it’s time to start Patroni. You need the following commands on all nodes b
 
    Sample output node3
 
-   ```
+   ```text
    + Cluster: cluster_1 (7440127629342136675) -----+----+-------+
    | Member | Host       | Role    | State     | TL | Lag in MB |
    +--------+------------+---------+-----------+----+-----------+
@@ -356,7 +356,7 @@ A common error is Patroni complaining about the lack of proper entries in the `p
 
 An example of such an error is `No pg_hba.conf entry for replication connection from host to <IP>, user replicator, no encryption`. This means that Patroni cannot connect to the node you’re adding to the cluster. To resolve this issue, add the IP addresses of the nodes to the cluster-wide `pg_hba` list under `postgresql` (stored in the DCS). For a **new cluster** that has not been bootstrapped yet, define the same `pg_hba` list under `bootstrap.dcs.postgresql` in `patroni.yml` before starting Patroni on the first node. Adjust the network CIDR to match your deployment; the sample below uses `10.0.0.0/8` for the lab network:
 
-```
+```text
 postgresql:
   pg_hba:
     - local all all          peer
@@ -374,7 +374,7 @@ For production use, we recommend adding nodes individually with specific `/32` e
 
 If the cluster is **already running**, changing `patroni.yml` alone does not update `pg_hba.conf`. Update the DCS configuration instead:
 
-```
+```bash
 $ sudo patronictl -c /etc/patroni/patroni.yml edit-config
 ```
 
@@ -382,4 +382,4 @@ Add or fix the `pg_hba` entries in the editor, save, and Patroni applies the cha
 
 ## Next steps
 
-[pgBackRest setup](https://docs.percona.com/postgresql/16/solutions/pgbackrest.html)
+[pgBackRest setup](https://docs.percona.com/postgresql/16/solutions/pgbackrest.md)

@@ -2,7 +2,7 @@
 
 # Percona Distribution for PostgreSQL 16.8 (2025-02-27)
 
-[Installation](https://docs.percona.com/postgresql/16/installing.html)
+[Installation](https://docs.percona.com/postgresql/16/installing.md)
 
 Percona Distribution for PostgreSQL is a solution that includes PostgreSQL server and the collection of tools from PostgreSQL community. These tools are tested to work together and serve to assist you in deploying and managing PostgreSQL.
 
@@ -17,15 +17,15 @@ This release fixes [CVE-2025-1094](https://www.postgresql.org/support/security/C
 ### Improved security and user experience for Docker images
 
 - Percona Distribution for PostgreSQL Docker image is now based on Universal Base Image (UBI) version 9, which includes the latest security fixes. This makes the image compliant with the Red Hat certification and ensures the seamless work of containers on Red Hat OpenShift Container Platform.
-- You no longer have to specify the `16.16-multi` tag when you run Percona Distribution for PostgreSQL in Docker. Instead, use the `percona/percona-distribution-postgresql:16.16`. Docker automatically identifies the architecture of your operating system and pulls the corresponding image. Refer to [Run in Docker](https://docs.percona.com/postgresql/16/docker.html) for how to get started.
+- You no longer have to specify the `16.16-multi` tag when you run Percona Distribution for PostgreSQL in Docker. Instead, use the `percona/percona-distribution-postgresql:16.16`. Docker automatically identifies the architecture of your operating system and pulls the corresponding image. Refer to [Run in Docker](https://docs.percona.com/postgresql/16/docker.md) for how to get started.
 
 ### PostGIS is included into tarballs
 
-We have extended Percona Distribution for PostgreSQL tarballs with PostGIS - an open-source extension to handle spacial data. This way you can install and run PostgreSQL as a geospatial database on hosts without a direct access to the Internet. Learn more about [installing from tarballs](https://docs.percona.com/postgresql/16/tarball.html) and [Spacial data manipulation](https://docs.percona.com/postgresql/16/solutions/postgis.html)
+We have extended Percona Distribution for PostgreSQL tarballs with PostGIS - an open-source extension to handle spacial data. This way you can install and run PostgreSQL as a geospatial database on hosts without a direct access to the Internet. Learn more about [installing from tarballs](https://docs.percona.com/postgresql/16/tarball.md) and [Spacial data manipulation](https://docs.percona.com/postgresql/16/solutions/postgis.md)
 
 ### Deprecation of meta packages
 
-[Meta-packages for Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/16/repo-overview.html#repository-contents) are deprecated and will be removed in future releases.
+[Meta-packages for Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/16/repo-overview.md#repository-contents) are deprecated and will be removed in future releases.
 
 ## Supplied third-party extensions
 

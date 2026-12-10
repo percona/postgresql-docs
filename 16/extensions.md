@@ -6,9 +6,9 @@ Percona Distribution for PostgreSQL is not only the PostgreSQL server. It also i
 
 Percona Distribution for PostgreSQL includes the extensions that have been tested to work together. These extensions encompass the following:
 
-- [PostgreSQL contrib modules and utilities](https://docs.percona.com/postgresql/16/contrib.html)
-- [Extensions authored by Percona](https://docs.percona.com/postgresql/16/percona-ext.html)
-- [Third-party components](https://docs.percona.com/postgresql/16/third-party.html)
+- [PostgreSQL contrib modules and utilities](https://docs.percona.com/postgresql/16/contrib.md)
+- [Extensions authored by Percona](https://docs.percona.com/postgresql/16/percona-ext.md)
+- [Third-party components](https://docs.percona.com/postgresql/16/third-party.md)
 
 Percona also supports [extra modules](https://repo.percona.com/ppg-16-extras/), not included in Percona Distribution for PostgreSQL but tested to work with it.
 

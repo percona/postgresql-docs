@@ -23,7 +23,7 @@ PostGIS is enabled on the database level. This means that the upgrade is also do
 
 Connect to the database where it is enabled and run the [`PostGIS_Extensions_Upgrade()`](https://postgis.net/docs/PostGIS_Extensions_Upgrade.html) function:
 
-```
+```sql
 SELECT postgis_extensions_upgrade();
 ```
 
@@ -33,14 +33,14 @@ Repeat these steps to upgrade PostGIS on every database where it is enabled.
 
 Connect to the database with the enabled extension and run the following commands:
 
-```
+```sql
 ALTER EXTENSION postgis UPDATE;
 SELECT postgis_extensions_upgrade();
 ```
 
 Starting with version 3, vector and raster functionalities have been separated in two individual extensions. Thus, to upgrade those, you need to run the `postgis_extensions_upgrade();` twice.
 
-```
+```sql
 SELECT postgis_extensions_upgrade();
 ```
 
@@ -50,6 +50,6 @@ Repeat these steps to upgrade PostGIS on every database where it is enabled.
 
 ## Upgrade PostgreSQL
 
-Upgrade PostgreSQL either to the [latest minor](https://docs.percona.com/postgresql/16/minor-upgrade.html) or to the [major version](https://docs.percona.com/postgresql/16/major-upgrade.html).
+Upgrade PostgreSQL either to the [latest minor](https://docs.percona.com/postgresql/16/minor-upgrade.md) or to the [major version](https://docs.percona.com/postgresql/16/major-upgrade.md).
 
 If you are using long deprecated views and functions and / or need the expertise in upgrading your spatial database, [contact Percona Managed Services](https://www.percona.com/services/managed-services) for an individual upgrade scenario development.

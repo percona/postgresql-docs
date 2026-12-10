@@ -2,7 +2,7 @@
 
 # Percona Distribution for PostgreSQL 16.1 (2023-11-29)
 
-[Installation](https://docs.percona.com/postgresql/16/installing.html)
+[Installation](https://docs.percona.com/postgresql/16/installing.md)
 
 Percona Distribution for PostgreSQL is a solution that includes PostgreSQL server and the collection of tools from PostgreSQL community. These tools are tested to work together and serve to assist you in deploying and managing PostgreSQL.
 
@@ -12,7 +12,7 @@ This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 16.1
 
 ## Release Highlights
 
-- Telemetry is now enabled in Percona Distribution for PostgreSQL to fill in the gaps in our understanding of how you use it and help us improve our products. Participation in the anonymous program is optional. You can opt-out if you prefer not to share this information. Find more information in the [Telemetry on Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/16/telemetry.html) document.
+- Telemetry is now enabled in Percona Distribution for PostgreSQL to fill in the gaps in our understanding of how you use it and help us improve our products. Participation in the anonymous program is optional. You can opt-out if you prefer not to share this information. Find more information in the [Telemetry on Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/16/telemetry.md) document.
 - The `percona-postgis33` and `percona-pgaudit` packages on YUM-based operating systems are renamed `percona-postgis33_16` and `percona-pgaudit16` respectively
 
 The following is the list of extensions available in Percona Distribution for PostgreSQL.

@@ -74,4 +74,4 @@ When a failed node restores, its priority adjusts again. If it is the highest on
 
 ## Next steps
 
-[pgBackRest](https://docs.percona.com/postgresql/16/solutions/pgbackrest-info.html)
+[pgBackRest](https://docs.percona.com/postgresql/16/solutions/pgbackrest-info.md)

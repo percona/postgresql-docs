@@ -4,7 +4,7 @@
 
 This FAQ answers common questions about using Percona Distribution for PostgreSQL 16.
 
-If you’re looking for help with errors or runtime issues, see the [Troubleshooting guide](https://docs.percona.com/postgresql/16/troubleshooting.html).
+If you’re looking for help with errors or runtime issues, see the [Troubleshooting guide](https://docs.percona.com/postgresql/16/troubleshooting.md).
 
 ## Does MINOR cover both upstream feature and patch releases?
 
@@ -18,4 +18,4 @@ Note
 
 Don’t see your question here? Feel free to click the link below to get free database assistance or contact our experts for personalized support.
 
-[**Get help from Percona**](https://docs.percona.com/postgresql/16/get-help.html)
+[**Get help from Percona**](https://docs.percona.com/postgresql/16/get-help.md)

@@ -64,4 +64,4 @@ If a separate dedicated host for 1 is not a viable option, you can use the same 
 
 ## Next steps
 
-[Patroni](https://docs.percona.com/postgresql/16/solutions/patroni-info.html)
+[Patroni](https://docs.percona.com/postgresql/16/solutions/patroni-info.md)
