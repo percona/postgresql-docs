@@ -201,10 +201,10 @@ For Red Hat Enterprise Linux 8 and derivatives, replace the operating system ver
     Run the following commands:
     {.power-number}
 
-    1. Install the EPEL repository
+    1. Install the EPEL repository from Fedora. It provides the dependencies that PostGIS requires
 
         ```{.bash data-prompt="$"}
-        $ sudo dnf install -y epel-release
+        $ sudo dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
         ```
 
     2. Install DNF plugin utilities
@@ -218,14 +218,8 @@ For Red Hat Enterprise Linux 8 and derivatives, replace the operating system ver
         ```{.bash data-prompt="$"}
         $ sudo dnf config-manager --set-enabled ol8_codeready_builder
         ```
-    
-    4. (Alternative) Install the latest EPEL release
 
-        ```{.bash data-prompt="$"}
-        $ sudo dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
-        ```
-
-    5. Disable the default PostgreSQL module
+    4. Disable the default PostgreSQL module
 
         ```{.bash data-prompt="$"}
         $ sudo dnf module disable postgresql
