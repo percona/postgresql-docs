@@ -6,4 +6,4 @@ This page lists all release notes for Percona Server for PostgreSQL 19, organize
 
 ## 2026
 
-- [19.0.1](https://docs.percona.com/postgresql/19/release-notes/release-notes-v19.0.1.html) (2026-11-19)
+- [19.0.1](https://docs.percona.com/postgresql/19/release-notes/release-notes-v19.0.1.md) (2026-11-19)

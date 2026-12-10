@@ -2,7 +2,7 @@
 
 # Etcd setup
 
-In our solutions, we use etcd distributed configuration store. [Refresh your knowledge about etcd](https://docs.percona.com/postgresql/19/solutions/ha-components.html#database-and-dsc-layers).
+In our solutions, we use etcd distributed configuration store. [Refresh your knowledge about etcd](https://docs.percona.com/postgresql/19/solutions/ha-components.md#database-and-dsc-layers).
 
 ## Install etcd
 
@@ -12,13 +12,13 @@ Install etcd on all PostgreSQL nodes: `node1`, `node2` and `node3`.
 
 1. Install etcd:
 
-   ```
+   ```bash
    $ sudo apt install etcd etcd-server etcd-client
    ```
 
 1. Stop and disable etcd:
 
-   ```
+   ```bash
    $ sudo systemctl stop etcd
    $ sudo systemctl disable etcd
    ```
@@ -27,21 +27,21 @@ Install etcd on all PostgreSQL nodes: `node1`, `node2` and `node3`.
 
 1. Install etcd.
 
-   ```
+   ```bash
    $ sudo yum install
    etcd python3-python-etcd\
    ```
 
 1. Stop and disable etcd:
 
-   ```
+   ```bash
    $ sudo systemctl stop etcd
    $ systemctl disable etcd
    ```
 
 Note
 
-If you [installed etcd from tarballs](https://docs.percona.com/postgresql/19/tarball.html), you must first [enable it](https://docs.percona.com/postgresql/19/enable-extensions.html#etcd) before configuring it.
+If you [installed etcd from tarballs](https://docs.percona.com/postgresql/19/tarball.md), you must first [enable it](https://docs.percona.com/postgresql/19/enable-extensions.md#etcd) before configuring it.
 
 ## Configure etcd
 
@@ -62,7 +62,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
 
    /etc/etcd/etcd.conf.yaml
 
-   ```
+   ```yaml
    name: 'node1'
    initial-cluster-token: PostgreSQL_HA_Cluster_1
    initial-cluster-state: new
@@ -78,7 +78,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
 
    /etc/etcd/etcd.conf.yaml
 
-   ```
+   ```yaml
    name: 'node2'
    initial-cluster-token: PostgreSQL_HA_Cluster_1
    initial-cluster-state: new
@@ -94,7 +94,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
 
    /etc/etcd/etcd.conf.yaml
 
-   ```
+   ```yaml
    name: 'node3'
    initial-cluster-token: PostgreSQL_HA_Cluster_1
    initial-cluster-state: new
@@ -108,7 +108,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
 
 1. Enable and start the `etcd` service on all nodes:
 
-   ```
+   ```bash
    $ sudo systemctl enable --now etcd
    $ sudo systemctl status etcd
    ```
@@ -117,7 +117,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
 
 1. Check the etcd cluster members. Use `etcdctl` for this purpose. Ensure that `etcdctl` interacts with etcd using API version 3 and knows which nodes, or endpoints, to communicate with. For this, we will define the required information as environment variables. Run the following commands on one of the nodes:
 
-   ```
+   ```text
    export ETCDCTL_API=3
    HOST_1=10.104.0.1
    HOST_2=10.104.0.2
@@ -127,13 +127,13 @@ We will configure and start all etcd nodes in parallel. This can be done either 
 
 1. Now, list the cluster members and output the result as a table as follows:
 
-   ```
+   ```bash
    $ sudo etcdctl --endpoints=$ENDPOINTS -w table member list
    ```
 
    Sample output
 
-   ```
+   ```text
    +------------------+---------+-------+------------------------+----------------------------+------------+
    |        ID        | STATUS  | NAME  |         PEER ADDRS     |        CLIENT ADDRS        | IS LEARNER |
    +------------------+---------+-------+------------------------+----------------------------+------------+
@@ -145,13 +145,13 @@ We will configure and start all etcd nodes in parallel. This can be done either 
 
 1. To check what node is currently the leader, use the following command
 
-   ```
+   ```bash
    $ sudo etcdctl --endpoints=$ENDPOINTS -w table endpoint status
    ```
 
    Sample output
 
-   ```
+   ```text
    +-----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
    |      ENDPOINT   |        ID        | VERSION | DB SIZE | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS |
    +-----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
@@ -165,7 +165,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
 
 1. On each etcd node, set the environment variables for the cluster members, the cluster token and state:
 
-   ```
+   ```text
    TOKEN=PostgreSQL_HA_Cluster_1
    CLUSTER_STATE=new
    NAME_1=node1
@@ -181,7 +181,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
 
    **node1**
 
-   ```
+   ```bash
    THIS_NAME=${NAME_1}
    THIS_IP=${HOST_1}
    etcd --data-dir=data.etcd --name ${THIS_NAME} \
@@ -193,7 +193,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
 
    **node2**
 
-   ```
+   ```bash
    THIS_NAME=${NAME_2}
    THIS_IP=${HOST_2}
    etcd --data-dir=data.etcd --name ${THIS_NAME} \
@@ -205,7 +205,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
 
    **node3**
 
-   ```
+   ```bash
    THIS_NAME=${NAME_3}
    THIS_IP=${HOST_3}
    etcd --data-dir=data.etcd --name ${THIS_NAME} \
@@ -217,7 +217,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
 
 1. Check the etcd cluster members. Use `etcdctl` for this purpose. Ensure that `etcdctl` interacts with etcd using API version 3 and knows which nodes, or endpoints, to communicate with. For this, we will define the required information as environment variables. Run the following commands on one of the nodes:
 
-   ```
+   ```text
    export ETCDCTL_API=3
    HOST_1=10.104.0.1
    HOST_2=10.104.0.2
@@ -227,13 +227,13 @@ We will configure and start all etcd nodes in parallel. This can be done either 
 
 1. Now, list the cluster members and output the result as a table as follows:
 
-   ```
+   ```bash
    $ sudo etcdctl --endpoints=$ENDPOINTS -w table member list
    ```
 
    Sample output
 
-   ```
+   ```text
    +------------------+---------+-------+------------------------+----------------------------+------------+
    |        ID        | STATUS  | NAME  |         PEER ADDRS     |        CLIENT ADDRS        | IS LEARNER |
    +------------------+---------+-------+------------------------+----------------------------+------------+
@@ -245,13 +245,13 @@ We will configure and start all etcd nodes in parallel. This can be done either 
 
 1. To check what node is currently the leader, use the following command
 
-   ```
+   ```bash
    $ sudo etcdctl --endpoints=$ENDPOINTS -w table endpoint status
    ```
 
    Sample output
 
-   ```
+   ```text
    +-----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
    |      ENDPOINT   |        ID        | VERSION | DB SIZE | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS |
    +-----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
@@ -263,4 +263,4 @@ We will configure and start all etcd nodes in parallel. This can be done either 
 
 ## Next steps
 
-[Patroni setup](https://docs.percona.com/postgresql/19/solutions/ha-patroni.html)
+[Patroni setup](https://docs.percona.com/postgresql/19/solutions/ha-patroni.md)

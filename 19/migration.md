@@ -18,13 +18,13 @@ Run **all** commands as root or via **sudo**:
 
 1. Stop the `postgresql` server
 
-   ```
+   ```bash
    $ sudo systemctl stop postgresql.service
    ```
 
 1. Remove community packages
 
-   ```
+   ```bash
    $ sudo apt-get --purge remove postgresql
    ```
 
@@ -32,23 +32,23 @@ Run **all** commands as root or via **sudo**:
 
 1. Enable the repository
 
-   ```
+   ```bash
    $ sudo percona-release setup ppg19
    ```
 
-1. [Install Percona Distribution for PostgreSQL packages](https://docs.percona.com/postgresql/19/apt.html)
+1. [Install Percona Distribution for PostgreSQL packages](https://docs.percona.com/postgresql/19/apt.md)
 
 1. (Optional) Restore the data from the backup.
 
 1. Start the `postgresql` service. The installation process starts and initializes the default cluster automatically. You can check its status with:
 
-   ```
+   ```bash
    $ sudo systemctl status postgresql
    ```
 
    If `postresql` service is not started, start it manually:
 
-   ```
+   ```bash
    $ sudo systemctl start postgresql.service
    ```
 
@@ -60,13 +60,13 @@ Run **all** commands as root or via **sudo**:
 
 1. Stop the `postgresql` server
 
-   ```
+   ```bash
    $ sudo systemctl stop postgresql-19
    ```
 
 1. Remove community packages
 
-   ```
+   ```bash
    $ sudo yum remove postgresql
    ```
 
@@ -74,17 +74,17 @@ Run **all** commands as root or via **sudo**:
 
 1. Enable the repository
 
-   ```
+   ```bash
    $ sudo percona-release setup ppg19
    ```
 
-1. [Install Percona Distribution for PostgreSQL packages](https://docs.percona.com/postgresql/19/yum.html)
+1. [Install Percona Distribution for PostgreSQL packages](https://docs.percona.com/postgresql/19/yum.md)
 
 1. (Optional) Restore the data from the backup.
 
 1. Start the `postgresql` service
 
-   ```
+   ```bash
    $ sudo systemctl start postgresql-19
    ```
 
@@ -102,13 +102,13 @@ To migrate from PostgreSQL Community to Percona Distribution for PostgreSQL on a
 
    **On Debian and Ubuntu**
 
-   ```
+   ```bash
    $ sudo systemctl stop postgresql.service
    ```
 
    **On RHEL and derivatives**
 
-   ```
+   ```bash
    $ sudo systemctl stop postgresql-19
    ```
 
@@ -120,11 +120,11 @@ To migrate from PostgreSQL Community to Percona Distribution for PostgreSQL on a
 
 1. Enable the repository
 
-   ```
+   ```bash
    $ sudo percona-release setup ppg19
    ```
 
-1. [Install Percona Distribution for PostgreSQL packages](https://docs.percona.com/postgresql/19/installing.html) on the target server.
+1. [Install Percona Distribution for PostgreSQL packages](https://docs.percona.com/postgresql/19/installing.md) on the target server.
 
 1. Restore the data from the backup
 
@@ -132,12 +132,12 @@ To migrate from PostgreSQL Community to Percona Distribution for PostgreSQL on a
 
    **On Debian and Ubuntu**
 
-   ```
+   ```bash
    $ sudo systemctl start postgresql.service
    ```
 
    **On RHEL and derivatives**
 
-   ```
+   ```bash
    $ sudo systemctl start postgresql-19
    ```

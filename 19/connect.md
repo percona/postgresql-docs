@@ -8,21 +8,21 @@ By default, the `postgres` user and the `postgres` database are created in Postg
 
 1. Switch to the `postgres` user.
 
-   ```
+   ```bash
    $ sudo su postgres
    ```
 
 1. Open the PostgreSQL interactive terminal `psql`:
 
-   ```
+   ```bash
    $ psql
    ```
 
-   *Hint:* You can connect to `psql` as the `postgres` user in one go:
+*Hint:* You can connect to `psql` as the `postgres` user in one go:
 
-   ```
-   $ sudo su - postgres -c psql
-   ```
+```bash
+$ sudo su - postgres -c psql
+```
 
 ## Basic `psql` commands
 
@@ -30,37 +30,37 @@ While connected to PostgreSQL, let’s practice some basic `psql` commands to in
 
 1. List databases:
 
-   ```
+   ```bash
    $ \l
    ```
 
 1. Display tables in the current database:
 
-   ```
+   ```bash
    $ \dt
    ```
 
 1. Display columns in a table
 
-   ```
+   ```bash
    $ \d <table_name>
    ```
 
 1. Switch databases
 
-   ```
+   ```bash
    $ \c <database_name>
    ```
 
 1. Display users and roles
 
-   ```
+   ```bash
    $ \du
    ```
 
 1. Exit the `psql` terminal:
 
-   ```
+   ```bash
    $ \q
    ```
 
@@ -70,4 +70,4 @@ Congratulations! You have connected to PostgreSQL and learned some essential `ps
 
 ## Next steps
 
-[Manipulate data in PostgreSQL](https://docs.percona.com/postgresql/19/crud.html)
+[Manipulate data in PostgreSQL](https://docs.percona.com/postgresql/19/crud.md)

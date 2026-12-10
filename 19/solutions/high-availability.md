@@ -9,9 +9,9 @@ This topic explains what high availability (HA) is and how you can achieve it us
 After reading this document, you will learn the following:
 
 - [What is high availability](#what-is-high-availability).
-- The recommended [reference architecture](https://docs.percona.com/postgresql/19/solutions/ha-architecture.html) to achieve it.
+- The recommended [reference architecture](https://docs.percona.com/postgresql/19/solutions/ha-architecture.md) to achieve it.
 - How to deploy it using our step-by-step deployment guides for each component. The deployment instructions focus on the minimalistic approach to high availability that we recommend. It also gives instructions how to deploy additional components that you can add when your infrastructure grows.
-- How to verify that your high availability deployment works as expected, providing replication and failover with the [testing guidelines](https://docs.percona.com/postgresql/19/solutions/ha-test.html)
+- How to verify that your high availability deployment works as expected, providing replication and failover with the [testing guidelines](https://docs.percona.com/postgresql/19/solutions/ha-test.md)
 - Additional components that you can add to address existing limitations on your infrastructure. An example of such limitations can be the ones on application driver/connectors, or the lack of the connection pooler at the application framework.
 
 ## What is high availability
@@ -41,6 +41,8 @@ The minimum number of database nodes is two: one primary and one replica.
 
 The recommended deployment is a three-instance cluster consisting of one primary and two replica nodes. The replicas receive the data via the replication mechanism.
 
+*Image: Primary-replica setup*
+
 PostgreSQL natively supports logical and streaming replication. To achieve high availability, use streaming replication instead of logical replication. This ensures an exact copy of the entire PostgreSQL instance is maintained and ready to take over, while reducing the delay between primary and replica nodes to the lowest possible level to minimize the risk of data loss.
 
 #### Step 2. Switchover and Failover
@@ -53,6 +55,8 @@ You may want to transfer the primary role from one machine to another. This acti
 Switchover is a manual action performed when you decide to transfer the primary role to another node. The high-availability framework makes this process easier and helps minimize downtime during maintenance, thereby improving overall availability.
 
 There could be an unexpected situation where a primary node is down or not responding. Reasons for that can be different, from hardware or network issues to software failures, power outages and the like. In such situations, the high-availability solution should automatically detect the problem, find out a suitable candidate from the remaining nodes and transfer the primary role to the best candidate (promote a new node to become a primary). Such automatic remediation is called **Failover**.
+
+*Image: Failover*
 
 You can do a manual failover when automatic remediation fails, for example, due to:
 
@@ -68,7 +72,7 @@ After a switchover or failover, routing the connection to new nodes is a major c
 
 A better option is to use the features of application connectors / drivers to request the desired role of the node. Drivers like the JDBC driver for PostgreSQL are well known for supporting this feature for quite some time. Almost all application drivers these days have this feature, including those based on libpq. This is considered the best option for modern architectures.
 
-An option widely used with PostgreSQL is the use of connection proxies like HAProxy to facilitate separate connection endpoints for both read-only and read-write connections. The proxy becomes a single point of entry for all incoming connections. To mitigate the risk of a single proxy failure, multiple proxy instances should be deployed — preferably a separate proxy for each application server. However, this approach adds an additional network hop, which can adversely affect performance. The proxy may also mask client IP addresses and affect traceability. On the other hand, proxies can distribute read requests across replicas to evenly spread the load.
+An option widely used with PostgreSQL is the use of connection proxies like HAProxy to facilitate separate connection endpoints for both read-only and read-write connections. *Image: Load-balancer* The proxy becomes a single point of entry for all incoming connections. To mitigate the risk of a single proxy failure, multiple proxy instances should be deployed — preferably a separate proxy for each application server. However, this approach adds an additional network hop, which can adversely affect performance. The proxy may also mask client IP addresses and affect traceability. On the other hand, proxies can distribute read requests across replicas to evenly spread the load.
 
 Before proceeding to redirect read-only connections to standby nodes, it is important to understand the trade-offs
 
@@ -101,6 +105,8 @@ The use of an external load balancer is optional. If your application implements
 
 Even with replication and failover mechanisms in place, it’s crucial to have regular backups of your data. Backups provide a safety net for catastrophic failures that affect both the primary and replica nodes. While replication ensures data is synchronized across multiple nodes, it does not protect against data corruption, accidental deletions, or malicious attacks that can affect all nodes.
 
+*Image: Backup tool*
+
 Having regular backups ensures that you can restore your data to a previous state, preserving data integrity and availability even in the worst-case scenarios. Store your backups in separate, secure locations and regularly test them to ensure that you can quickly and accurately restore them when needed. This additional layer of protection is essential to maintaining continuous operation and minimizing data loss.
 
 The backup tool is optional but highly-recommended for data corruption recovery. Additionally, backups protect against human error, when a user can accidentally drop a table or make another mistake.
@@ -118,7 +124,7 @@ Optionally, you can add a monitoring tool to observe the health of your deployme
 
 The PostgreSQL ecosystem offers many tools for high availability, but choosing the right ones can be challenging. At Percona, we have carefully selected and tested open-source tools to ensure they work well together and help you achieve high availability.
 
-In our [reference architecture](https://docs.percona.com/postgresql/19/solutions/ha-architecture.html) section we recommend a combination of open-source components and frameworks, focusing on a minimalistic PostgreSQL cluster.
+In our [reference architecture](https://docs.percona.com/postgresql/19/solutions/ha-architecture.md) section we recommend a combination of open-source components and frameworks, focusing on a minimalistic PostgreSQL cluster.
 
 Note
 
@@ -126,8 +132,8 @@ All of the components are recommended but **not** mandatory. You can use your ow
 
 ### Additional reading
 
-[Measuring high availability](https://docs.percona.com/postgresql/19/solutions/ha-measure.html)
+[Measuring high availability](https://docs.percona.com/postgresql/19/solutions/ha-measure.md)
 
 ## Next steps
 
-[Architecture](https://docs.percona.com/postgresql/19/solutions/ha-architecture.html)
+[Architecture](https://docs.percona.com/postgresql/19/solutions/ha-architecture.md)

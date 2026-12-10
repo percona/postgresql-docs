@@ -2,7 +2,7 @@
 
 # How components work together
 
-This document explains how components of the proposed [high-availability architecture](https://docs.percona.com/postgresql/19/solutions/ha-architecture.html) work together.
+This document explains how components of the proposed [high-availability architecture](https://docs.percona.com/postgresql/19/solutions/ha-architecture.md) work together.
 
 ## Database and DSC layers
 
@@ -52,4 +52,4 @@ The monitoring solution is optional but nice to have. It enables you to monitor 
 
 ## Next steps
 
-[Deployment - initial setup](https://docs.percona.com/postgresql/19/solutions/ha-init-setup.html)
+[Deployment - initial setup](https://docs.percona.com/postgresql/19/solutions/ha-init-setup.md)

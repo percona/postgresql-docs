@@ -12,7 +12,7 @@ These steps apply if you installed Percona Distribution for PostgreSQL from the 
 
 If you installed Percona Distribution for PostgreSQL from the Minor Release repository, you will need to enable a new version repository to upgrade.
 
-For more information about Percona repositories, refer to [Installing Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/19/installing.html).
+For more information about Percona repositories, refer to [Installing Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/19/installing.md).
 
 ## Before you start
 
@@ -26,37 +26,37 @@ Run **all** commands as root or via **sudo**:
 
    **On Debian / Ubuntu**
 
-   ```
+   ```bash
    $ sudo systemctl stop postgresql.service
    ```
 
    **On Red Hat Enterprise Linux / derivatives**
 
-   ```
+   ```bash
    $ sudo systemctl stop postgresql-19
    ```
 
 1. [Update `percona-release` to the latest version](https://docs.percona.com/percona-software-repositories/updating.html).
 
-1. Install new version packages. See [Installing Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/19/installing.html).
+1. Install new version packages. See [Installing Percona Distribution for PostgreSQL](https://docs.percona.com/postgresql/19/installing.md).
 
 1. Restart the `postgresql` service:
 
    **On Debian / Ubuntu**
 
-   ```
+   ```bash
    $ sudo systemctl start postgresql.service
    ```
 
    **On Red Hat Enterprise Linux / derivatives**
 
-   ```
+   ```bash
    $ sudo systemctl start postgresql-19
    ```
 
 1. If you use `pg_tde`, update the extension. After restarting the cluster, connect to each database where `pg_tde` is installed and run:
 
-   ```
+   ```sql
    ALTER EXTENSION pg_tde UPDATE;
    ```
 
@@ -66,7 +66,7 @@ For minor upgrades (RHEL only)
 
 During a minor upgrade on RHEL, you may encounter the following error:
 
-```
+```text
 Unknown Error occurred: Transaction test error:
 file /usr/share/postgresql-common/server/postgresql.mk from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
 file /usr/share/postgresql-common/t/040_upgrade.t from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
@@ -74,4 +74,4 @@ file /usr/share/postgresql-common/t/040_upgrade.t from install of percona-postgr
 
 To resolve this, remove the `percona-postgresql-common-dev` package and reinstall it with the new intended upgraded PPG/PSP server.
 
-If you wish to upgrade Percona Distribution for PostgreSQL to the major version, refer to [Upgrading Percona Distribution for PostgreSQL from 18 to 19](https://docs.percona.com/postgresql/19/major-upgrade.html).
+If you wish to upgrade Percona Distribution for PostgreSQL to the major version, refer to [Upgrading Percona Distribution for PostgreSQL from 18 to 19](https://docs.percona.com/postgresql/19/major-upgrade.md).

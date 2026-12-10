@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../_images/postgresql-fav.svg">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -125,8 +125,8 @@
                  <meta property="og:title" content="Percona Distribution for PostgreSQL - Enable stat-monitor for performance statistics" />
                  <meta property="og:image" content="https://docs.percona.com/postgresql/19/_images/postgresql.png">
                  <meta property="og:url" content="https://docs.percona.com/postgresql/">
-                </head>
-                <body><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/19/llms.txt" tabindex="-1">llms.txt</a>.</div>
+                <link rel="alternate" type="text/markdown" href="https://docs.percona.com/postgresql/19/docker/docker-enable-pg-stat-monitor.md"></head>
+                <body><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/postgresql/19/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/postgresql/19/docker/docker-enable-pg-stat-monitor.md" tabindex="-1">https://docs.percona.com/postgresql/19/docker/docker-enable-pg-stat-monitor.md</a>.</div>
                 </body>
               </html>
   
@@ -3222,16 +3222,16 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <ol>
 <li>
 <p>Start the container as shown in <a href="docker.html#start-container">Run in Docker</a>, adding the following option to the <code>docker run</code> command:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>-c<span class="w"> </span><span class="nv">shared_preload_libraries</span><span class="o">=</span>pg_stat_monitor
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>-c<span class="w"> </span><span class="nv">shared_preload_libraries</span><span class="o">=</span>pg_stat_monitor
 </code></pre></div>
 </li>
 <li>
 <p>Connect to the container and start the interactive <code>psql</code> session:</p>
-<div class="highlight" data-prompt="$"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>container-name<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>postgres
+<div class="language-bash highlight" data-prompt="$"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>container-name<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>postgres
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>psql (19.0 - Percona Server for PostgreSQL 19.0)
+<div class="language-text no-copy highlight"><pre><span></span><code>psql (19.0 - Percona Server for PostgreSQL 19.0)
 Type "help" for help.
 
 postgres=#
@@ -3240,11 +3240,11 @@ postgres=#
 </li>
 <li>
 <p>Create the extension in the desired database:</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">pg_stat_monitor</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="n">pg_stat_monitor</span><span class="p">;</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="highlight"><pre><span></span><code>```{.text .no-copy}
+<div class="language-text highlight"><pre><span></span><code>```{.text .no-copy}
 postgres=# CREATE EXTENSION pg_stat_monitor;
 CREATE EXTENSION
 ```
@@ -3253,13 +3253,13 @@ CREATE EXTENSION
 </li>
 <li>
 <p>Verify the setup:</p>
-<div class="highlight"><pre><span></span><code><span class="err">\</span><span class="n">d</span><span class="w"> </span><span class="n">pg_stat_monitor</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span class="err">\</span><span class="n">d</span><span class="w"> </span><span class="n">pg_stat_monitor</span><span class="p">;</span>
 </code></pre></div>
 </li>
 </ol>
 <details class="example">
 <summary>Output</summary>
-<div class="highlight"><pre><span></span><code>                         View "public.pg_stat_monitor"
+<div class="language-text highlight"><pre><span></span><code>                         View "public.pg_stat_monitor"
       Column        |           Type           | Collation | Nullable | Default
 ---------------------+--------------------------+-----------+----------+---------
 bucket              | integer                  |           |          |
@@ -3462,8 +3462,6 @@ wait_event_type     | text                     |           |          |
     
 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="../js/print-site.js"></script>
       
         <script src="../js/version-select.js"></script>
       

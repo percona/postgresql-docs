@@ -2,13 +2,13 @@
 
 # Extensions
 
-Percona Distribution for PostgreSQL is not only [Percona Server for PostgreSQL](https://docs.percona.com/postgresql/19/postgresql-server.html). It also includes extensions - the add-ons that enhance the functionality of PostgreSQL database. By installing these extensions, you can modify and extend your database server with new features, functions, and data types.
+Percona Distribution for PostgreSQL is not only [Percona Server for PostgreSQL](https://docs.percona.com/postgresql/19/postgresql-server.md). It also includes extensions - the add-ons that enhance the functionality of PostgreSQL database. By installing these extensions, you can modify and extend your database server with new features, functions, and data types.
 
 Percona Distribution for PostgreSQL includes the extensions that have been tested to work together. These extensions encompass the following:
 
-- [PostgreSQL contrib modules and utilities](https://docs.percona.com/postgresql/19/contrib.html)
-- [Extensions authored by Percona](https://docs.percona.com/postgresql/19/percona-ext.html)
-- [Third-party components](https://docs.percona.com/postgresql/19/third-party.html)
+- [PostgreSQL contrib modules and utilities](https://docs.percona.com/postgresql/19/contrib.md)
+- [Extensions authored by Percona](https://docs.percona.com/postgresql/19/percona-ext.md)
+- [Third-party components](https://docs.percona.com/postgresql/19/third-party.md)
 
 Additionally, see the list of [PostgreSQL software](https://www.percona.com/postgresql/support/) covered by Percona Support.
 

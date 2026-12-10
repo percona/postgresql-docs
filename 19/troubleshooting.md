@@ -4,7 +4,7 @@
 
 This guide helps you identify and resolve common issues when installing, configuring, or running Percona Server for PostgreSQL 19.
 
-If you’re looking for general information or usage tips, check the [FAQ](https://docs.percona.com/postgresql/19/faq.html).
+If you’re looking for general information or usage tips, check the [FAQ](https://docs.percona.com/postgresql/19/faq.md).
 
 ## Cannot create a table. Permission denied in schema `public`
 
@@ -16,13 +16,13 @@ Starting with PostgreSQL 15, non-database owners cannot access the `public` sche
 
 To create a schema, use the following statement:
 
-```
+```sql
 CREATE SCHEMA demo;
 ```
 
 To ensure all tables end up in your newly created schema, use the following statement ot set the schema:
 
-```
+```sql
 SET SCHEMA demo;
 ```
 

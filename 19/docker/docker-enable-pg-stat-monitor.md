@@ -8,21 +8,21 @@ For more information on this extension, see [pg_stat_monitor](https://docs.perco
 
 ## Enable pg_stat_monitor
 
-1. Start the container as shown in [Run in Docker](https://docs.percona.com/postgresql/19/docker/docker.html#start-container), adding the following option to the `docker run` command:
+1. Start the container as shown in [Run in Docker](https://docs.percona.com/postgresql/19/docker/docker.md#start-container), adding the following option to the `docker run` command:
 
-   ```
+   ```bash
    -c shared_preload_libraries=pg_stat_monitor
    ```
 
 1. Connect to the container and start the interactive `psql` session:
 
-   ```
+   ```bash
    docker exec -it container-name psql -U postgres
    ```
 
    Sample output
 
-   ```
+   ```text
    psql (19.0 - Percona Server for PostgreSQL 19.0)
    Type "help" for help.
 
@@ -31,13 +31,13 @@ For more information on this extension, see [pg_stat_monitor](https://docs.perco
 
 1. Create the extension in the desired database:
 
-   ```
+   ```sql
    CREATE EXTENSION pg_stat_monitor;
    ```
 
    Sample output
 
-   ````
+   ````text
    ```{.text .no-copy}
    postgres=# CREATE EXTENSION pg_stat_monitor;
    CREATE EXTENSION
@@ -48,13 +48,13 @@ For more information on this extension, see [pg_stat_monitor](https://docs.perco
 
 1. Verify the setup:
 
-   ```
+   ```sql
    \d pg_stat_monitor;
    ```
 
 Output
 
-```
+```text
                          View "public.pg_stat_monitor"
       Column        |           Type           | Collation | Nullable | Default
 ---------------------+--------------------------+-----------+----------+---------
@@ -106,4 +106,4 @@ The `pg_stat_monitor` view is available only for the databases where you enabled
 
 ## Next steps
 
-[Enable Percona Distribution for PostgreSQL components](https://docs.percona.com/postgresql/19/enable-extensions.html)
+[Enable Percona Distribution for PostgreSQL components](https://docs.percona.com/postgresql/19/enable-extensions.md)

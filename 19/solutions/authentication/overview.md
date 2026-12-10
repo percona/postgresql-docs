@@ -12,10 +12,10 @@ Percona Distribution for PostgreSQL supports multiple authentication mechanisms 
 
 Authenticate users using OpenID Connect identity providers.
 
-[OIDC authentication](https://docs.percona.com/postgresql/19/solutions/authentication/oidc.html)
+[OIDC authentication](https://docs.percona.com/postgresql/19/solutions/authentication/oidc.md)
 
 ### LDAP authentication
 
 Use LDAP directories such as OpenLDAP or Active Directory to centrally manage database users.
 
-[LDAP authentication](https://docs.percona.com/postgresql/19/solutions/authentication/ldap.html)
+[LDAP authentication](https://docs.percona.com/postgresql/19/solutions/authentication/ldap.md)

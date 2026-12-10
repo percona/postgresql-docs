@@ -41,4 +41,4 @@ Recovery speed matters too. For example, a typical Patroni-based cluster can fai
 
 ## Next steps
 
-[Architecture](https://docs.percona.com/postgresql/19/solutions/ha-architecture.html)
+[Architecture](https://docs.percona.com/postgresql/19/solutions/ha-architecture.md)

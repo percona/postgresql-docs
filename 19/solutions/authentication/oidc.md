@@ -65,11 +65,11 @@ Follow these steps to set up OIDC authentication for your PostgreSQL database.
 
 1. Install the `pg_oidc_validator` package.
 
-   For more information, see the [Quickstart guide](https://docs.percona.com/postgresql/19/installing.html).
+   For more information, see the [Quickstart guide](https://docs.percona.com/postgresql/19/installing.md).
 
    Alternatively, you can build the extension from source:
 
-   ```
+   ```bash
    make USE_PGXS=1 install -j
    ```
 
@@ -79,7 +79,7 @@ Follow these steps to set up OIDC authentication for your PostgreSQL database.
 
 1. Edit `postgresql.conf` and add the validator library:
 
-   ```
+   ```ini
    oauth_validator_libraries = 'pg_oidc_validator'
    ```
 
@@ -89,7 +89,7 @@ Follow these steps to set up OIDC authentication for your PostgreSQL database.
 
 1. Add an OAuth authentication rule to `pg_hba.conf`:
 
-   ```
+   ```ini
    host all all 192.168.1.0/24 oauth scope="pgadmin-a",issuer=https://oidc.example.com
    ```
 

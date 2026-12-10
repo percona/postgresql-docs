@@ -2,7 +2,7 @@
 
 # Patroni
 
-Patroni is an open-source tool designed to manage and automate the high availability (HA) of PostgreSQL clusters. It ensures that your PostgreSQL database remains available even in the event of hardware failures, network issues or other disruptions. Patroni achieves this by using distributed consensus stores like ETCD, Consul, or ZooKeeper to manage cluster state and automate failover processes. We’ll use [`etcd`](https://docs.percona.com/postgresql/19/solutions/etcd-info.html) in our architecture.
+Patroni is an open-source tool designed to manage and automate the high availability (HA) of PostgreSQL clusters. It ensures that your PostgreSQL database remains available even in the event of hardware failures, network issues or other disruptions. Patroni achieves this by using distributed consensus stores like ETCD, Consul, or ZooKeeper to manage cluster state and automate failover processes. We’ll use [`etcd`](https://docs.percona.com/postgresql/19/solutions/etcd-info.md) in our architecture.
 
 ## Key benefits of Patroni for high availability
 
@@ -83,4 +83,4 @@ Patroni provides hooks that allow you to customize its behavior. You can use hoo
 
 ## Next steps
 
-[HAProxy](https://docs.percona.com/postgresql/19/solutions/haproxy-info.html)
+[HAProxy](https://docs.percona.com/postgresql/19/solutions/haproxy-info.md)
