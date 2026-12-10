@@ -1,11 +1,11 @@
-# Upgrading Percona Distribution for PostgreSQL from 15 to 16
+# Upgrading Percona Distribution for PostgreSQL from {{pgversionprev}} to {{pgversion}}
 
 This document describes the in-place upgrade of Percona Distribution for PostgreSQL using the `pg_upgrade` tool.
 
 To ensure a smooth upgrade path, follow these steps:
 
-* Upgrade to the latest minor version within your current major version (e.g., from 15.11 to 15.13).
-* Then, perform the major upgrade to your desired version (e.g., from 15.13 to 16.9).
+* Upgrade to the latest minor version within your current major version (e.g., from {{pgversionprevupgrade1}} to {{pgversionprevupgrade2}}).
+* Then, perform the major upgrade to your desired version (e.g., from {{pgversionprevupgrade2}} to {{pgsubversion}}).
 
 !!! Note
     When running a major upgrade for **RHEL 8 and compatible derivatives**, consider the following:
@@ -16,7 +16,7 @@ The in-place upgrade means installing a new version without removing the old ver
 
 !!! admonition "See also"
 
-    [`pg_upgrade` Documentation :octicons-link-external-16:](https://www.postgresql.org/docs/16/pgupgrade.html)
+    [`pg_upgrade` Documentation :octicons-link-external-16:](https://www.postgresql.org/docs/{{pgversion}}/pgupgrade.html)
 
 Similar to installing, we recommend you to upgrade Percona Distribution for PostgreSQL from Percona repositories.
 
@@ -43,23 +43,23 @@ The exact steps may differ depending on the package manager of your operating sy
 Run **all** commands as root or via **sudo**:
 {.power-number}
 
-1. Install Percona Distribution for PostgreSQL 16 packages.
+1. Install Percona Distribution for PostgreSQL {{pgversion}} packages.
 
     !!! note
-        When installing version 16, if prompted via a pop-up to upgrade to the latest available version, select **No**.
+        When installing version {{pgversion}}, if prompted via a pop-up to upgrade to the latest available version, select **No**.
 
     * [Install percona-release :octicons-link-external-16:](https://docs.percona.com/percona-software-repositories/installing.html). If you have installed it before, [update it to the latest version](https://docs.percona.com/percona-software-repositories/updating.html)
 
     * Enable Percona repository
 
       ```{.bash data-prompt="$"}
-      $ sudo percona-release setup ppg-16
+      $ sudo percona-release setup ppg-{{pgversion}}
       ```
 
-    * Install Percona Distribution for PostgreSQL 16 package
+    * Install Percona Distribution for PostgreSQL {{pgversion}} package
 
       ```{.bash data-prompt="$"}
-      $ sudo apt install percona-postgresql-16
+      $ sudo apt install percona-postgresql-{{pgversion}}
       ```
 
 2. Stop the `postgresql` service.
@@ -68,7 +68,7 @@ Run **all** commands as root or via **sudo**:
     $ sudo systemctl stop postgresql.service
     ```
 
-    This stops both Percona Distribution for PostgreSQL 15 and 16.
+    This stops both Percona Distribution for PostgreSQL {{pgversionprev}} and {{pgversion}}.
 
 3. Run the database upgrade.
 
@@ -78,10 +78,10 @@ Run **all** commands as root or via **sudo**:
     $ sudo su postgres
     ```
 
-    * Check if you can upgrade Percona Distribution for PostgreSQL from 15 to 16
+    * Check if you can upgrade Percona Distribution for PostgreSQL from {{pgversionprev}} to {{pgversion}}
 
     ```bash
-    $ pg_upgradecluster 15 main --check
+    $ pg_upgradecluster {{pgversionprev}} main --check
     # Sample output: pg_upgradecluster pre-upgrade checks ok
     ```
 
@@ -90,30 +90,30 @@ Run **all** commands as root or via **sudo**:
     * Upgrade the Percona Distribution for PostgreSQL
 
     ```bash
-    $ pg_upgradecluster 15 main
+    $ pg_upgradecluster {{pgversionprev}} main
     ```
 
       <details>
         <summary>Sample output (click to expand)</summary>
         ```bash
-        Upgrading cluster 15/main to 16/main ...
+        Upgrading cluster {{pgversionprev}}/main to {{pgversion}}/main ...
         Stopping old cluster...
         Restarting old cluster with restricted connections...
         ...
         Success. Please check that the upgraded cluster works. If it does,
         you can remove the old cluster with:
-            pg_dropcluster 15 main
+            pg_dropcluster {{pgversionprev}} main
 
         Ver Cluster Port Status Owner    Data directory              Log file
-        16  main    5432 online postgres /var/lib/postgresql/16/main /var/log/postgresql/postgresql-16-main.log
+        {{pgversion}}  main    5432 online postgres /var/lib/postgresql/{{pgversion}}/main /var/log/postgresql/postgresql-{{pgversion}}-main.log
 
         Sample output:
-        Upgrading cluster 15/main to 16/main ...
+        Upgrading cluster {{pgversionprev}}/main to {{pgversion}}/main ...
         Stopping old cluster...
         Restarting old cluster with restricted connections...
         Notice: extra pg_ctl/postgres options given, bypassing systemctl for start operation
-        Creating new PostgreSQL cluster 16/main ...
-        /usr/lib/postgresql/16/bin/initdb -D /var/lib/postgresql/16/main --auth-local peer --auth-host scram-sha-256 --no-instructions --encoding UTF8 --lc-collate C.UTF-8 --lc-ctype C.UTF-8 --locale-provider libc
+        Creating new PostgreSQL cluster {{pgversion}}/main ...
+        /usr/lib/postgresql/{{pgversion}}/bin/initdb -D /var/lib/postgresql/{{pgversion}}/main --auth-local peer --auth-host scram-sha-256 --no-instructions --encoding UTF8 --lc-collate C.UTF-8 --lc-ctype C.UTF-8 --locale-provider libc
         The files belonging to this database system will be owned by user "postgres".
         This user must also own the server process.
 
@@ -122,7 +122,7 @@ Run **all** commands as root or via **sudo**:
 
         Data page checksums are disabled.
 
-        fixing permissions on existing directory /var/lib/postgresql/16/main ... ok
+        fixing permissions on existing directory /var/lib/postgresql/{{pgversion}}/main ... ok
         creating subdirectories ... ok
         selecting dynamic shared memory implementation ... posix
         selecting default max_connections ... 100
@@ -169,12 +169,12 @@ Run **all** commands as root or via **sudo**:
 
         Success. Please check that the upgraded cluster works. If it does,
         you can remove the old cluster with
-            pg_dropcluster 15 main
+            pg_dropcluster {{pgversionprev}} main
 
         Ver Cluster Port Status Owner    Data directory              Log file
-        15  main    5433 down   postgres /var/lib/postgresql/15/main /var/log/postgresql/postgresql-15-main.log
+        {{pgversionprev}}  main    5433 down   postgres /var/lib/postgresql/{{pgversionprev}}/main /var/log/postgresql/postgresql-{{pgversionprev}}-main.log
         Ver Cluster Port Status Owner    Data directory              Log file
-        16  main    5432 online postgres /var/lib/postgresql/16/main /var/log/postgresql/postgresql-16-main.log
+        {{pgversion}}  main    5432 online postgres /var/lib/postgresql/{{pgversion}}/main /var/log/postgresql/postgresql-{{pgversion}}-main.log
         ```
       </details>
 
@@ -204,7 +204,7 @@ Run **all** commands as root or via **sudo**:
         Before deleting the old cluster, verify that the newly upgraded cluster is fully operational. Keeping the old cluster does not negatively affect the functionality or performance of your upgraded cluster.
 
     ```{.bash data-prompt="$"}
-    $ pg_dropcluster 15 main
+    $ pg_dropcluster {{pgversionprev}} main
     ```
 
 ## On Red Hat Enterprise Linux and CentOS using `yum`
@@ -212,23 +212,23 @@ Run **all** commands as root or via **sudo**:
 Run **all** commands as root or via **sudo**:
 {.power-number}
 
-1. Install Percona Distribution for PostgreSQL 16 packages
+1. Install Percona Distribution for PostgreSQL {{pgversion}} packages
 
     * [Install percona-release :octicons-link-external-16:](https://docs.percona.com/percona-software-repositories/installing.html)
     
     * Enable Percona repository:
 
        ```{.bash data-prompt="$"}
-       $ sudo percona-release setup ppg-16
+       $ sudo percona-release setup ppg-{{pgversion}}
        ```
 
-    * Install Percona Distribution for PostgreSQL 16:
+    * Install Percona Distribution for PostgreSQL {{pgversion}}:
 
        ```{.bash data-prompt="$"}
-       $ sudo yum install percona-postgresql16-server
+       $ sudo yum install percona-postgresql{{pgversion}}-server
        ```
 
-2. Set up Percona Distribution for PostgreSQL 16 cluster
+2. Set up Percona Distribution for PostgreSQL {{pgversion}} cluster
 
    * Log is as the postgres user
 
@@ -246,13 +246,13 @@ Run **all** commands as root or via **sudo**:
    * Initialize cluster with the new data directory
 
       ```{.bash data-prompt="$"}
-      $ /usr/pgsql-16/bin/initdb -D /var/lib/pgsql/16/data
+      $ /usr/pgsql-{{pgversion}}/bin/initdb -D /var/lib/pgsql/{{pgversion}}/data
       ```
 
-3. Stop the `postgresql` 15 service
+3. Stop the `postgresql` {{pgversionprev}} service
 
     ```{.bash data-prompt="$"}
-    $ systemctl stop postgresql-15
+    $ systemctl stop postgresql-{{pgversionprev}}
     ```
 
 4. Run the database upgrade.
@@ -263,14 +263,14 @@ Run **all** commands as root or via **sudo**:
        $ sudo su postgres
        ```
 
-    * Check the ability to upgrade Percona Distribution for PostgreSQL from 15 to 16:
+    * Check the ability to upgrade Percona Distribution for PostgreSQL from {{pgversionprev}} to {{pgversion}}:
 
        ```{.bash data-prompt="$"}
-       $ /usr/pgsql-16/bin/pg_upgrade \
-       --old-bindir /usr/pgsql-15/bin \
-       --new-bindir /usr/pgsql-16/bin  \
-       --old-datadir /var/lib/pgsql/15/data \
-       --new-datadir /var/lib/pgsql/16/data \
+       $ /usr/pgsql-{{pgversion}}/bin/pg_upgrade \
+       --old-bindir /usr/pgsql-{{pgversionprev}}/bin \
+       --new-bindir /usr/pgsql-{{pgversion}}/bin  \
+       --old-datadir /var/lib/pgsql/{{pgversionprev}}/data \
+       --new-datadir /var/lib/pgsql/{{pgversion}}/data \
        --check
        ```
 
@@ -299,27 +299,27 @@ Run **all** commands as root or via **sudo**:
     * Upgrade the Percona Distribution for PostgreSQL
 
        ```{.bash data-prompt="$"}
-       $ /usr/pgsql-16/bin/pg_upgrade \
-       --old-bindir /usr/pgsql-15/bin \
-       --new-bindir /usr/pgsql-16/bin  \
-       --old-datadir /var/lib/pgsql/15/data \
-       --new-datadir /var/lib/pgsql/16/data \
+       $ /usr/pgsql-{{pgversion}}/bin/pg_upgrade \
+       --old-bindir /usr/pgsql-{{pgversionprev}}/bin \
+       --new-bindir /usr/pgsql-{{pgversion}}/bin  \
+       --old-datadir /var/lib/pgsql/{{pgversionprev}}/data \
+       --new-datadir /var/lib/pgsql/{{pgversion}}/data \
        --link 
        ```
 
        The  `--link` flag creates hard links to the files on the old version cluster so you don’t need to copy data.
        If you don’t wish to use the `--link` option, make sure that you have enough disk space to store 2 copies of files for both old version and new version clusters.
 
-5. Start the `postgresql` 16 service.
+5. Start the `postgresql` {{pgversion}} service.
 
     ```{.bash data-prompt="$"}
-    $ systemctl start postgresql-16
+    $ systemctl start postgresql-{{pgversion}}
     ```
 
 6. Check postgresql status
 
     ```{.bash data-prompt="$"}
-    $ systemctl status postgresql-16
+    $ systemctl status postgresql-{{pgversion}}
     ```
 
 7. After the upgrade, the Optimizer statistics are not transferred to the new cluster. Run the `vaccumdb` command to analyze the new cluster:
@@ -333,10 +333,10 @@ Run **all** commands as root or via **sudo**:
     * Run the script to analyze the new cluster:
 
        ```{.bash data-prompt="$"}
-       $ /usr/pgsql-16/bin/vacuumdb --all --analyze-in-stages
+       $ /usr/pgsql-{{pgversion}}/bin/vacuumdb --all --analyze-in-stages
        ```
 
-8. Delete Percona Distribution for PostgreSQL 15 configuration files
+8. Delete Percona Distribution for PostgreSQL {{pgversionprev}} configuration files
 
     ```{.bash data-prompt="$"}
     $ ./delete_old_cluster.sh
@@ -345,12 +345,12 @@ Run **all** commands as root or via **sudo**:
 9. Delete Percona Distribution old data files
 
        ```{.bash data-prompt="$"}
-       $ rm -rf /var/lib/pgsql/15/data
+       $ rm -rf /var/lib/pgsql/{{pgversionprev}}/data
        ```
 
 !!! note "Telemetry Agent after upgrading to 16.15 or later"
 
-    Starting with version 16.15, `percona-pg-telemetry` no longer depends on `percona-telemetry-agent`. If your 15.x installation already has the Telemetry Agent installed, the major upgrade does **not** remove it automatically — it keeps running until you remove it. See [Telemetry Agent dependencies and removal considerations](telemetry.md#telemetry-agent-dependencies-and-removal-considerations).
+    Starting with version 16.15, `percona-pg-telemetry` no longer depends on `percona-telemetry-agent`. If your {{pgversionprev}}.x installation already has the Telemetry Agent installed, the major upgrade does **not** remove it automatically — it keeps running until you remove it. See [Telemetry Agent dependencies and removal considerations](telemetry.md#telemetry-agent-dependencies-and-removal-considerations).
 
 <a id="pgaudit-after-a-major-upgrade"></a>
 
