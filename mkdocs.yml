@@ -75,13 +75,15 @@ nav:
       - "Major upgrade": major-upgrade.md
       - minor-upgrade.md
       - migration.md
-  - FAQ: faq.md  
-  - Troubleshooting guide: troubleshooting.md
-  - Uninstall: uninstalling.md
   - Release notes:
       - "Release notes index": release-notes/release-notes.md
       - "19.0.1 ({{date.19_0_1}})": release-notes/release-notes-v19.0.1.md
+  - Uninstall: uninstalling.md
+  - Troubleshooting guide: troubleshooting.md
+  - FAQ: faq.md 
   - Reference:
+      - Release lifecycle: release-lifecycle.md
+      - Supported platforms: supported-platforms.md
       - Licensing: licensing.md
       - Versioning: versioning.md
       - Trademark policy: trademark-policy.md
