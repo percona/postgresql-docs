@@ -106,6 +106,7 @@ This guide shows how to install and start Percona Distribution for PostgreSQL on
 ## Fast path (2-minute install)
 
 ```bash
+sudo apt update && sudo apt install -y wget gnupg2 curl lsb-release
 wget https://repo.percona.com/apt/percona-release_latest.$(lsb_release -sc)_all.deb
 sudo dpkg -i percona-release_latest.$(lsb_release -sc)_all.deb
 sudo percona-release setup ppg-19
@@ -127,6 +128,13 @@ SELECT * FROM customers;
 For a step-by-step explanation, continue below.
 
 ## Install on Debian / Ubuntu (APT)
+
+1. Install the tools needed to fetch and set up the Percona repository. Minimal and container images of Debian and Ubuntu often don’t include them:
+
+   ```bash
+   sudo apt update
+   sudo apt install -y wget gnupg2 curl lsb-release
+   ```
 
 1. Fetch the `percona-release` package:
 
@@ -204,54 +212,6 @@ For production deployments we recommend configuring backups.
 Deploy a highly available PostgreSQL cluster using Patroni to prevent service interruptions.
 
 [See High Availability in PostgreSQL](https://docs.percona.com/postgresql/19/solutions/high-availability.md)
-
-# Frequently Asked Questions
-
-This FAQ answers common questions about using Percona Server for PostgreSQL 19.
-
-If you’re looking for help with errors or runtime issues, see the [Troubleshooting guide](https://docs.percona.com/postgresql/19/troubleshooting.md).
-
-## Does MINOR cover both upstream feature and patch releases?
-
-Yes, if we ship a future minor of PG19+ this always includes the patch set from Percona as well.
-
-## When upstream bumps MINOR, should PATCH always reset to 1?
-
-The first release will always be `MAJOR.MINOR.1`.
-
-Note
-
-Don’t see your question here? Feel free to click the link below to get free database assistance or contact our experts for personalized support.
-
-[**Get help from Percona**](https://docs.percona.com/postgresql/19/get-help.md)
-
-# Troubleshooting guide
-
-This guide helps you identify and resolve common issues when installing, configuring, or running Percona Server for PostgreSQL 19.
-
-If you’re looking for general information or usage tips, check the [FAQ](https://docs.percona.com/postgresql/19/faq.md).
-
-## Cannot create a table. Permission denied in schema `public`
-
-Every database in PostgreSQL has a default schema called `public`. A schema stores database objects like tables, views, indexes and allows organizing them into logical groups.
-
-When you create a table without specifying a schema name, it ends up in the `public` schema by default.
-
-Starting with PostgreSQL 15, non-database owners cannot access the `public` schema. Therefore, you can either grant privileges to the database for your user using the [GRANT](https://www.postgresql.org/docs/19/sql-grant.html) command or create your own schema to insert the data.
-
-To create a schema, use the following statement:
-
-```sql
-CREATE SCHEMA demo;
-```
-
-To ensure all tables end up in your newly created schema, use the following statement ot set the schema:
-
-```sql
-SET SCHEMA demo;
-```
-
-Replace the `demo` name with your value.
 
 # Uninstalling Percona Distribution for PostgreSQL
 
@@ -332,6 +292,54 @@ If you [installed Percona Distribution for PostgreSQL from binary tarballs](http
    $ sudo rm -rf /path/to/tarballs/
    ```
 
+# Troubleshooting guide
+
+This guide helps you identify and resolve common issues when installing, configuring, or running Percona Server for PostgreSQL 19.
+
+If you’re looking for general information or usage tips, check the [FAQ](https://docs.percona.com/postgresql/19/faq.md).
+
+## Cannot create a table. Permission denied in schema `public`
+
+Every database in PostgreSQL has a default schema called `public`. A schema stores database objects like tables, views, indexes and allows organizing them into logical groups.
+
+When you create a table without specifying a schema name, it ends up in the `public` schema by default.
+
+Starting with PostgreSQL 15, non-database owners cannot access the `public` schema. Therefore, you can either grant privileges to the database for your user using the [GRANT](https://www.postgresql.org/docs/19/sql-grant.html) command or create your own schema to insert the data.
+
+To create a schema, use the following statement:
+
+```sql
+CREATE SCHEMA demo;
+```
+
+To ensure all tables end up in your newly created schema, use the following statement ot set the schema:
+
+```sql
+SET SCHEMA demo;
+```
+
+Replace the `demo` name with your value.
+
+# Frequently Asked Questions
+
+This FAQ answers common questions about using Percona Server for PostgreSQL 19.
+
+If you’re looking for help with errors or runtime issues, see the [Troubleshooting guide](https://docs.percona.com/postgresql/19/troubleshooting.md).
+
+## Does MINOR cover both upstream feature and patch releases?
+
+Yes, if we ship a future minor of PG19+ this always includes the patch set from Percona as well.
+
+## When upstream bumps MINOR, should PATCH always reset to 1?
+
+The first release will always be `MAJOR.MINOR.1`.
+
+Note
+
+Don’t see your question here? Feel free to click the link below to get free database assistance or contact our experts for personalized support.
+
+[**Get help from Percona**](https://docs.percona.com/postgresql/19/get-help.md)
+
 # Legal Notice
 
 You are interacting with an AI-powered chatbot that provides automated responses for general information about our IT services and software. Responses may be inaccurate or incomplete and do not constitute professional or contractual advice. Do not submit personal data, confidential information, credentials, or other sensitive information through this chat. Conversations may be logged and processed to improve our services in accordance with our [Privacy Policy](https://www.percona.com/privacy-policy#h.c033wws8ytgb) and applicable laws, including the GDPR. If you require assistance, please contact a [human representative](https://www.percona.com/about/contact).
@@ -399,6 +407,13 @@ Debian and other systems that use the `apt` package manager include the upstream
 The components of Percona Distribution for PostgreSQL 19 can only be installed together with Percona Server for PostgreSQL (`percona-postgresql-19`).
 
 If you wish to use Percona Distribution for PostgreSQL, uninstall the `postgresql-19` package provided by your distribution and then install the chosen components from Percona Distribution for PostgreSQL.
+
+The commands below use `wget`, `gnupg2`, `curl`, and `lsb-release`. Minimal and container images often don’t include them. Install them first:
+
+```bash
+$ sudo apt update
+$ sudo apt install -y wget gnupg2 curl lsb-release
+```
 
 ## Procedure
 
@@ -6284,6 +6299,78 @@ To migrate from PostgreSQL Community to Percona Distribution for PostgreSQL on a
    $ sudo systemctl start postgresql-19
    ```
 # Reference
+
+# Release lifecycle
+
+Percona Distribution for PostgreSQL follows the [PostgreSQL community versioning policy](https://www.postgresql.org/support/versioning/) . Each major version reaches end of life (EOL) on the same date as the matching upstream PostgreSQL major version.
+
+## How the lifecycle works
+
+- A new major version is released about once a year.
+- Each major version gets minor releases with bug and security fixes at least once every three months.
+- Each major version is supported for five years after its first release. After that, it gets one final minor release and reaches end of life.
+
+A minor upgrade doesn’t need a dump and restore. See [Minor upgrade](https://docs.percona.com/postgresql/19/minor-upgrade.md). To move to a newer major version, see [Major upgrade](https://docs.percona.com/postgresql/19/major-upgrade.md).
+
+## Lifecycle states
+
+| State                 | What Percona provides                                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| **Active**            | New builds and complete support                                                                                                |
+| **Extended Support**  | New builds for critical bug fixes and security issues only                                                                     |
+| **End of life (EOL)** | No new builds, bug fixes or packages. Support is limited to diagnostic and advisory help, and the recommendation is to upgrade |
+
+## Major versions
+
+| Version                                                 | First release | Final release | Status    |
+| ------------------------------------------------------- | ------------- | ------------- | --------- |
+| [19](https://docs.percona.com/postgresql/19/index.html) | 2026-11-19    | 2031-11-19    | Supported |
+| [18](https://docs.percona.com/postgresql/18/index.html) | 2025-09-25    | 2030-11-14    | Supported |
+| [17](https://docs.percona.com/postgresql/17/index.html) | 2024-09-26    | 2029-11-08    | Supported |
+| [16](https://docs.percona.com/postgresql/16/index.html) | 2023-09-14    | 2028-11-09    | Supported |
+| [15](https://docs.percona.com/postgresql/15/index.html) | 2022-10-13    | 2027-11-11    | Supported |
+| [14](https://docs.percona.com/postgresql/14/index.html) | 2021-09-30    | 2026-11-12    | EOL       |
+
+The dates are the upstream PostgreSQL release dates. Final release dates for supported versions are planned dates and can change.
+
+Note
+
+Always run the latest minor release of your major version. It contains the most recent bug and security fixes.
+
+## Supported platforms
+
+For the operating systems supported by each major version, see [Percona Software for PostgreSQL release lifecycle](https://www.percona.com/release-lifecycle-of-percona-software-for-postgresql/) .
+
+# Supported platforms
+
+Percona Distribution for PostgreSQL 19 is available for the following 64-bit Linux operating systems. Percona supports an operating system until its vendor’s end-of-life (EOL) date.
+
+## Operating systems
+
+| Operating system                                           | Versions                 | OS end of life | Install with                                           |
+| ---------------------------------------------------------- | ------------------------ | -------------- | ------------------------------------------------------ |
+| Red Hat Enterprise Linux (RHEL), Oracle Linux, Rocky Linux | 8                        | 2029-05-31     | [`yum`](https://docs.percona.com/postgresql/19/yum.md) |
+|                                                            | 9                        | 2032-05-31     | [`yum`](https://docs.percona.com/postgresql/19/yum.md) |
+|                                                            | 10                       | 2035-05-31     | [`yum`](https://docs.percona.com/postgresql/19/yum.md) |
+| Ubuntu LTS                                                 | 22.04 (Jammy Jellyfish)  | 2027-04-30     | [`apt`](https://docs.percona.com/postgresql/19/apt.md) |
+|                                                            | 24.04 (Noble Numbat)     | 2029-04-30     | [`apt`](https://docs.percona.com/postgresql/19/apt.md) |
+|                                                            | 26.04 (Resolute Raccoon) | 2031-04-30     | [`apt`](https://docs.percona.com/postgresql/19/apt.md) |
+| Debian                                                     | 12 (bookworm)            | 2028-06-30     | [`apt`](https://docs.percona.com/postgresql/19/apt.md) |
+|                                                            | 13 (trixie)              | 2030-06-30     | [`apt`](https://docs.percona.com/postgresql/19/apt.md) |
+
+## Architectures
+
+| Installation method                                                      | x86_64 | ARM64 |
+| ------------------------------------------------------------------------ | ------ | ----- |
+| DEB and RPM packages                                                     |        |       |
+| [Tarballs](https://docs.percona.com/postgresql/19/tarball.md)            |        |       |
+| [Docker images](https://docs.percona.com/postgresql/19/docker/docker.md) |        |       |
+
+Tarballs are built for OpenSSL 1.1, 3.x and 3.5. Pick the one that matches the OpenSSL version on your system. See [Install from tarballs](https://docs.percona.com/postgresql/19/tarball.md).
+
+## Other versions
+
+For the supported platforms of other major versions, see the documentation for that version or the [Percona Software for PostgreSQL release lifecycle](https://www.percona.com/services/policies/percona-software-support-lifecycle#pgsql) . For release and end-of-life dates, see [Release lifecycle](https://docs.percona.com/postgresql/19/release-lifecycle.md).
 
 # Copyright and licensing information
 
