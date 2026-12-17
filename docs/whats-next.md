@@ -4,7 +4,7 @@ You've just had your first hands-on experience with PostgreSQL! That's a great s
 
 To become more confident and proficient in developing database applications, let's expand your knowledge and skills in using PostgreSQL. Dive deeper into these key topics to solidify your PostgreSQL skills:
 
-- [SQL Syntax :octicons-link-external-16:](https://www.postgresql.org/docs/current/sql-syntax.html) 
+- [SQL Syntax :octicons-link-external-16:](https://www.postgresql.org/docs/current/sql-syntax.html)
 - [Data definition :octicons-link-external-16:](https://www.postgresql.org/docs/current/ddl.html)
 - [Queries :octicons-link-external-16:](https://www.postgresql.org/docs/current/queries.html)
 - [Functions and Operators :octicons-link-external-16:](https://www.postgresql.org/docs/current/functions.html)

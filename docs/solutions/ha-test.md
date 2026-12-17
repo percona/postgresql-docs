@@ -2,12 +2,12 @@
 
 This document covers the following scenarios to test the PostgreSQL cluster:
 
-* replication, 
-* connectivity, 
-* failover, and 
+* replication,
+* connectivity,
+* failover, and
 * manual switchover.
 
-### Testing replication 
+### Testing replication
 
 1. Connect to the cluster and establish the `psql` session from a client machine that can connect to the HAProxy node. Use the HAProxy-demo node's public IP address:
 
@@ -28,7 +28,7 @@ This document covers the following scenarios to test the PostgreSQL cluster:
     ```{.bash data-prompt="$"}
     $ sudo psql -U postgres -c "SELECT * FROM CUSTOMER;"
     ```
-    
+
     The results on each node should be the following:
 
     ```
@@ -64,19 +64,19 @@ In a proper setup, client applications won't have issues connecting to the clust
     ```
 
 2. `node1` is the current leader. Stop Patroni in `node1` to see how it changes the cluster:
-    
+
     ```{.bash data-prompt="$"}
     $ sudo systemctl stop patroni
     ```
 
-3. Once the service stops in `node1`, check the logs in `node2` and `node3` using the following command: 
+3. Once the service stops in `node1`, check the logs in `node2` and `node3` using the following command:
 
     ```{.bash data-prompt="$"}
     $ sudo journalctl -u patroni.service -n 100 -f
     ```
 
     ??? admonition "Output"
-        
+
         ```
         Sep 23 14:18:13 node03 patroni[10042]: 2021-09-23 14:18:13,905 INFO: no action. I am a secondary (node3) and following a leader (node1)
         Sep 23 14:18:20 node03 patroni[10042]: 2021-09-23 14:18:20,011 INFO: Got response from node2 http://node2:8008/patroni: {"state": "running", "postprimary_start_time": "2021-09-23 12:50:29.460027+00:00", "role": "replica", "server_version": 130003, "cluster_unlocked": true, "xlog": {"received_location": 67219152, "replayed_location": 67219152, "replayed_timestamp": "2021-09-23 13:19:50.329387+00:00", "paused": false}, "timeline": 1, "database_system_identifier": "7011110722654005156", "patroni": {"version": "2.1.0", "scope": "stampede1"}}
@@ -90,10 +90,10 @@ In a proper setup, client applications won't have issues connecting to the clust
         Sep 23 14:18:31 node03 patroni[10042]: 2021-09-23 14:18:31,114 INFO: no action. I am (node3) the leader with the lock
         ...
         ```
-  
+
     The logs in `node3` show that the requests to `node1` are failing, the watchdog is coming into action, and `node3` is promoting itself as the leader:
 
-  
+
 4. Verify that you can still access the cluster through the HAProxy instance and read data:
 
     ```{.bash data-prompt="$"}
@@ -108,18 +108,18 @@ In a proper setup, client applications won't have issues connecting to the clust
 
 
 5. Restart the Patroni service in `node1`
-    
+
     ```{.bash data-prompt="$"}
     $ sudo systemctl start patroni
     ```
 
-6. Check the current cluster status:  
+6. Check the current cluster status:
 
-    
+
     ```{.bash data-prompt="$"}
     $ sudo patronictl -c /etc/patroni/patroni.yml list
     ```
-    
+
     Output:
 
     ```
@@ -134,11 +134,11 @@ In a proper setup, client applications won't have issues connecting to the clust
 
 As we see, `node3` remains the leader and the rest are replicas.
 
-#### Scenario 2. Abrupt machine shutdown or power outage 
+#### Scenario 2. Abrupt machine shutdown or power outage
 
-To emulate the power outage, let's kill the service in `node3` and see what happens in `node1` and `node2`. 
+To emulate the power outage, let's kill the service in `node3` and see what happens in `node1` and `node2`.
 
-1. Identify the process ID of Patroni and then kill it with a `-9` switch. 
+1. Identify the process ID of Patroni and then kill it with a `-9` switch.
 
     ```{.bash data-prompt="$"}
     $ ps aux | grep -i patroni
@@ -148,7 +148,7 @@ To emulate the power outage, let's kill the service in `node3` and see what happ
     $ sudo kill -9 10042
     ```
 
-2. Check the logs on `node2`: 
+2. Check the logs on `node2`:
 
     ```{.bash data-prompt="$"}
     $ sudo journalctl -u patroni.service -n 100 -f
@@ -168,9 +168,9 @@ To emulate the power outage, let's kill the service in `node3` and see what happ
         Sep 23 14:41:04 node02 patroni[10577]: 2021-09-23 14:41:04,450 INFO: no action. I am (node2) the leader with the lock
         Sep 23 14:41:04 node02 patroni[10577]: 2021-09-23 14:41:04,475 INFO: no action. I am (node2) the leader with the lock
         …
-        … 
+        …
         ```
-    
+
     `node2` realizes that the leader is dead, and promotes itself as the leader.
 
 3. Try accessing the cluster using the HAProxy endpoint at any point in time between these operations. The cluster is still accepting connections.
@@ -178,7 +178,7 @@ To emulate the power outage, let's kill the service in `node3` and see what happ
 
 ### Manual switchover
 
-Typically, a manual switchover is needed for planned downtime to perform maintenance activity on the leader node. Patroni provides the `switchover` command to manually switch over from the leader node. 
+Typically, a manual switchover is needed for planned downtime to perform maintenance activity on the leader node. Patroni provides the `switchover` command to manually switch over from the leader node.
 
 Run the following command on `node2` (the current leader node):
 
