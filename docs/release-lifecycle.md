@@ -19,7 +19,7 @@ A minor upgrade doesn't need a dump and restore. See [Minor upgrade](minor-upgra
 | **End of life (EOL)** | No new builds, bug fixes or packages. Support is limited to diagnostic and advisory help, and the recommendation is to upgrade |
 
 ## Major versions
- 
+
 | Version | First release | Final release | Status |
 | --- | --- | --- | --- |
 | [19](https://docs.percona.com/postgresql/19/index.html) | 2026-11-19 | 2031-11-19 | Supported |

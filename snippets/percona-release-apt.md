@@ -2,7 +2,7 @@
 
     ```{.bash data-prompt="$"}
     $ sudo apt update
-    $ sudo apt install curl 
+    $ sudo apt install curl
     ```
 
 2. Download the `percona-release` repository package:

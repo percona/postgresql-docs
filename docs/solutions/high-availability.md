@@ -84,7 +84,7 @@ The optimal approach is to design the application to intelligently route connect
 * **Primary Connections (Higher Cost):** Connections to the primary node are highly critical and in high demand, as the primary handles all write operations.
 
 * **Standby Connections (Lower Cost):** Read-only connections to a standby node are computationally "cheaper" because their resource consumption does not directly impact the transaction throughput or performance of the primary node.
-  
+
 While offloading read traffic to a standby node frees up primary resources, the application must be architected to handle the following technical limitations:
 
 1. **Strict Isolation & ACID Limitations:** Standby nodes cannot fully participate in the primary's active concurrency control mechanisms. Consequently, strict, real-time ACID compliance for transactions cannot be guaranteed on the standby side.

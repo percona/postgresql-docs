@@ -13,7 +13,7 @@ Patroni is an open-source tool designed to manage and automate the high availabi
 ## How Patroni works
 
 Patroni uses the `etcd` distributed consensus store to coordinate the state of a PostgreSQL cluster for the following operations:
-    
+
 1. Cluster state management:
 
     - After a user installs and configures Patroni, Patroni takes over the PostgreSQL service administration and configuration;
@@ -42,7 +42,7 @@ Patroni uses the `etcd` distributed consensus store to coordinate the state of a
 
 ## Split-brain prevention
 
-Split-brain is an issue, which occurs when two or more nodes believe they are the primary, leading to data inconsistencies. 
+Split-brain is an issue, which occurs when two or more nodes believe they are the primary, leading to data inconsistencies.
 
 Patroni prevents split-brain by using a three-layer protection and prevention mechanism where the `etcd` distributed locking mechanism plays a key role:
 
@@ -51,7 +51,7 @@ Patroni prevents split-brain by using a three-layer protection and prevention me
 - At the OS and hardware layers, Patroni uses Linux Watchdog to perform [STONITH](https://en.wikipedia.org/wiki/Fencing_(computing)#STONITH) / fencing and terminate a PostgreSQL instance to prevent a split-brain scenario.
 
 
-One important aspect of how Patroni works is that it requires a quorum (the majority) of nodes to agree on the cluster state, preventing isolated nodes from becoming a primary. The quorum strengthens Patroni's capabilities of preventing split-brain. 
+One important aspect of how Patroni works is that it requires a quorum (the majority) of nodes to agree on the cluster state, preventing isolated nodes from becoming a primary. The quorum strengthens Patroni's capabilities of preventing split-brain.
 
 ## Watchdog
 
@@ -75,7 +75,7 @@ Most of the servers in the cloud nowadays use a softdog.
 Patroni integrates well with other tools to create a comprehensive high-availability solution. In our architecture, such tools are:
 
 * HAProxy to check the current topology and route the traffic to both the primary and replica nodes, balancing the load among them,
-* pgBackRest to help to ensure robust backup and restore, 
+* pgBackRest to help to ensure robust backup and restore,
 * PMM for monitoring.
 
 Patroni provides hooks that allow you to customize its behavior. You can use hooks to execute custom scripts or commands at various stages of Patroni lifecycle, such as before and after failover, or when a new instance joins the cluster. Thereby you can integrate Patroni with other systems and automate various tasks. For example, use a hook to update the monitoring system when a failover occurs.

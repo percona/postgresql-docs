@@ -1,6 +1,6 @@
-# Architecture 
+# Architecture
 
-In the [overview of high availability](high-availability.md), we discussed the required components to achieve high-availability. 
+In the [overview of high availability](high-availability.md), we discussed the required components to achieve high-availability.
 
 Our recommended minimalistic approach to a highly-available deployment is to have a three-node PostgreSQL cluster with the cluster management and failover mechanisms, load balancer and a backup / restore solution.
 
@@ -14,7 +14,7 @@ The components in this architecture are:
 
 ### Database layer
 
-- PostgreSQL nodes bearing the user data. 
+- PostgreSQL nodes bearing the user data.
 
 - [Patroni](patroni-info.md) - an automatic failover system. Patroni requires and uses the Distributed Configuration Store to store the cluster configuration, health and status.
 
@@ -22,7 +22,7 @@ The components in this architecture are:
 
 ### DCS layer
 
-- [etcd](etcd-info.md) - a Distributed Configuration Store. It stores the state of the PostgreSQL cluster and handles the election of a new primary. The odd number of nodes (minimum three) is required to always have the majority to agree on updates to the cluster state.  
+- [etcd](etcd-info.md) - a Distributed Configuration Store. It stores the state of the PostgreSQL cluster and handles the election of a new primary. The odd number of nodes (minimum three) is required to always have the majority to agree on updates to the cluster state.
 
 ### Load balancing layer
 
@@ -36,7 +36,7 @@ The components in this architecture are:
 
 - [pgBackRest](pgbackrest-info.md) - the backup and restore solution for PostgreSQL. It should also be redundant to eliminate a single point of failure.
 
-- (Optional) Percona Monitoring and Management (PMM) - the solution to monitor the health of your cluster 
+- (Optional) Percona Monitoring and Management (PMM) - the solution to monitor the health of your cluster
 
 ## Bare-minimum architecture
 
@@ -48,13 +48,13 @@ Using such architecture has the following limitations:
 
 * This setup only protects against a one node failure, either a database or a etcd node. Losing more than one node results in the read-only database.
 * The application must be able to connect to multiple database nodes and fail over to the new primary in the case of outage.
-* The application must act as the load-balancer. It must be able to determine read/write and read-only requests and distribute them across the cluster. 
+* The application must act as the load-balancer. It must be able to determine read/write and read-only requests and distribute them across the cluster.
 - The `pbBackRest` component is optional as it doesn't server the purpose of high-availability. But it is highly-recommended for disaster recovery and is a must fo production environments. [Contact us](https://www.percona.com/about/contact) to discuss backup configurations and retention policies.
 
 ## Additional reading
 
 [How components work together](ha-components.md){.md-button}
 
-## Next steps 
+## Next steps
 
 [Deployment - initial setup :material-arrow-right:](ha-init-setup.md){.md-button}

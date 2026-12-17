@@ -13,9 +13,9 @@ Run the following commands as root or with `sudo` privileges on `node1`, `node2`
         ```{.bash data-prompt="$"}
         $ sudo apt install percona-postgresql-{{pgversion}}
         ```
-    
-    3. Install some Python and auxiliary packages to help with Patroni 
-    
+
+    3. Install some Python and auxiliary packages to help with Patroni
+
         ```{.bash data-prompt="$"}
         $ sudo apt install python3-pip python3-dev binutils
         ```
@@ -25,14 +25,14 @@ Run the following commands as root or with `sudo` privileges on `node1`, `node2`
         ```{.bash data-prompt="$"}
         $ sudo apt install percona-patroni
         ```
-    
+
     5. Stop and disable all installed services:
-    
+
         ```{.bash data-prompt="$"}
         $ sudo systemctl stop {patroni,postgresql}
         $ sudo systemctl disable {patroni,postgresql}
         ```
-    
+
     6. Even though Patroni can use an existing Postgres installation, our recommendation for a **new cluster that has no data** is to remove the data directory. This forces Patroni to initialize a new Postgres cluster instance.
 
         ```{.bash data-prompt="$"}
@@ -47,29 +47,29 @@ Run the following commands as root or with `sudo` privileges on `node1`, `node2`
         ```{.bash data-prompt="$"}
         $ sudo yum install percona-postgresql{{pgversion}}-server
         ```
-    
+
     2. Check the [platform specific notes for Patroni](../yum.md#for-percona-distribution-for-postgresql-packages)
-    
+
     3. Install some Python and auxiliary packages to help with Patroni and etcd
-    
+
         ```{.bash data-prompt="$"}
         $ sudo yum install python3-pip python3-devel binutils
         ```
-    
+
     4. Install Patroni
 
         ```{.bash data-prompt="$"}
-        $ sudo yum install percona-patroni 
+        $ sudo yum install percona-patroni
         ```
 
     3. Stop and disable all installed services:
-    
+
         ```{.bash data-prompt="$"}
         $ sudo systemctl stop {patroni,postgresql-{{pgversion}}}
         $ sudo systemctl disable {patroni,postgresql-{{pgversion}}}
         ```
-    
-    !!! important    
+
+    !!! important
 
         **Don't** initialize the cluster and start the `postgresql` service. The cluster initialization and setup are handled by Patroni during the bootsrapping stage.
 
@@ -77,7 +77,7 @@ Run the following commands as root or with `sudo` privileges on `node1`, `node2`
 
 Run the following commands on all nodes. You can do this in parallel:
 
-### Create environment variables 
+### Create environment variables
 
 Environment variables simplify the config file creation:
 
@@ -126,12 +126,12 @@ Environment variables simplify the config file creation:
         DATA_DIR="/var/lib/pgsql/{{pgversion}}/data"
         PG_BIN_DIR="/usr/pgsql-{{pgversion}}/bin"
         ```
-    
+
 4. Patroni information:
 
     ```bash
     NAMESPACE="percona_lab"
-    SCOPE="cluster_1"       
+    SCOPE="cluster_1"
     ```
 
 ### Create the directories required by Patroni
@@ -141,7 +141,7 @@ Create the directory to store the configuration file and make it owned by the `p
 ```{.bash data-prompt="$"}
 $ sudo mkdir -p /etc/patroni/
 $ sudo chown -R  postgres:postgres /etc/patroni/
-``` 
+```
 
 ### Patroni configuration file
 
@@ -197,7 +197,7 @@ bootstrap:
       - encoding: UTF8
       - data-checksums
 
-    
+
 postgresql:
     cluster_name: cluster_1
     listen: 0.0.0.0:5432
@@ -234,7 +234,7 @@ tags:
 
 ??? admonition "Patroni configuration file"
 
-    Let’s take a moment to understand the contents of the `patroni.yml` file. 
+    Let’s take a moment to understand the contents of the `patroni.yml` file.
 
     The first section provides the details of the node and its connection ports. After that, we have the `etcd` service and its port details.
 
@@ -244,35 +244,35 @@ tags:
 
 ### Systemd configuration
 
-1. Check that the systemd unit file `percona-patroni.service` is created in `/etc/systemd/system`. If it is created, skip this step. 
+1. Check that the systemd unit file `percona-patroni.service` is created in `/etc/systemd/system`. If it is created, skip this step.
 
     If it's **not created**, create it manually and specify the following contents within:
 
     ```ini title="/etc/systemd/system/percona-patroni.service"
     [Unit]
     Description=Runners to orchestrate a high-availability PostgreSQL
-    After=syslog.target network.target 
+    After=syslog.target network.target
 
     [Service]
-    Type=simple 
+    Type=simple
 
     User=postgres
-    Group=postgres 
+    Group=postgres
 
     # Start the patroni process
-    ExecStart=/bin/patroni /etc/patroni/patroni.yml 
+    ExecStart=/bin/patroni /etc/patroni/patroni.yml
 
     # Send HUP to reload from patroni.yml
-    ExecReload=/bin/kill -s HUP $MAINPID 
+    ExecReload=/bin/kill -s HUP $MAINPID
 
     # only kill the patroni process, not its children, so it will gracefully stop postgres
-    KillMode=process 
+    KillMode=process
 
     # Give a reasonable amount of time for the server to start up/shut down
-    TimeoutSec=30 
+    TimeoutSec=30
 
     # Do not restart the service if it crashes, we want to manually inspect database on failure
-    Restart=no 
+    Restart=no
 
     [Install]
     WantedBy=multi-user.target
@@ -284,11 +284,11 @@ tags:
     $ sudo systemctl daemon-reload
     ```
 
-3. Make sure you have the configuration file and the `systemd` unit file created on every node. 
+3. Make sure you have the configuration file and the `systemd` unit file created on every node.
 
 ### Start Patroni
 
-Now it's time to start Patroni. You need the following commands on all nodes but **not in parallel**. 
+Now it's time to start Patroni. You need the following commands on all nodes but **not in parallel**.
 
 1. Start Patroni on `node1` first, wait for the service to come to live, and then proceed with the other nodes one-by-one, always waiting for them to sync with the primary node:
 
@@ -296,7 +296,7 @@ Now it's time to start Patroni. You need the following commands on all nodes but
     $ sudo systemctl enable --now percona-patroni
     ```
 
-    When Patroni starts, it initializes PostgreSQL (because the service is not currently running and the data directory is empty) following the directives in the bootstrap section of the configuration file. 
+    When Patroni starts, it initializes PostgreSQL (because the service is not currently running and the data directory is empty) following the directives in the bootstrap section of the configuration file.
 
 2. Check the service to see if there are errors:
 
@@ -304,7 +304,7 @@ Now it's time to start Patroni. You need the following commands on all nodes but
     $ sudo journalctl -fu percona-patroni
     ```
 
-    See [Troubleshooting Patroni startup](#troubleshooting-patroni-startup) for guidelines in case of errors. 
+    See [Troubleshooting Patroni startup](#troubleshooting-patroni-startup) for guidelines in case of errors.
 
     If Patroni has started properly, you should be able to locally connect to a PostgreSQL node using the following command:
 
@@ -322,7 +322,7 @@ Now it's time to start Patroni. You need the following commands on all nodes but
     ```{.bash data-prompt="$"}
     $ sudo patronictl -c /etc/patroni/patroni.yml list
     ```
-    
+
     The output resembles the following:
 
     ??? example "Sample output node1"
@@ -350,7 +350,7 @@ Now it's time to start Patroni. You need the following commands on all nodes but
 
 A common error is Patroni complaining about the lack of proper entries in the `pg_hba.conf` file.
 
-An example of such an error is `No pg_hba.conf entry for replication connection from host to <IP>, user replicator, no encryption`. This means that Patroni cannot connect to the node you're adding to the cluster. To resolve this issue, add the IP addresses of the nodes to the cluster-wide `pg_hba` list under `postgresql` (stored in the DCS). For a **new cluster** that has not been bootstrapped yet, define the same `pg_hba` list under `bootstrap.dcs.postgresql` in `patroni.yml` before starting Patroni on the first node. Adjust the network CIDR to match your deployment; the sample below uses `10.0.0.0/8` for the lab network: 
+An example of such an error is `No pg_hba.conf entry for replication connection from host to <IP>, user replicator, no encryption`. This means that Patroni cannot connect to the node you're adding to the cluster. To resolve this issue, add the IP addresses of the nodes to the cluster-wide `pg_hba` list under `postgresql` (stored in the DCS). For a **new cluster** that has not been bootstrapped yet, define the same `pg_hba` list under `bootstrap.dcs.postgresql` in `patroni.yml` before starting Patroni on the first node. Adjust the network CIDR to match your deployment; the sample below uses `10.0.0.0/8` for the lab network:
 
 ```
 postgresql:
@@ -366,7 +366,7 @@ postgresql:
       restore_command: cp /home/postgres/archived/%f %p
 ```
 
-For production use, we recommend adding nodes individually with specific `/32` entries as the more secure way. However, if your network is secure and you trust it, you can add the whole network these nodes belong to (for example, `10.0.0.0/8`) so all nodes from this network can connect to the Patroni cluster. 
+For production use, we recommend adding nodes individually with specific `/32` entries as the more secure way. However, if your network is secure and you trust it, you can add the whole network these nodes belong to (for example, `10.0.0.0/8`) so all nodes from this network can connect to the Patroni cluster.
 
 If the cluster is **already running**, changing `patroni.yml` alone does not update `pg_hba.conf`. Update the DCS configuration instead:
 
@@ -374,7 +374,7 @@ If the cluster is **already running**, changing `patroni.yml` alone does not upd
 $ sudo patronictl -c /etc/patroni/patroni.yml edit-config
 ```
 
-Add or fix the `pg_hba` entries in the editor, save, and Patroni applies the changes across the cluster. For a **new cluster** that has not been bootstrapped yet, fix `patroni.yml` before starting Patroni on the first node. 
+Add or fix the `pg_hba` entries in the editor, save, and Patroni applies the changes across the cluster. For a **new cluster** that has not been bootstrapped yet, fix `patroni.yml` before starting Patroni on the first node.
 
 ## Next steps
 

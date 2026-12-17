@@ -4,8 +4,8 @@ When using PostgreSQL and PostGIS for some time, you may eventually come to the 
 
 The spatial database upgrade consists of two steps:
 
-* upgrade of PostgreSQL, and 
-* upgrade of the PostGIS extension. 
+* upgrade of PostgreSQL, and
+* upgrade of the PostGIS extension.
 
 !!! important
 
@@ -13,9 +13,9 @@ The spatial database upgrade consists of two steps:
 
 ## Upgrade PostGIS
 
-Each version of PostGIS is compatible with several versions of PostgreSQL and vise versa. The best practice is to first upgrade the PostGIS extension on the source cluster to match the compatible version on the target cluster and then upgrade PostgreSQL. Please see the [PostGIS Support matrix :octicons-link-external-16:](https://trac.osgeo.org/postgis/wiki/UsersWikiPostgreSQLPostGIS#PostGISSupportMatrix) for version compatibility. 
+Each version of PostGIS is compatible with several versions of PostgreSQL and vise versa. The best practice is to first upgrade the PostGIS extension on the source cluster to match the compatible version on the target cluster and then upgrade PostgreSQL. Please see the [PostGIS Support matrix :octicons-link-external-16:](https://trac.osgeo.org/postgis/wiki/UsersWikiPostgreSQLPostGIS#PostGISSupportMatrix) for version compatibility.
 
-PostGIS is enabled on the database level. This means that the upgrade is also done on the database level. 
+PostGIS is enabled on the database level. This means that the upgrade is also done on the database level.
 
 === "PostGIS 3 and above"
 
@@ -24,7 +24,7 @@ PostGIS is enabled on the database level. This means that the upgrade is also do
      ```sql
      SELECT postgis_extensions_upgrade();
      ```
-     
+
      Repeat these steps to upgrade PostGIS on every database where it is enabled.
 
 === "PostGIS 2.5"

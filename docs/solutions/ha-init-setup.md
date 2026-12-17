@@ -4,7 +4,7 @@ This guide provides instructions on how to set up a highly available PostgreSQL 
 
 ## Considerations
 
-1. This is an example deployment where etcd runs on the same host machines as the Patroni and PostgreSQL and there is a single dedicated HAProxy host. Alternatively etcd can run on different set of nodes. 
+1. This is an example deployment where etcd runs on the same host machines as the Patroni and PostgreSQL and there is a single dedicated HAProxy host. Alternatively etcd can run on different set of nodes.
 
     If etcd is deployed on the same host machine as Patroni and PostgreSQL, separate disk system for etcd and PostgreSQL is recommended due to performance reasons.
 
@@ -26,7 +26,7 @@ This guide provides instructions on how to set up a highly available PostgreSQL 
 
 !!! important
 
-    We recommend not to expose the hosts/nodes where Patroni / etcd / PostgreSQL are running to public networks due to security risks.  Use Firewalls, Virtual networks, subnets or the like to protect the database hosts from any kind of attack. 
+    We recommend not to expose the hosts/nodes where Patroni / etcd / PostgreSQL are running to public networks due to security risks.  Use Firewalls, Virtual networks, subnets or the like to protect the database hosts from any kind of attack.
 
 ## Configure name resolution
 
@@ -40,23 +40,23 @@ Run the following commands on each node.
     $ sudo hostnamectl set-hostname node1
     ```
 
-2. Modify the `/etc/hosts` file of each node to include the hostnames and IP addresses of the remaining nodes. Add the following at the end of the `/etc/hosts` file on all nodes:   
+2. Modify the `/etc/hosts` file of each node to include the hostnames and IP addresses of the remaining nodes. Add the following at the end of the `/etc/hosts` file on all nodes:
 
-    ```text 
+    ```text
     # Cluster IP and names
 
-    10.104.0.7 node1    
-    10.104.0.2 node2    
-    10.104.0.8 node3    
-    10.104.0.6 HAProxy1 
-    10.104.0.5 HAProxy2 
+    10.104.0.7 node1
+    10.104.0.2 node2
+    10.104.0.8 node3
+    10.104.0.6 HAProxy1
+    10.104.0.5 HAProxy2
     10.104.0.3 HAProxy3
-    10.104.0.9 backup   
+    10.104.0.9 backup
     ```
 
 ## Configure Percona repository
 
-To install the software from Percona, you need to subscribe to Percona repositories. To do this, you require `percona-release` - the repository management tool. 
+To install the software from Percona, you need to subscribe to Percona repositories. To do this, you require `percona-release` - the repository management tool.
 
 Run the following commands on each node as the root user or with `sudo` privileges.
 
@@ -73,7 +73,7 @@ Run the following commands on each node as the root user or with `sudo` privileg
 2. Enable the repository:
 
     ```{.bash data-prompt="$"}
-    $ sudo percona-release setup ppg{{pgversion}} 
+    $ sudo percona-release setup ppg{{pgversion}}
     ```
 
 ## Next steps
