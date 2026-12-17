@@ -8,7 +8,6 @@ The level of high availability depends on the following:
 * how much downtime you can bear without negatively impacting your users for every outage, and
 * how much data loss you can tolerate during the outage.
 
-
 When you evaluate high-availability, consider these two aspects:
 
 * Expected level of availability.

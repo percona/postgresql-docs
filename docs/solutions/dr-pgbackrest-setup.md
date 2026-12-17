@@ -85,7 +85,6 @@ Before setting up passwordless SSH, ensure that the _postgres_ user in all three
     $ sudo service sshd restart
     ```
 
-
 5. In the `pg-primary` node, generate an SSH key pair and add the public key to the `pg-repo` node.
 
     !!! important
@@ -168,7 +167,6 @@ At this step, configure the PostgreSQL instance on the `pg-primary` node for con
 
        On RHEL and CentOS, the path to the configuration file is `/var/lib/pgsql/{{pgversion}}/data/`.
 
-
 1. Edit the `postgresql.conf` configuration file to include the following changes:
 
      ```
@@ -229,7 +227,6 @@ Run the following commands on all three nodes to set up the required configurati
 
 Configure `pgBackRest` on the `pg-primary` node by setting up a stanza. A stanza is a set of configuration parameters that tells `pgBackRest` where to backup its files. Edit the `/etc/pgbackrest/pgbackrest.conf` file in the `pg-primary` node to include the following lines:
 
-
 ```
 [global]
 repo1-host=pg-repo
@@ -242,9 +239,7 @@ log-level-file=debug
 pg1-path=/var/lib/postgresql/{{pgversion}}/main
 ```
 
-
 You can see the `pg1-path` attribute for the `prod_backup` stanza has been set to the PostgreSQL data folder.
-
 
 ### Update `pgBackRest` configuration file in the remote backup repository node
 
@@ -271,7 +266,6 @@ pg1-port = 5432
 
 After the configuration files are set up, it’s now time to initialize the `pgBackRest` stanza. Run the following command in the remote backup repository node (`pg-repo`).
 
-
 ```{.bash data-prompt="$"}
 $ sudo -u postgres pgbackrest --stanza=prod_backup stanza-create
 2021-11-07 11:08:18.157 P00   INFO: stanza-create command begin 2.36: --exec-id=155883-2277a3e7 --log-level-console=info --log-level-file=off --pg1-host=pg-primary --pg1-host-user=postgres --pg1-path=/var/lib/postgresql/14/main --pg1-port=5432 --repo1-path=/home/pgbackrest/pg_backup --stanza=prod_backup
@@ -279,14 +273,11 @@ $ sudo -u postgres pgbackrest --stanza=prod_backup stanza-create
 2021-11-07 11:08:19.566 P00   INFO: stanza-create command end: completed successfully (1412ms)
 ```
 
-
 Once the stanza is created successfully, you can try out the different use cases for disaster recovery.
-
 
 ## Testing Backup and Restore with `pgBackRest`
 
 This section covers a few use cases where `pgBackRest` can back up and restore databases either in the same instance or a different node.
-
 
 ### Use Case 1: Create a backup with `pgBackRest`
 
@@ -302,11 +293,9 @@ This section covers a few use cases where `pgBackRest` can back up and restore d
 
 2. Take a full backup of the database instance. Run the following commands from the `pg-repo` node:
 
-
 ```{.bash data-prompt="$"}
 $ pgbackrest -u postgres  --stanza=prod_backup backup --type=full
 ```
-
 
 If you want an incremental backup, you can omit the `type` attribute. By default, `pgBackRest` always takes an incremental backup except the first backup of the cluster which is always a full backup.
 
@@ -321,7 +310,6 @@ $ pgbackrest -u postgres --stanza=prod_backup backup --type=diff
 For testing purposes, let's "damage" the PostgreSQL instance.
 
 1. Run the following command in the `pg-primary` node to delete the main data directory.
-
 
     ```{.bash data-prompt="$"}
     $ rm -rf /var/lib/postgresql/{{pgversion}}/main/*
@@ -347,9 +335,7 @@ For testing purposes, let's "damage" the PostgreSQL instance.
        $ sudo systemctl start postgresql
        ```
 
-
 3. After the command executes successfully, you can access PostgreSQL from the `psql` command line tool and check if the table and data rows have been restored.
-
 
 ### Use Case 3: Point-In-Time Recovery
 
@@ -374,11 +360,9 @@ To test this use case, do the following:
 
 2. Delete one of the customer records added before.
 
-     
      ```sql
      DELETE FROM CUSTOMER WHERE ID=3;
      ```
-
 
 3. To recover the data, run a command with the noted timestamp as an argument. Run the commands below to recover the database up to that time.
 
@@ -402,9 +386,7 @@ To test this use case, do the following:
        $ sudo systemctl start postgresql
        ```
 
-
 4. Check the database table to see if the record has been restored.
-
 
      ```sql
      SELECT * FROM customer;
@@ -416,14 +398,11 @@ To test this use case, do the following:
      (3 rows)
      ```
 
-
-
 ### Use Case 4: Restoring to a Separate PostgreSQL Instance
 
 Sometimes a PostgreSQL server may encounter hardware issues and become completely inaccessible. In such cases, we will need to recover the database to a separate instance where `pgBackRest` is not initially configured. To restore the instance to a separate host, you have to first install both PostgreSQL and `pgBackRest` in this host.
 
 In our test setup, we already have PostgreSQL and `pgBackRest` installed in the third node, `pg-secondary`. Change the `pgBackRest` configuration file in the `pg-secondary` node as shown below.
-
 
 ```
 [global]
@@ -438,7 +417,6 @@ pg1-path=/var/lib/postgresql/{{pgversion}}/main
 ```
 
 There should be bidirectional passwordless SSH communication between `pg-repo` and `pg-secondary`. Refer to the [Set up passwordless SSH](#set-up-passwordless-ssh) section for the steps, if you haven’t configured it.
-
 
 Stop the PostgreSQL instance
 
@@ -465,7 +443,6 @@ After the restore completes successfully, restart PostgreSQL:
 ```{.bash data-prompt="$"}
 $ sudo systemctl start postgresql
 ```
-
 
 Check the database contents from the local `psql` shell.
 
