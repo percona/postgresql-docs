@@ -74,7 +74,7 @@
     --md-primary-fg-color--dark: var(--night400);
 }
 :root,
-[data-md-color-scheme="percona-light"] {
+[data-md-color-scheme="default"] {
 
     /* Primitives */
     --md-hue: 220;
@@ -108,7 +108,7 @@
     /* Tables */
     --md-typeset-table-color: hsla(var(--md-hue),17%,21%,0.25)
 }
-[data-md-color-scheme="percona-dark"] {
+[data-md-color-scheme="slate"] {
 
     /* Primitives */
     --md-hue: 0;
@@ -139,31 +139,18 @@
     /* Code */
     --md-code-bg-color: var(--stone50);
     --md-code-bg-color: var(--stone800);
-    --md-code-fg-color: var(--md-typeset-color);
-    --md-code-hl-number-color: #EE988E;
-    --md-code-hl-special-color: #F591B2;
-    --md-code-hl-function-color: #D899E3;
-    --md-code-hl-constant-color: #B2A6EA;
-    --md-code-hl-keyword-color: #91B0E9;
-    --md-code-hl-string-color: #35C77E;
-    --md-code-hl-name-color: var(--md-code-fg-color);
-    --md-code-hl-operator-color: var(--md-default-fg-color--light);
-    --md-code-hl-punctuation-color: var(--md-default-fg-color--light);
-    --md-code-hl-comment-color: var(--md-default-fg-color--light);
-    --md-code-hl-generic-color: var(--md-default-fg-color--light);
-    --md-code-hl-variable-color: var(--md-default-fg-color--light);
 
     /* Tables */
     --md-typeset-table-color: hsla(var(--md-hue),0%,100%,0.25)
 }
 
-[data-md-color-scheme="percona-light"] img[src$="#only-dark"],
-[data-md-color-scheme="percona-light"] img[src$="#gh-dark-mode-only"] {
+[data-md-color-scheme="default"] img[src$="#only-dark"],
+[data-md-color-scheme="default"] img[src$="#gh-dark-mode-only"] {
   display: none; /* Hide dark images in light mode */
 }
 
-[data-md-color-scheme="percona-dark"] img[src$="#only-light"],
-[data-md-color-scheme="percona-dark"] img[src$="#gh-light-mode-only"] {
+[data-md-color-scheme="slate"] img[src$="#only-light"],
+[data-md-color-scheme="slate"] img[src$="#gh-light-mode-only"] {
   display: none; /* Hide light images in dark mode */
 }
 
@@ -302,7 +289,7 @@
     color: var(--md-typeset-color);
 }
 .md-button code,
-[data-md-color-scheme="percona-dark"] .md-button:not(.md-button--primary) code {
+[data-md-color-scheme="slate"] .md-button:not(.md-button--primary) code {
     background-color: rgba(255, 255, 255, 0.1);
     box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1) inset;
 }
