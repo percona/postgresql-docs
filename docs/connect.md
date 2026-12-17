@@ -66,7 +66,7 @@ While connected to PostgreSQL, let's practice some basic `psql` commands to inte
 
 To learn more about using `psql`, see [`psql` :octicons-link-external-16:](https://www.postgresql.org/docs/current/app-psql.html) documentation.
 
-Congratulations! You have connected to PostgreSQL and learned some essential `psql` commands. 
+Congratulations! You have connected to PostgreSQL and learned some essential `psql` commands.
 
 ## Next steps
 

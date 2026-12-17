@@ -18,13 +18,13 @@ nav:
   - 'Percona Server for PostgreSQL': postgresql-server.md
   - get-help.md
   - Quickstart guide: quick-start.md
-  - Get started: 
+  - Get started:
       - 1. Install:
-          - Overview: installing.md 
+          - Overview: installing.md
           - Via apt: apt.md
           - Via yum: yum.md
           - From tarballs: tarball.md
-          - Run in Docker: 
+          - Run in Docker:
             - Overview: docker/docker.md
             - Upgrade in Docker: docker/docker-upgrade.md
             - 'Enable pg_tde for securing data at rest': docker/docker-enable-pg-tde.md
@@ -33,8 +33,8 @@ nav:
           - repo-overview.md
           - sboms.md
       - 2. Connect to PostgreSQL: connect.md
-      - 3. Manipulate data in PostgreSQL: crud.md  
-      - 4. What's next: whats-next.md 
+      - 3. Manipulate data in PostgreSQL: crud.md
+      - 4. What's next: whats-next.md
   - Extensions:
       - 'Extensions': extensions.md
       - contrib.md
@@ -75,7 +75,7 @@ nav:
       - "Major upgrade": major-upgrade.md
       - minor-upgrade.md
       - migration.md
-  - FAQ: faq.md  
+  - FAQ: faq.md
   - Troubleshooting guide: troubleshooting.md
   - Uninstall: uninstalling.md
   - Release notes:

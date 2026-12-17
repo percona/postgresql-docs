@@ -28,13 +28,13 @@ Where:
 
     You can secure the password by exporting it to the environment file and using that to start the container.
 
-    1. Export the password to the environment file:    
+    1. Export the password to the environment file:
 
         ```{.bash data-prompt="$"}
         echo "POSTGRES_PASSWORD=secret" > .my-pg.env
-        ```     
+        ```
 
-    2. Start the container:       
+    2. Start the container:
 
         ```{.bash data-prompt="$"}
         docker run --name container-name --env-file ./.my-pg.env -d percona/percona-distribution-postgresql:{{dockertag}}
@@ -103,7 +103,7 @@ docker pull percona/percona-distribution-postgresql:{{pgversion}}
 The Docker image of Percona Distribution for PostgreSQL includes the following components:
 
 | Component name                | Description                          |
-|-------------------------------|--------------------------------------|  
+|-------------------------------|--------------------------------------|
 | `percona-postgresql{{pgversion}}`| A metapackage that installs the latest version of PostgreSQL|
     | `percona-postgresql{{pgversion}}-server` | The PostgreSQL server package. |
 | `percona-postgresql-common` | PostgreSQL database-cluster manager. It provides a structure under which multiple versions of PostgreSQL may be installed and/or multiple clusters maintained at one time.|
@@ -123,7 +123,7 @@ The Docker image of Percona Distribution for PostgreSQL includes the following c
 This image exposes the standard PostgreSQL port (`5432`), so container linking makes the instance available to other containers. Start other containers like this in order to link it to the Percona Distribution for PostgreSQL container:
 
 ```{.bash data-prompt="$"}
-docker run --name app-container-name --network container:container-name -d app-that-uses-postgresql 
+docker run --name app-container-name --network container:container-name -d app-that-uses-postgresql
 ```
 
 where:

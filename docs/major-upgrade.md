@@ -322,7 +322,7 @@ Run **all** commands as root or via **sudo**:
        --new-bindir /usr/pgsql-{{pgversion}}/bin  \
        --old-datadir /var/lib/pgsql/{{pgversionprev}}/data \
        --new-datadir /var/lib/pgsql/{{pgversion}}/data \
-       --link 
+       --link
        ```
 
        The  `--link` flag creates hard links to the files on the old version cluster so you don’t need to copy data.
