@@ -14,8 +14,6 @@ This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 16.3
 
     To ensure a smooth upgrade process, the recommended approach is to  **upgrade to the latest minor version within your current major version before going to the next major version**. For example, if you're currently on 15.6, upgrade to 15.7 first, then you can upgrade to 16.3. This two-step approach avoids any potential conflicts caused by differing `llvm` versions on Red Hat Enterprise Linux 8 and compatible derivatives.
 
-
-
 The following is the list of extensions available in Percona Distribution for PostgreSQL.
 
 | Extension           | Version        | Description                  |

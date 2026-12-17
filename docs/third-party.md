@@ -2,7 +2,6 @@
 
 Percona Distribution for PostgreSQL is supplied with the set of third-party open source components and tools that provide additional functionality such as high-availability or disaster recovery, without the need of modifying PostgreSQL core code. These components are included in the Percona Distribution for PostgreSQL repository and are tested to work together.
 
-
 | Name | Superuser privileges | Description |
 |------|---------------------|-------------|
 | [etcd](https://etcd.io/)| Required | A distributed, reliable key-value store for setting up high available Patroni clusters |

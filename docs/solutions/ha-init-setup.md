@@ -10,7 +10,6 @@ This guide provides instructions on how to set up a highly available PostgreSQL 
 
 2. For this setup, we will use the nodes that have the following IP addresses:
 
-
     | Node name     | Public IP address | Internal IP address
     |---------------|-------------------|--------------------
     | node1         | 157.230.42.174    | 10.104.0.7
@@ -22,7 +21,6 @@ This guide provides instructions on how to set up a highly available PostgreSQL 
     | backup        | 97.78.129.11      | 10.104.0.9
 
     We also need a virtual IP address for HAProxy: `203.0.113.1`
-
 
 !!! important
 

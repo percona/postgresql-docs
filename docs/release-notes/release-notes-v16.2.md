@@ -10,7 +10,6 @@ This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 16.2
 
 * A Docker image for Percona Distribution for PostgreSQL is now available for ARM architectures. This improves the user experience with the Distribution for developers with ARM-based workstations.
 
-
 The following is the list of extensions available in Percona Distribution for PostgreSQL.
 
 | Extension           | Version        | Description                  |

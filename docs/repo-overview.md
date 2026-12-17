@@ -38,7 +38,6 @@ The `percona-ppg-server` meta-package installs the PostgreSQL server with the fo
 | `percona-pg_repack{{pgversion}}`| rebuilds PostgreSQL database objects.|
 | `percona-wal2json{{pgversion}}` | a PostgreSQL logical decoding JSON output plugin.|
 
-
 ### `percona-ppg-server-ha`
 
 === "Package name on Debian/Ubuntu"

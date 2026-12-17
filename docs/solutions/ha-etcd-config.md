@@ -23,7 +23,6 @@ Install etcd on all PostgreSQL nodes: `node1`, `node2` and `node3`.
 
 === ":material-redhat: On RHEL and derivatives"
 
-
     1. Install etcd.
 
         ```{.bash data-prompt="$"}

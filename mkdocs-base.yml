@@ -111,7 +111,6 @@ markdown_extensions:
         custom_icons:
           - _resource/.icons
 
-
 plugins:
   section-index: {}
   search:
@@ -245,4 +244,3 @@ nav:
       - Telemetry: telemetry.md
       - Licensing: licensing.md
       - Trademark policy: trademark-policy.md
-

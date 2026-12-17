@@ -11,7 +11,6 @@ This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 16.1
 * Telemetry is now enabled in Percona Distribution for PostgreSQL to fill in the gaps in our understanding of how you use it and help us improve our products. Participation in the anonymous program is optional. You can opt-out if you prefer not to share this information. Find more information in the [Telemetry on Percona Distribution for PostgreSQL](../telemetry.md) document.
 * The `percona-postgis33` and `percona-pgaudit` packages on YUM-based operating systems are renamed `percona-postgis33_{{pgversion}}` and `percona-pgaudit{{pgversion}}` respectively
 
-
 The following is the list of extensions available in Percona Distribution for PostgreSQL.
 
 | Extension           | Version        | Description                  |

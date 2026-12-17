@@ -93,7 +93,6 @@ In a proper setup, client applications won't have issues connecting to the clust
 
     The logs in `node3` show that the requests to `node1` are failing, the watchdog is coming into action, and `node3` is promoting itself as the leader:
 
-
 4. Verify that you can still access the cluster through the HAProxy instance and read data:
 
     ```{.bash data-prompt="$"}
@@ -106,7 +105,6 @@ In a proper setup, client applications won't have issues connecting to the clust
     (2 rows)
     ```
 
-
 5. Restart the Patroni service in `node1`
 
     ```{.bash data-prompt="$"}
@@ -114,7 +112,6 @@ In a proper setup, client applications won't have issues connecting to the clust
     ```
 
 6. Check the current cluster status:
-
 
     ```{.bash data-prompt="$"}
     $ sudo patronictl -c /etc/patroni/patroni.yml list
@@ -175,7 +172,6 @@ To emulate the power outage, let's kill the service in `node3` and see what happ
 
 3. Try accessing the cluster using the HAProxy endpoint at any point in time between these operations. The cluster is still accepting connections.
 
-
 ### Manual switchover
 
 Typically, a manual switchover is needed for planned downtime to perform maintenance activity on the leader node. Patroni provides the `switchover` command to manually switch over from the leader node.
@@ -187,7 +183,6 @@ $ sudo patronictl -c /etc/patroni/patroni.yml switchover
 ```
 
 Patroni asks the name of the current primary node and then the node that should take over as the switched-over primary. You can also specify the time at which the switchover should happen. To trigger the process immediately, specify the value _now_:
-
 
 ```
 primary [node2]: node2
@@ -211,6 +206,5 @@ Are you sure you want to switchover cluster stampede1, demoting current primary 
 | node3  | node3 | Replica | stopped |    |   unknown |
 +--------+-------+---------+---------+----+-----------+
 ```
-
 
 Restart the Patroni service in `node2` (after the "planned maintenance"). The node rejoins the cluster as a secondary.

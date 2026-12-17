@@ -28,7 +28,6 @@ This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 16.4
 
 Percona Distribution for PostgreSQL is no longer supported on Debian 10 and Red Hat Enterprise Linux 7 and compatible derivatives.
 
-
 The following is the list of extensions available in Percona Distribution for PostgreSQL.
 
 | Extension           | Version        | Description                  |

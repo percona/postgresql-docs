@@ -42,7 +42,6 @@ For more information about using Docker, see the [Docker Docs :octicons-link-ext
     * `POSTGRES_PASSWORD` is the superuser password
     * `{{dockertag}}` is the tag specifying the version you need. Docker identifies the architecture (x86_64 or ARM64) and pulls the respective image. See the [full list of tags :octicons-link-external-16:](https://hub.docker.com/r/percona/percona-distribution-postgresql/tags/).
 
-
     !!! tip
 
         You can secure the password by exporting it to the environment file and using that to start the container.
@@ -76,7 +75,6 @@ For more information about using Docker, see the [Docker Docs :octicons-link-ext
     ```
 
     The `container-name` is the name of the container that you started in the previous step.
-
 
 ## Connect to Percona Distribution for PostgreSQL from an application in another Docker container
 
