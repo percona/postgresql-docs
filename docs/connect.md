@@ -23,7 +23,6 @@ By default, the `postgres` user and the `postgres` database are created in Postg
 $ sudo su - postgres -c psql
 ```
 
-
 ## Basic `psql` commands
 
 While connected to PostgreSQL, let's practice some basic `psql` commands to interact with the database:
