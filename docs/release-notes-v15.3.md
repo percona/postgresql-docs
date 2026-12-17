@@ -4,8 +4,6 @@
 |:------------------|:-----------------------|
 | **Installation**: | [Installing Percona Distribution for PostgreSQL](installing.md) |
 
-
-
 Percona Distribution for PostgreSQL is a solution with the collection of tools from PostgreSQL community that are tested to work together and serve to assist you in deploying and managing PostgreSQL. The aim of Percona Distribution for PostgreSQL is to address the operational issues like High-Availability, Disaster Recovery, Security, Performance and Scalability and others that enterprises are facing.
 
 This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 15.3](https://www.postgresql.org/docs/current/release-15-3.html).
@@ -34,7 +32,6 @@ The following is the list of extensions available in Percona Distribution for Po
 | [PostgreSQL Common](https://salsa.debian.org/postgresql/postgresql-common)| 250 | PostgreSQL database-cluster manager. It provides a structure under which multiple versions of PostgreSQL may be installed and/or multiple clusters maintained at one time.|
 |[wal2json](https://github.com/eulerto/wal2json)  |2.5       | a PostgreSQL logical decoding JSON output plugin|
 
-
 Percona Distribution for PostgreSQL also includes the following packages:
 
 * `llvm` 12.0.1 packages for Red Hat Enterprise Linux 8 / CentOS 8. This fixes compatibility issues with LLVM from upstream.
@@ -44,7 +41,6 @@ Percona Distribution for PostgreSQL also includes the following packages:
 | ------------------- | ---------------------| --------| ------------------ |
 | CentOS 8            | `etcd`               | 3.3.11  | A consistent, distributed key-value store|
 |                     | `python3-python-etcd`| 0.4.3   | A Python client for etcd     |
-
 
 Percona Distribution for PostgreSQL is also shipped with the [libpq](https://www.postgresql.org/docs/15/libpq.html) library. It contains "a set of
 library functions that allow client programs to pass queries to the PostgreSQL

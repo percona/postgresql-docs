@@ -38,8 +38,6 @@ User=etcd
 WantedBy=multi-user.target
 ```
 
-
-
 ## pgBadger
 
 Enable the following options in `postgresql.conf` configuration file before starting the service:
@@ -100,7 +98,6 @@ CREATE EXTENSION set_user;
 ```
 
 You can fine-tune user behavior with the [custom parameters :octicons-link-external-16:](https://github.com/pgaudit/set_user#configuration-options) supplied with the extension.
-
 
 ## pgbouncer
 

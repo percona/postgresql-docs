@@ -7,7 +7,6 @@ The following document provides guidelines how to install PostGIS and how to run
 1. We assume that you have the basic knowledge of spatial data, GIS (Geographical Information System) and of shapefiles.
 2. For uploading the spatial data and querying the database, we use the same [data set :octicons-link-external-16:](https://s3.amazonaws.com/s3.cleverelephant.ca/postgis-workshop-2020.zip) as is used in [PostGIS tutorial :octicons-link-external-16:](http://postgis.net/workshops/postgis-intro/).
 
-
 ## Install PostGIS
 
 === "On Debian and Ubuntu"
@@ -69,7 +68,6 @@ The following document provides guidelines how to install PostGIS and how to run
 === ":octicons-download-16: From tarballs"
 
     PostGIS is included into binary tarball and is a part of the `percona-postgresql{{pgversion}}` binary. Use the [install from tarballs](../tarball.md) tutorial to install it.
-
 
 ## Enable PostGIS extension
 

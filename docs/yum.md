@@ -419,7 +419,6 @@ $ sudo yum -y install curl
 
         [Install `pg_stat_monitor` :octicons-link-external-16:](https://docs.percona.com/pg-stat-monitor/install.html)
 
-
         Install `pgBouncer`:
 
         ```{.bash data-prompt="$"}

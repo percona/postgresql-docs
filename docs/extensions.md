@@ -13,7 +13,6 @@ The set of extensions includes the following:
 * Extra modules, not included in Percona Distribution for PostgreSQL but tested to work with it and supported by Percona.
 * Other [PostgreSQL software covered by Percona Support](https://www.percona.com/services/support/support-tiers-postgresql).
 
-
 Percona also supports [extra modules](https://repo.percona.com/ppg-16-extras/), not included in Percona Distribution for PostgreSQL but tested to work with it.
 
 Additionally, see the list of [PostgreSQL software](https://www.percona.com/postgresql/support/) covered by Percona Support.

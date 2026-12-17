@@ -31,7 +31,6 @@ The following is the list of extensions available in Percona Distribution for Po
 | [PostgreSQL Common](https://salsa.debian.org/postgresql/postgresql-common)| 256 | PostgreSQL database-cluster manager. It provides a structure under which multiple versions of PostgreSQL may be installed and/or multiple clusters maintained at one time.|
 |[wal2json](https://github.com/eulerto/wal2json)  |2.5       | a PostgreSQL logical decoding JSON output plugin|
 
-
 Percona Distribution for PostgreSQL also includes the following packages:
 
 * `llvm` 12.0.1 packages for Red Hat Enterprise Linux 8 and compatible derivatives. This fixes compatibility issues with LLVM from upstream.
@@ -41,7 +40,6 @@ Percona Distribution for PostgreSQL also includes the following packages:
 | ------------------- | ---------------------| --------| ------------------ |
 | RHEL 8            | `etcd`               | 3.5.12  | A consistent, distributed key-value store|
 |                     | `python3-python-etcd`| 0.4.5   | A Python client for etcd     |
-
 
 Percona Distribution for PostgreSQL is also shipped with the [libpq](https://www.postgresql.org/docs/15/libpq.html) library. It contains "a set of
 library functions that allow client programs to pass queries to the PostgreSQL

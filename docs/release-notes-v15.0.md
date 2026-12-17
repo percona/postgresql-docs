@@ -5,8 +5,6 @@
 | **Installation**: | [Installing Percona Distribution for PostgreSQL](installing.md) |
 | **Upgrade**       | [Upgrading Percona Distribution for PostgreSQL from 14 to 15](major-upgrade.md)
 
-
-
 We are pleased to announce the launch of Percona Distribution for PostgreSQL 15.0 - a solution with the collection of tools from PostgreSQL community that are tested to work together and serve to assist you in deploying and managing PostgreSQL. The aim of Percona Distribution for PostgreSQL is to address the operational issues like High-Availability, Disaster Recovery, Security, Performance and Scalability and others that enterprises are facing.
 
 This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 15](https://www.postgresql.org/docs/15/release-15.html).
@@ -33,8 +31,6 @@ Percona Distribution for PostgreSQL 15 features a lot of new functionalities and
     - [Parallel execution](https://www.postgresql.org/docs/15/parallel-query.html) of queries using the [`SELECT DISTINCT`](https://www.postgresql.org/docs/15/queries-select-lists.html#QUERIES-DISTINCT) command.
     - The support for LZ4 and zstd compression methods to write-ahead logs (WAL) and backup files improves performance and storage capabilities of your database.
 
-
-
 !!! admonition "See also"
 
     * [PostgreSQL 15 release notes](https://www.postgresql.org/docs/15/release-15.html)
@@ -44,7 +40,6 @@ Percona Distribution for PostgreSQL 15 features a lot of new functionalities and
         * [PostgreSQL 15 – New Features to Be Excited About](https://www.percona.com/blog/postgresql-15-new-features-to-be-excited-about/)
         * [PostgreSQL 15: Stats Collector Gone? What’s New?](https://www.percona.com/blog/postgresql-15-stats-collector-gone-whats-new/)
     * [Highly Available PostgreSQL From Percona](https://www.percona.com/ha-for-postgresql)
-
 
 The following is the list of extensions available in Percona Distribution for PostgreSQL.
 
@@ -71,8 +66,6 @@ Percona Distribution for PostgreSQL also includes the following packages:
 | ------------------- | ---------------------| --------| ------------------ |
 | CentOS 8            | `etcd`               | 3.3.11  | A consistent, distributed key-value store|
 |                     | `python3-python-etcd`| 0.4.3   | A Python client for etcd     |
-
-
 
 Percona Distribution for PostgreSQL is also shipped with the [libpq](https://www.postgresql.org/docs/15/libpq.html) library. It contains "a set of
 library functions that allow client programs to pass queries to the PostgreSQL

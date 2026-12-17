@@ -197,7 +197,6 @@ bootstrap:
       - encoding: UTF8
       - data-checksums
 
-
 postgresql:
     cluster_name: cluster_1
     listen: 0.0.0.0:5432

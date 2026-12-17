@@ -67,7 +67,6 @@ extra_css:
   - css/rating.css
   - css/kapa.css
 
-
 extra_javascript:
   - js/version-select.js
   - js/promptremover.js
@@ -111,7 +110,6 @@ markdown_extensions:
       options:
         custom_icons:
           - _resource/.icons
-
 
 plugins:
   section-index: {}
@@ -267,4 +265,3 @@ nav:
       - Licensing: licensing.md
       - Trademark policy: trademark-policy.md
       - legal-notice.md
-

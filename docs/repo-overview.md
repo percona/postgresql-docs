@@ -16,7 +16,6 @@ Using a meta-package, you can install all components it contains in one go.
 
     Meta-packages are deprecated and will be removed in future releases.
 
-
 ### `percona-ppg-server`
 
 === "Package name on Debian/Ubuntu"
@@ -38,7 +37,6 @@ The `percona-ppg-server` meta-package installs the PostgreSQL server with the fo
 | `percona-pgaudit{{pgversion}}` | Provides detailed session or object audit logging via the standard PostgreSQL logging facility. |
 | `percona-pg_repack{{pgversion}}`| rebuilds PostgreSQL database objects.|
 | `percona-wal2json{{pgversion}}` | a PostgreSQL logical decoding JSON output plugin.|
-
 
 ### `percona-ppg-server-ha`
 
