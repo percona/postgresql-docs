@@ -97,7 +97,7 @@ where:
     To connect from an application running on the host machine itself, start the database container with the `-p` option (`-p host-port:container-port`):
 
     ```{.bash data-prompt="$"}
-    docker run --name container-name -e POSTGRES_PASSWORD=secret -p 127.0.0.1:5432:5432 -d percona/percona-distribution-postgresql:{{dockertag}}
+    $ docker run --name container-name -e POSTGRES_PASSWORD=secret -p 127.0.0.1:5432:5432 -d percona/percona-distribution-postgresql:{{dockertag}}
     ```
 
     Binding the port to `127.0.0.1` keeps the database unreachable from any other machine.
