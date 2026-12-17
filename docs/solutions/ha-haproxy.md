@@ -262,7 +262,6 @@ vrrp_script chk_haproxy {
 }
 ```
 
-
 Congratulations! You have successfully configured your HAProxy solution.  Now you can proceed to testing it.
 
 ## Next steps

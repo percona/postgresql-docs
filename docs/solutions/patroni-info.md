@@ -50,7 +50,6 @@ Patroni prevents split-brain by using a three-layer protection and prevention me
 * The `etcd` layer uses the Raft consensus algorithm to allow only one node to acquire the leader key.
 - At the OS and hardware layers, Patroni uses Linux Watchdog to perform [STONITH](https://en.wikipedia.org/wiki/Fencing_(computing)#STONITH) / fencing and terminate a PostgreSQL instance to prevent a split-brain scenario.
 
-
 One important aspect of how Patroni works is that it requires a quorum (the majority) of nodes to agree on the cluster state, preventing isolated nodes from becoming a primary. The quorum strengthens Patroni's capabilities of preventing split-brain.
 
 ## Watchdog

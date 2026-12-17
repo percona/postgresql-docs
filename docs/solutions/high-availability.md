@@ -116,5 +116,3 @@ Note that the tools are recommended but not mandatory. You can use your own solu
 ## Next steps
 
 [Architecture :material-arrow-right:](ha-architecture.md){.md-button}
-
-

@@ -12,7 +12,6 @@ To uninstall Percona Distribution for PostgreSQL, remove all the installed packa
      Run all commands as root or via **sudo**.
      {.power-number}
 
-
      1. Stop the Percona Distribution for PostgreSQL service.
 
          ```{.bash data-prompt="$"}
@@ -24,7 +23,6 @@ To uninstall Percona Distribution for PostgreSQL, remove all the installed packa
          ```{.bash data-prompt="$"}
          $ sudo apt remove percona-postgresql-{{pgversion}}* percona-patroni percona-pgbackrest  percona-pgbadger percona-pgbouncer
          ```
-
 
      3. Remove configuration and data files.
 
@@ -40,20 +38,17 @@ To uninstall Percona Distribution for PostgreSQL, remove all the installed packa
      Run all commands as root or via **sudo**.
      {.power-number}
 
-
      1. Stop the Percona Distribution for PostgreSQL service.
 
          ```{.bash data-prompt="$"}
          $ sudo systemctl stop postgresql-{{pgversion}}
          ```
 
-
      2. Remove the **percona-postgresql** packages
 
          ```{.bash data-prompt="$"}
          $ sudo yum remove percona-postgresql{{pgversion}}* percona-pgbadger
          ```
-
 
      3. Remove configuration and data files
 

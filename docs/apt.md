@@ -11,7 +11,6 @@ This document describes how to install Percona Server for PostgreSQL from Percon
     $ sudo apt install curl
     ```
 
-
 The commands below use `wget`, `gnupg2`, `curl`, and `lsb-release`. Minimal and container images often don't include them. Install them first:
 
 ```{.bash data-prompt="$"}

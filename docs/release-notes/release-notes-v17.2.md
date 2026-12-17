@@ -18,7 +18,6 @@ This release of Percona Distribution for PostgreSQL is based on Percona Server f
 
 ------------------------------------------------------------------------------
 
-
 The following is the list of extensions available in Percona Distribution for PostgreSQL.
 
 | Extension           | Version        | Description                  |
