@@ -38,8 +38,6 @@ User=etcd
 WantedBy=multi-user.target
 ```
 
-
-
 ## pgBadger
 
 Enable the following options in `postgresql.conf` configuration file before starting the service:
