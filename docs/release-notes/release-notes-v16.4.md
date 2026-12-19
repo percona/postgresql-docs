@@ -4,11 +4,11 @@
 
 --8<-- "release-notes-intro.md"
 
-This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 16.4](https://www.postgresql.org/docs/16/release-16-4.html). 
+This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 16.4](https://www.postgresql.org/docs/16/release-16-4.html).
 
 ## Release Highlights
 
-* This release of Percona Distribution for PostgreSQL fixes security vulnerability [CVE-2024-7348](https://nvd.nist.gov/vuln/detail/CVE-2024-7348). 
+* This release of Percona Distribution for PostgreSQL fixes security vulnerability [CVE-2024-7348](https://nvd.nist.gov/vuln/detail/CVE-2024-7348).
 
 * Percona Distribution for PostgreSQL packages and tarballs are now also available for ARM64 architectures. Thus, users can not only run Percona Distribution for PostgreSQL in Docker containers on ARM-based workstations but also install the packages on those workstations. The ARM64 packages are available for the following operating systems:
 
@@ -22,7 +22,7 @@ This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 16.4
 
 * Percona Distribution for PostgreSQL includes the enhanced telemetry feature and provides comprehensive information about how telemetry works, its components and metrics as well as updated methods how to disable telemetry. Read more in [Telemetry and data collection](../telemetry.md)
 
-* Percona Distribution for PostgreSQL includes `pg_stat_monitor` 2.1.0 that provides the ability to [disable the application name tracking for a query](https://docs.percona.com/pg-stat-monitor/configuration.html#pg_stat_monitorpgsm_track_application_names). This way you can optimize query execution performance.  
+* Percona Distribution for PostgreSQL includes `pg_stat_monitor` 2.1.0 that provides the ability to [disable the application name tracking for a query](https://docs.percona.com/pg-stat-monitor/configuration.html#pg_stat_monitorpgsm_track_application_names). This way you can optimize query execution performance.
 
 ## Packaging Changes
 
@@ -52,8 +52,8 @@ The following is the list of extensions available in Percona Distribution for Po
 Percona Distribution for PostgreSQL Red Hat Enterprise Linux 8 and compatible derivatives also includes the following packages:
 
 * `llvm` 17.0.6 packages. This fixes compatibility issues with LLVM from upstream.
-* supplemental `python3-etcd` packages, which can be used for setting up Patroni clusters. 
-                                                      
+* supplemental `python3-etcd` packages, which can be used for setting up Patroni clusters.
+
 Percona Distribution for PostgreSQL is also shipped with the [libpq](https://www.postgresql.org/docs/16/libpq.html) library. It contains "a set of
 library functions that allow client programs to pass queries to the PostgreSQL
-backend server and to receive the results of these queries." 
+backend server and to receive the results of these queries."

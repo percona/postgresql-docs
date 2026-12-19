@@ -17,9 +17,9 @@ nav:
   - 'Home': 'index.md'
   - get-help.md
   - Quickstart guide: quick-start.md
-  - Get started: 
-      - 1. Install: 
-          - 'Overview': installing.md 
+  - Get started:
+      - 1. Install:
+          - 'Overview': installing.md
           - Via apt: apt.md
           - Via yum: yum.md
           - From tarballs: tarball.md
@@ -28,8 +28,8 @@ nav:
           - repo-overview.md
           - sboms.md
       - 2. Connect to PostgreSQL: connect.md
-      - 3. Manipulate data in PostgreSQL: crud.md  
-      - 4. What's next: whats-next.md 
+      - 3. Manipulate data in PostgreSQL: crud.md
+      - 4. What's next: whats-next.md
   - Extensions:
       - 'Extensions': extensions.md
       - contrib.md
@@ -69,7 +69,7 @@ nav:
       - minor-upgrade.md
       - migration.md
   - FAQ: faq.md
-  - Troubleshooting guide: 
+  - Troubleshooting guide:
       - "Overview": troubleshooting.md
       - "Repository 404 errors and removed versions": remove-repo-ver.md
   - Uninstall: uninstalling.md

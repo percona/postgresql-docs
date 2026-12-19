@@ -22,7 +22,7 @@ Dealing with spatial data? Learn how you can store and manipulate it.
 
 ### :material-backup-restore: Backup and disaster recovery
 
-Protect your database against accidental or malicious data loss or data corruption. 
+Protect your database against accidental or malicious data loss or data corruption.
 
 [Backup and disaster recovery :material-arrow-right:](solutions/backup-recovery.md){.md-button}
 

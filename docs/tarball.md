@@ -5,7 +5,7 @@ You can download the tarballs using the links below.
 !!! note
 
     Unlike package managers, a tarball installation does **not** provide mechanisms to ensure that all dependencies are resolved to the correct library versions. There is no built-in method to verify that required libraries are present or to prevent them from being removed. As a result, unresolved or broken dependencies may lead to errors, crashes, or even data corruption.
-    
+
     For this reason, tarball installations are **not recommended** for environments where safety, security, reliability, or mission-critical stability are required.
 
 The following tarballs are available for the x86_64 and ARM64 architectures:
@@ -63,7 +63,7 @@ The tarballs include the following components:
         ```{.bash data-prompt="$"}
         $ sudo passwd mypguser
         ```
-    
+
 === "RHEL and derivatives"
 
     On RHEL, Rocky Linux, or Oracle Linux 10, install the `acl` package. This package is **required** for correct permission handling when using tarball-based installations:
@@ -71,7 +71,7 @@ The tarballs include the following components:
     ```{.bash data-prompt="$"}
     $ sudo dnf install -y acl
     ```
-    
+
     Ensure that the `libreadline` is present on the system, as it is **required** for tarballs to work correctly:
 
     ```{.bash data-prompt="$"}
@@ -79,9 +79,9 @@ The tarballs include the following components:
     ```
 
     Create the user to own the PostgreSQL process. For example, `mypguser`. Run the following command:
-        
+
     ```{.bash data-prompt="$"}
-    $ sudo useradd mypguser -m 
+    $ sudo useradd mypguser -m
     ```
 
     Set the password for the user:

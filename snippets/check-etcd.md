@@ -9,7 +9,7 @@
     ```
 
 4. Now, list the cluster members and output the result as a table as follows:
-    
+
     ```{.bash data-prompt="$"}
     $ sudo etcdctl --endpoints=$ENDPOINTS -w table member list
     ```

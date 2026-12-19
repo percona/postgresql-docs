@@ -115,14 +115,14 @@ pip install -r requirements.txt
 4. While in the root directory of the documentation project, run the following command to build the documentation:
 
 ```sh
-mkdocs build 
+mkdocs build
 ```
 
 5. Go to the ``site`` directory and open the ``index.html`` file in your web browser to see the documentation.
 6. To automatically rebuild the documentation and reload the browser as you make changes, run the following command:
 
 ```sh
-mkdocs serve 
+mkdocs serve
 ```
 
 You can also view the site at <http://127.0.0.1:8000>.

@@ -10,7 +10,7 @@ To ensure a smooth upgrade path, follow these steps:
 !!! Note
     When running a major upgrade for **RHEL 8 and compatible derivatives**, consider the following:
 
-    Percona Distribution for PostgreSQL 16.3, 15.7, 14.12, 13.15 and 12.18 include `llvm` packages 16.0.6, while its previous versions 16.2, 15.6, 14.11, 13.14, and 12.17 include `llvm` 12.0.1. Since `llvm` libraries differ and are not compatible, the direct major version upgrade from 15.6 to 16.3 may cause issues. 
+    Percona Distribution for PostgreSQL 16.3, 15.7, 14.12, 13.15 and 12.18 include `llvm` packages 16.0.6, while its previous versions 16.2, 15.6, 14.11, 13.14, and 12.17 include `llvm` 12.0.1. Since `llvm` libraries differ and are not compatible, the direct major version upgrade from 15.6 to 16.3 may cause issues.
 
 The in-place upgrade means installing a new version without removing the old version and keeping the data files on the server.
 
@@ -215,7 +215,7 @@ Run **all** commands as root or via **sudo**:
 1. Install Percona Distribution for PostgreSQL {{pgversion}} packages
 
     * [Install percona-release :octicons-link-external-16:](https://docs.percona.com/percona-software-repositories/installing.html)
-    
+
     * Enable Percona repository:
 
        ```{.bash data-prompt="$"}
@@ -304,7 +304,7 @@ Run **all** commands as root or via **sudo**:
        --new-bindir /usr/pgsql-{{pgversion}}/bin  \
        --old-datadir /var/lib/pgsql/{{pgversionprev}}/data \
        --new-datadir /var/lib/pgsql/{{pgversion}}/data \
-       --link 
+       --link
        ```
 
        The  `--link` flag creates hard links to the files on the old version cluster so you don’t need to copy data.
@@ -373,5 +373,5 @@ Run **all** commands as root or via **sudo**:
      file /usr/share/postgresql-common/server/postgresql.mk from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
      file /usr/share/postgresql-common/t/040_upgrade.t from install of percona-postgresql-common conflicts with file from package percona-postgresql-common-dev
      ```
-     
+
      To resolve this, remove the `percona-postgresql-common-dev` package and reinstall it with the new intended upgraded PPG/PSP server.

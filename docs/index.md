@@ -12,10 +12,10 @@
 
 - No vendor lock in - all components of Percona Distribution for PostgreSQL are fully open source
 - No guesswork on finding the right version of a component – they all undergo thorough testing to ensure compatibility
-- Freely available reference architectures for solutions like high-availability, backups and disaster recovery 
+- Freely available reference architectures for solutions like high-availability, backups and disaster recovery
 - Spatial data handling support via PostGIS
 - Monitoring of the database health, performance and infrastructure usage via open source [Percona Management and Monitoring :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/) with PostgreSQL-specific dashboards
-- Run PostgreSQL on Kubernetes using open source [Percona Operator for PostgreSQL :octicons-link-external-16:](https://docs.percona.com/percona-operator-for-postgresql/2.0/index.html). It not only automates deployment and management of PostgreSQL clusters on Kubernetes, but also includes enterprise-ready features for high-availability, backup and restore, replication, logging, and more 
+- Run PostgreSQL on Kubernetes using open source [Percona Operator for PostgreSQL :octicons-link-external-16:](https://docs.percona.com/percona-operator-for-postgresql/2.0/index.html). It not only automates deployment and management of PostgreSQL clusters on Kubernetes, but also includes enterprise-ready features for high-availability, backup and restore, replication, logging, and more
 
 <div data-grid markdown><div data-banner markdown>
 
