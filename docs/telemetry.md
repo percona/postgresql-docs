@@ -81,9 +81,9 @@ The `percona_pg_telemetry` extension creates a file in the local file system usi
 
 ### Metrics File
 
-The Metrics File is a JSON file with the metrics collected by the `percona_pg_telemetry` extension. 
+The Metrics File is a JSON file with the metrics collected by the `percona_pg_telemetry` extension.
 
-#### Locations 
+#### Locations
 
 Percona stores the Metrics File in one of the following directories on the local file system. The location depends on the product.
 
@@ -91,7 +91,7 @@ Percona stores the Metrics File in one of the following directories on the local
 
 * PostgreSQL root path - `${telemetry root path}/pg/`
 
-* Percona Server for MongoDB has two root paths since telemetry is enabled both for the `mongod` and `mongos` instances. The paths are the following:  
+* Percona Server for MongoDB has two root paths since telemetry is enabled both for the `mongod` and `mongos` instances. The paths are the following:
 
     * `mongod` root path -  `${telemetry root path}/psmdb/`
     * `mongos` root path -  `${telemetry root path}/psmdbs/`
@@ -312,7 +312,7 @@ If you decide not to send usage data to Percona when you install the software, y
 === "Red Hat-derived distribution"
 
     Add the environment variable before the installation process.
-    
+
     ```{.bash data-prompt="$"}
     $ sudo PERCONA_TELEMETRY_DISABLE=1 yum install percona-ppg-server{{pgversion}}
     ```
@@ -320,7 +320,7 @@ If you decide not to send usage data to Percona when you install the software, y
 === "Docker"
 
     Add the environment variable when running a command in a new container.
-    
+
     ```{.bash data-prompt="$"}
     $ docker run -d --name pg --restart always \
       -e PERCONA_TELEMETRY_DISABLE=1 \
@@ -418,7 +418,7 @@ To disable the Metrics File creation, stop and drop the `percona_pg_telemetry` e
     ```sql
     DROP EXTENSION percona_pg_telemetry;
     ```
-  
+
 3. Clear `percona_pg_telemetry` from the `shared_preload_libraries` configuration parameter in the `postgresql.conf` file and the `postgresql.auto.conf` file (if it exists):
 
     ```conf
@@ -427,7 +427,7 @@ To disable the Metrics File creation, stop and drop the `percona_pg_telemetry` e
     #...
     ```
 
-    !!! important  
+    !!! important
 
         If the `shared_preload_libraries parameter` includes other modules, specify them all for the `ALTER SYSTEM SET` command to keep using them.
 
@@ -448,7 +448,7 @@ To disable the Metrics File creation, stop and drop the `percona_pg_telemetry` e
 !!! tip
 
     If you wish to re-enable the Telemetry Subsystem, complete the above steps in the reverse order:
-    
-    1. Add the `percona_pg_telemetry` to the `shared_preload_libraries` in the `postgresql.conf` file, 
-    2. Set `percona_pg_telemetry.enabled` to `1`, and 
+
+    1. Add the `percona_pg_telemetry` to the `shared_preload_libraries` in the `postgresql.conf` file,
+    2. Set `percona_pg_telemetry.enabled` to `1`, and
     3. Restart the PostgreSQL server.

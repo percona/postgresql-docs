@@ -2,7 +2,7 @@
 
 Whether you are a small startup or a big enterprise, downtime of your services may cause severe consequences, such as loss of customers, impact on your reputation, and penalties for not meeting the Service Level Agreements (SLAs). That’s why ensuring a highly-available deployment is crucial.
 
-But what does it mean, high availability (HA)? And how to achieve it? This document answers these questions. 
+But what does it mean, high availability (HA)? And how to achieve it? This document answers these questions.
 
 After reading this document, you will learn the following:
 
@@ -20,24 +20,24 @@ Overall, High availability is about:
 
 1. Reducing the chance of failures
 2. Elimination of single-point-of-failure (SPOF)
-3. Automatic detection of failures 
+3. Automatic detection of failures
 4. Automatic action to reduce the impact
 
-### How to achieve it? 
+### How to achieve it?
 
-A short answer is: add redundancy to your deployment, eliminate a single point of failure (SPOF) and have the mechanism to transfer the services from a failed member to the healthy one. 
+A short answer is: add redundancy to your deployment, eliminate a single point of failure (SPOF) and have the mechanism to transfer the services from a failed member to the healthy one.
 
-For a long answer, let's break it down into steps. 
+For a long answer, let's break it down into steps.
 
 #### Step 1. Replication
 
-First, you should have more than one copy of your data. This means, you need to have several instances of your database where one is the primary instance that accepts reads and writes. Other instances are replicas – they must have an up-to-date copy of the data from the primary and remain in sync with it. They may also accept reads to offload your primary. 
+First, you should have more than one copy of your data. This means, you need to have several instances of your database where one is the primary instance that accepts reads and writes. Other instances are replicas – they must have an up-to-date copy of the data from the primary and remain in sync with it. They may also accept reads to offload your primary.
 
 You must deploy these instances on separate hardware (servers or nodes) and use a separate storage for storing the data. This way you eliminate a single point of failure for your database.
 
-The minimum number of database nodes is two: one primary and one replica. 
+The minimum number of database nodes is two: one primary and one replica.
 
-The recommended deployment is a three-instance cluster consisting of one primary and two replica nodes. The replicas receive the data via the replication mechanism. 
+The recommended deployment is a three-instance cluster consisting of one primary and two replica nodes. The replicas receive the data via the replication mechanism.
 
 ![Primary-replica setup](../_images/diagrams/ha-overview-replication.svg)
 
@@ -58,17 +58,17 @@ There could be an unexpected situation where a primary node is down or not respo
 
 You can do a manual failover when automatic remediation fails, for example, due to:
 
-* a complete network partitioning 
-* high-availability framework not being able to find a good candidate 
+* a complete network partitioning
+* high-availability framework not being able to find a good candidate
 * the insufficient number of nodes remaining for a new primary election.
 
 The high-availability framework allows a human operator / administrator to take control and do a manual failover.
 
 #### Step 3. Connection routing and load balancing
 
-Instead of a single node you now have a cluster. How to enable users to connect to the cluster and ensure they always connect to the correct node, especially when the primary node changes? 
+Instead of a single node you now have a cluster. How to enable users to connect to the cluster and ensure they always connect to the correct node, especially when the primary node changes?
 
-One option is to configure a DNS resolution that resolves the IPs of all cluster nodes. A drawback here is that only the primary node accepts all requests. When your system grows, so does the load and it may lead to overloading the primary node and result in performance degradation. 
+One option is to configure a DNS resolution that resolves the IPs of all cluster nodes. A drawback here is that only the primary node accepts all requests. When your system grows, so does the load and it may lead to overloading the primary node and result in performance degradation.
 
 You can write your application to send read/write requests to the primary and read-only requests to the secondary nodes. This requires significant programming experience.
 
@@ -76,19 +76,19 @@ You can write your application to send read/write requests to the primary and re
 
 Another option is to use a load-balancing proxy. Instead of connecting directly to the IP address of the primary node, which can change during a failover, you use a proxy that acts as a single point of entry for the entire cluster. This proxy provides the IP address visible for user applications. It also knows which node is currently the primary and directs all incoming write requests to it. At the same time, it can distribute read requests among the replicas to evenly spread the load and improve performance.
 
-To eliminate a single point of failure for a load balancer, we recommend to deploy multiple connection routers/proxies for redundancy. Each application server can have its own connection router whose task is to identify the cluster topology and route the traffic to the current primary node. 
+To eliminate a single point of failure for a load balancer, we recommend to deploy multiple connection routers/proxies for redundancy. Each application server can have its own connection router whose task is to identify the cluster topology and route the traffic to the current primary node.
 
 Alternatively you can deploy a redundant load balancer for the whole cluster. The load balancer instances share the public IP address so that it can "float" from one instance to another in the case of a failure. To control the load balancer's state and transfer the IP address to the active instance, you also need the failover solution for load balancers.
 
 The use of a load balancer is optional. If your application implements the logic of connection routing and load-balancing, it is a highly-recommended approach.
 
-#### Step 4. Backups 
+#### Step 4. Backups
 
 Even with replication and failover mechanisms in place, it’s crucial to have regular backups of your data. Backups provide a safety net for catastrophic failures that affect both the primary and replica nodes. While replication ensures data is synchronized across multiple nodes, it does not protect against data corruption, accidental deletions, or malicious attacks that can affect all nodes.
 
 ![Backup tool](../_images/diagrams/ha-overview-backup.svg)
 
-Having regular backups ensures that you can restore your data to a previous state, preserving data integrity and availability even in the worst-case scenarios. Store your backups in separate, secure locations and regularly test them to ensure that you can quickly and accurately restore them when needed. This additional layer of protection is essential to maintaining continuous operation and minimizing data loss. 
+Having regular backups ensures that you can restore your data to a previous state, preserving data integrity and availability even in the worst-case scenarios. Store your backups in separate, secure locations and regularly test them to ensure that you can quickly and accurately restore them when needed. This additional layer of protection is essential to maintaining continuous operation and minimizing data loss.
 
 The backup tool is optional but highly-recommended for data corruption recovery. Additionally, backups protect against human error, when a user can accidentally drop a table or make another mistake.
 
@@ -103,7 +103,7 @@ Optionally, you can add a monitoring tool to observe the health of your deployme
 
 ### What tools to use?
 
-The PostgreSQL ecosystem offers many tools for high availability, but choosing the right ones can be challenging. At Percona, we have carefully selected and tested open-source tools to ensure they work well together and help you achieve high availability. 
+The PostgreSQL ecosystem offers many tools for high availability, but choosing the right ones can be challenging. At Percona, we have carefully selected and tested open-source tools to ensure they work well together and help you achieve high availability.
 
 In our [reference architecture](ha-architecture.md) section we recommend a combination of open-source tools, focusing on a minimalistic three-node PostgreSQL cluster.
 

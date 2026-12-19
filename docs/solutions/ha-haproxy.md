@@ -1,6 +1,6 @@
 # Configure HAProxy
 
-HAproxy is the connection router and acts as a single point of entry to your PostgreSQL cluster for client applications. Additionally, HAProxy provides load-balancing for read-only connections. 
+HAproxy is the connection router and acts as a single point of entry to your PostgreSQL cluster for client applications. Additionally, HAProxy provides load-balancing for read-only connections.
 
 A client application connects to HAProxy and sends its read/write requests there. You can provide different ports in the HAProxy configuration file so that the client application can explicitly choose between read-write (primary) connection or read-only (replica) connection using the right port number to connect. In this deployment, writes are routed to port 5000 and reads  - to port 5001.
 
@@ -10,7 +10,7 @@ When you deploy HAProxy outside the application layer, you must deploy multiple 
 
 For this document we focus on deployment on premises and we use `keepalived`. It monitors HAProxy state and manages the virtual IP for HAProxy.
 
-If you use a cloud infrastructure, it may be easier to use the load balancer provided by the cloud provider to achieve high-availability with HAProxy. 
+If you use a cloud infrastructure, it may be easier to use the load balancer provided by the cloud provider to achieve high-availability with HAProxy.
 
 ## HAProxy setup
 
@@ -35,7 +35,7 @@ If you use a cloud infrastructure, it may be easier to use the load balancer pro
         timeout server 30m         # Maximum time to wait for server response
         timeout check 5s           # Maximum time to wait for health check response
 
-    listen stats                # Statistics monitoring 
+    listen stats                # Statistics monitoring
         mode http              # The protocol for web-based stats UI
         bind *:7000            # Port to listen to on all network interfaces
         stats enable           # Statistics reporting interface
@@ -44,36 +44,36 @@ If you use a cloud infrastructure, it may be easier to use the load balancer pro
 
     listen primary
         bind *:5000                        # Port for write connections
-        option httpchk /primary 
-        http-check expect status 200  
+        option httpchk /primary
+        http-check expect status 200
         default-server inter 3s fall 3 rise 2 on-marked-down shutdown-sessions  # Server health check parameters
-        server node1 node1:5432 maxconn 100 check port 8008 
-        server node2 node2:5432 maxconn 100 check port 8008  
-        server node3 node3:5432 maxconn 100 check port 8008 
+        server node1 node1:5432 maxconn 100 check port 8008
+        server node2 node2:5432 maxconn 100 check port 8008
+        server node3 node3:5432 maxconn 100 check port 8008
 
     listen standbys
         balance roundrobin     # Round-robin load balancing for read connections
         bind *:5001            # Port for read connections
-        option httpchk /replica 
-        http-check expect status 200  
+        option httpchk /replica
+        http-check expect status 200
         default-server inter 3s fall 3 rise 2 on-marked-down shutdown-sessions  # Server health check parameters
-        server node1 node1:5432 maxconn 100 check port 8008  
-        server node2 node2:5432 maxconn 100 check port 8008  
-        server node3 node3:5432 maxconn 100 check port 8008  
+        server node1 node1:5432 maxconn 100 check port 8008
+        server node2 node2:5432 maxconn 100 check port 8008
+        server node3 node3:5432 maxconn 100 check port 8008
     ```
 
-    HAProxy will use the REST APIs hosted by Patroni to check the health status of each PostgreSQL node and route the requests appropriately. 
+    HAProxy will use the REST APIs hosted by Patroni to check the health status of each PostgreSQL node and route the requests appropriately.
 
     To monitor HAProxy stats, create the user who has the access to it. Read more about statistics dashboard in [HAProxy documentation :octicons-link-external-16:](https://www.haproxy.com/documentation/haproxy-configuration-tutorials/alerts-and-monitoring/statistics/)
 
 3. Restart HAProxy:
-    
+
     ```{.bash data-prompt="$"}
     $ sudo systemctl restart haproxy
     ```
 
 4. Check the HAProxy logs to see if there are any errors:
-   
+
     ```{.bash data-prompt="$"}
     $ sudo journalctl -u haproxy.service -n 100 -f
     ```
@@ -152,7 +152,7 @@ In this setup we define the basic health check for HAProxy. You may want to use 
                 auth_pass myS3cr3tpass     # Same password as primary
             }
             virtual_ipaddress {
-                203.0.113.1/24 
+                203.0.113.1/24
             }
             track_script {
                 chk_haproxy
@@ -182,7 +182,7 @@ In this setup we define the basic health check for HAProxy. You may want to use 
                 auth_pass myS3cr3tpass     # Same password as primary
             }
             virtual_ipaddress {
-                203.0.113.1/24 
+                203.0.113.1/24
             }
             track_script {
                 chk_haproxy
@@ -191,13 +191,13 @@ In this setup we define the basic health check for HAProxy. You may want to use 
         ```
 
 3. Start `keepalived`:
- 
+
     ```{.bash data-prompt="$"}
     $ sudo systemctl start keepalived
     ```
 
 4. Check the `keepalived` status:
- 
+
     ```{.bash data-prompt="$"}
     $ sudo systemctl status keepalived
     ```

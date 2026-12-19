@@ -15,7 +15,7 @@ Depending on your business requirements, you may migrate to Percona Distribution
     Run **all** commands as root or via **sudo**:
     {.power-number}
 
-     1. Stop the `postgresql` server   
+     1. Stop the `postgresql` server
 
          ```{.bash data-prompt="$"}
          $ sudo systemctl stop postgresql.service
@@ -36,11 +36,11 @@ Depending on your business requirements, you may migrate to Percona Distribution
 
       5. [Install Percona Distribution for PostgreSQL packages](apt.md)
       6. (Optional) Restore the data from the backup.
-      7. Start the `postgresql` service. The installation process starts and initializes the default cluster automatically. You can check its status with: 
+      7. Start the `postgresql` service. The installation process starts and initializes the default cluster automatically. You can check its status with:
 
           ```{.bash data-prompt="$"}
           $ sudo systemctl status postgresql
-          ```         
+          ```
 
          If `postresql` service is not started, start it manually:
 
@@ -50,12 +50,12 @@ Depending on your business requirements, you may migrate to Percona Distribution
 
 === ":material-redhat: On RHEL and derivatives"
 
-       > To ensure that your data is safe during the migration, we recommend to make a backup of your data and all configuration files (such as `pg_hba.conf`, `postgresql.conf`, `postgresql.auto.conf`) using the tool of your choice. The backup process is out of scope of this document. You can use `pg_dumpall` or other tools of your choice. 
+       > To ensure that your data is safe during the migration, we recommend to make a backup of your data and all configuration files (such as `pg_hba.conf`, `postgresql.conf`, `postgresql.auto.conf`) using the tool of your choice. The backup process is out of scope of this document. You can use `pg_dumpall` or other tools of your choice.
 
      Run **all** commands as root or via **sudo**:
     {.power-number}
-    
-    1. Stop the `postgresql` server   
+
+    1. Stop the `postgresql` server
 
           ```{.bash data-prompt="$"}
           $ sudo systemctl stop postgresql-{{pgversion}}

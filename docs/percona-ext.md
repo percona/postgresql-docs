@@ -3,7 +3,7 @@
 <div data-grid markdown>
 <div data-banner markdown>
 
-### :octicons-graph-16: pg_stat_monitor 
+### :octicons-graph-16: pg_stat_monitor
 
 A query performance monitoring tool for PostgreSQL that brings more insight and details around query performance, planning statistics and metadata. It improves observability, enabling users to debug and tune query performance with precision.
 

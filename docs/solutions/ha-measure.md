@@ -11,15 +11,15 @@ The level of high availability depends on the following:
 
 When you evaluate high-availability, consider these two aspects:
 
-* Expected level of availability. 
+* Expected level of availability.
 * Actual availability level of your infrastructure.
 
 ### Expected level of availability
 
 It is measured by establishing a measurement time frame and dividing it by the time that it was available. This ratio will rarely be one, which is equal to 100% availability. At Percona, we don't consider a solution to be highly available if it is not at least 99% or two nines available.
-    
+
 The following table shows the amount of downtime for each level of availability from two to five nines.
-    
+
 | Availability %           | Downtime per year | Downtime per month | Downtime per week | Downtime per day  |
 |--------------------------|-------------------|--------------------|-------------------|-------------------|
 | 99% (“two nines”)        | 3.65 days         | 7.31 hours         | 1.68 hours        | 14.40 minutes     |
@@ -36,7 +36,7 @@ Measuring the real level of high availability (HA) in your system is key to maki
 
 MTBF gives you a picture of how reliable your infrastructure really is. In well-designed high-availability environment, the incidents should be rare, typically occurring no more than once every 2 to 4 years. This assumes a robust infrastructure, as not all systems equally suit for handling database load.
 
-Recovery speed matters too. For example, a typical Patroni-based cluster can fail over to a new primary node within 30 to 50 seconds. However, note that database availability metrics typically don't consider the application's ability to detect the failover and reconnect. Some applications recover seamlessly, while others may require a restart. 
+Recovery speed matters too. For example, a typical Patroni-based cluster can fail over to a new primary node within 30 to 50 seconds. However, note that database availability metrics typically don't consider the application's ability to detect the failover and reconnect. Some applications recover seamlessly, while others may require a restart.
 
 ## Next steps
 

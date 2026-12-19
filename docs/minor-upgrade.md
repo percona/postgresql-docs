@@ -80,7 +80,7 @@ Run **all** commands as root or via **sudo**:
     ```
 
     To resolve this, remove the `percona-postgresql-common-dev` package and reinstall it with the new intended upgraded PPG/PSP server.
-    
+
     On RHEL 10, some earlier releases may have installed the distribution's PostgreSQL 18 packages, causing the following error:
 
     ```

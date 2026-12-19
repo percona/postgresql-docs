@@ -53,7 +53,7 @@ Save time and storage space with the ability to back up only the changes since t
 
 Note that you still require a full backup to derive the increments from and to be used during recovery.
 
-This feature is especially beneficial for organizations with large data sets where a full backup is a time-consuming and resource-intensive operation.  
+This feature is especially beneficial for organizations with large data sets where a full backup is a time-consuming and resource-intensive operation.
 
 #### Performance improvements
 

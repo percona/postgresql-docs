@@ -27,7 +27,7 @@ This page describes how TDE interacts with each component included in the Percon
 
 ## etcd
 
-`etcd` is a distributed key-value store used by Patroni to maintain cluster state.  
+`etcd` is a distributed key-value store used by Patroni to maintain cluster state.
 It does not store PostgreSQL data or WAL files.
 
 - TDE does not impact etcd functionality.
@@ -35,7 +35,7 @@ It does not store PostgreSQL data or WAL files.
 
 ## HAProxy
 
-`HAProxy` provides load balancing and connection routing.  
+`HAProxy` provides load balancing and connection routing.
 Since it operates over TCP connections, not on data files:
 
 - TDE does not affect its behavior.
@@ -43,10 +43,10 @@ Since it operates over TCP connections, not on data files:
 
 ## Patroni
 
-`Patroni` manages PostgreSQL high availability and replication.  
+`Patroni` manages PostgreSQL high availability and replication.
 It is not directly impacted by TDE, but the following considerations apply:
 
-- Each cluster node must share the same TDE key provider and key ID.  
+- Each cluster node must share the same TDE key provider and key ID.
 - A key mismatch will prevent replicas from starting or replaying WAL.
 
 ## pgAudit
@@ -58,14 +58,14 @@ It is not directly impacted by TDE, but the following considerations apply:
 
 ## pgAudit set_user
 
-`pgAudit set_user` provides controlled user switching.  
+`pgAudit set_user` provides controlled user switching.
 It operates at the session level and is **not affected** by encryption of data files.
 
 - No TDE-specific configuration is required.
 
 ## pgBackRest
 
-`pgBackRest` performs physical backups and restores of PostgreSQL clusters.  
+`pgBackRest` performs physical backups and restores of PostgreSQL clusters.
 It fully supports encrypted databases.
 
 - Backups include encrypted data and WAL segments.
@@ -86,7 +86,7 @@ It fully supports encrypted databases.
 
 ## pgBouncer
 
-`pgBouncer` handles connection pooling at the network layer.  
+`pgBouncer` handles connection pooling at the network layer.
 It has no interaction with encrypted data or WAL files.
 
 - TDE does not affect pgBouncer.
@@ -147,7 +147,7 @@ With TDE enabled:
 
 ## PostgreSQL Commons and Contrib Modules
 
-Common and contrib modules (such as `pg_stat_statements`, `pg_trgm`, and `hstore`)  
+Common and contrib modules (such as `pg_stat_statements`, `pg_trgm`, and `hstore`)
 operate at the SQL and memory level.
 
 - TDE does not change their functionality.
