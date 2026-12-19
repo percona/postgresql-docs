@@ -4,23 +4,23 @@ Some components require additional configuration before using them with Percona 
 
 ## Patroni
 
-Patroni is the high availability solution for PostgreSQL. The [High Availability in PostgreSQL with Patroni](solutions/high-availability.md) chapter provides details about the solution overview and architecture deployment. 
+Patroni is the high availability solution for PostgreSQL. The [High Availability in PostgreSQL with Patroni](solutions/high-availability.md) chapter provides details about the solution overview and architecture deployment.
 
 While setting up a high availability PostgreSQL cluster with Patroni, you will need the following components:
 
-- Patroni installed on every ``postresql`` node. 
+- Patroni installed on every ``postresql`` node.
 
-- Distributed Configuration Store (DCS). Patroni supports such DCSs as etcd, zookeeper, Kubernetes though [etcd](https://etcd.io/) is the most popular one. It is available within Percona Distribution for PostgreSQL for all supported operating systems. 
-  
+- Distributed Configuration Store (DCS). Patroni supports such DCSs as etcd, zookeeper, Kubernetes though [etcd](https://etcd.io/) is the most popular one. It is available within Percona Distribution for PostgreSQL for all supported operating systems.
+
 - [HAProxy :octicons-link-external-16:](http://www.haproxy.org/).
 
 If you install the software fom packages, all required dependencies and service unit files are included. If you [install the software from the tarballs](tarball.md), you must first enable `etcd`. See the steps in the [etcd](#etcd) section in this document.
 
-See the configuration guidelines for [Patroni](solutions/ha-patroni.md) and [etcd](solutions/ha-etcd-config.md). 
+See the configuration guidelines for [Patroni](solutions/ha-patroni.md) and [etcd](solutions/ha-etcd-config.md).
 
 ## etcd
 
-If you [installed etcd from binary tarballs](tarball.md), you need to create the `etcd.service` file. This file allows `systemd` to start, stop, restart, and manage the `etcd` service. This includes handling dependencies, monitoring the service, and ensuring it runs as expected. 
+If you [installed etcd from binary tarballs](tarball.md), you need to create the `etcd.service` file. This file allows `systemd` to start, stop, restart, and manage the `etcd` service. This includes handling dependencies, monitoring the service, and ensuring it runs as expected.
 
 ```ini title="/etc/systemd/system/etcd.service"
 [Unit]
@@ -38,7 +38,7 @@ User=etcd
 WantedBy=multi-user.target
 ```
 
-  
+
 
 ## pgBadger
 
@@ -70,9 +70,9 @@ Start / restart the server to apply the configuration.
 
 To configure `pgaudit`, you must have the privileges of a superuser. You can specify the settings in one of these ways:
 
-*  globally (in postgresql.conf or using ALTER SYSTEM ... SET), 
-* at the database level (using ALTER DATABASE ... SET), 
-* at the role level (using ALTER ROLE ... SET). Note that settings are not inherited through normal role inheritance and SET ROLE will not alter a user's pgAudit settings. This is a limitation of the roles system and not inherent to pgAudit. 
+*  globally (in postgresql.conf or using ALTER SYSTEM ... SET),
+* at the database level (using ALTER DATABASE ... SET),
+* at the role level (using ALTER ROLE ... SET). Note that settings are not inherited through normal role inheritance and SET ROLE will not alter a user's pgAudit settings. This is a limitation of the roles system and not inherent to pgAudit.
 
 Refer to the [pgaudit documentation](https://github.com/pgaudit/pgaudit/blob/master/README.md#settings) for details about available settings.
 
@@ -146,6 +146,6 @@ To get started, enable the extension for the database where you want to use it:
 CREATE EXTENSION vector;
 ```
 
-## Next steps 
+## Next steps
 
 [Connect to PostgreSQL :material-arrow-right:](connect.md){.md-button}

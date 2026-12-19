@@ -13,9 +13,9 @@ Run the following commands as root or with `sudo` privileges on `node1`, `node2`
         ```{.bash data-prompt="$"}
         $ sudo apt install percona-postgresql-{{pgversion}}
         ```
-    
-    3. Install some Python and auxiliary packages to help with Patroni 
-    
+
+    3. Install some Python and auxiliary packages to help with Patroni
+
         ```{.bash data-prompt="$"}
         $ sudo apt install python3-pip python3-dev binutils
         ```
@@ -25,14 +25,14 @@ Run the following commands as root or with `sudo` privileges on `node1`, `node2`
         ```{.bash data-prompt="$"}
         $ sudo apt install percona-patroni
         ```
-    
+
     5. Stop and disable all installed services:
-    
+
         ```{.bash data-prompt="$"}
         $ sudo systemctl stop {patroni,postgresql}
         $ sudo systemctl disable {patroni,postgresql}
         ```
-    
+
     6. Even though Patroni can use an existing Postgres installation, our recommendation for a **new cluster that has no data** is to remove the data directory. This forces Patroni to initialize a new Postgres cluster instance.
 
         ```{.bash data-prompt="$"}
@@ -47,29 +47,29 @@ Run the following commands as root or with `sudo` privileges on `node1`, `node2`
         ```{.bash data-prompt="$"}
         $ sudo yum install percona-postgresql{{pgversion}}-server
         ```
-    
+
     2. Check the [platform specific notes for Patroni](../yum.md#for-percona-distribution-for-postgresql-packages)
-    
+
     3. Install some Python and auxiliary packages to help with Patroni and etcd
-    
+
         ```{.bash data-prompt="$"}
         $ sudo yum install python3-pip python3-devel binutils
         ```
-    
+
     4. Install Patroni
 
         ```{.bash data-prompt="$"}
-        $ sudo yum install percona-patroni 
+        $ sudo yum install percona-patroni
         ```
 
     3. Stop and disable all installed services:
-    
+
         ```{.bash data-prompt="$"}
         $ sudo systemctl stop {patroni,postgresql-{{pgversion}}}
         $ sudo systemctl disable {patroni,postgresql-{{pgversion}}}
         ```
-    
-    !!! important    
+
+    !!! important
 
         **Don't** initialize the cluster and start the `postgresql` service. The cluster initialization and setup are handled by Patroni during the bootsrapping stage.
 
@@ -131,7 +131,7 @@ Environment variables simplify the config file creation:
 
     ```bash
     NAMESPACE="percona_lab"
-    SCOPE="cluster_1"       
+    SCOPE="cluster_1"
     ```
 
 ### Create the directories required by Patroni
@@ -197,7 +197,7 @@ bootstrap:
       - encoding: UTF8
       - data-checksums
 
-    
+
 postgresql:
     cluster_name: cluster_1
     listen: 0.0.0.0:5432
@@ -234,7 +234,7 @@ tags:
 
 ??? admonition "Patroni configuration file"
 
-    Let’s take a moment to understand the contents of the `patroni.yml` file. 
+    Let’s take a moment to understand the contents of the `patroni.yml` file.
 
     The first section provides the details of the node and its connection ports. After that, we have the `etcd` service and its port details.
 
@@ -251,28 +251,28 @@ tags:
     ```ini title="/etc/systemd/system/percona-patroni.service"
     [Unit]
     Description=Runners to orchestrate a high-availability PostgreSQL
-    After=syslog.target network.target 
+    After=syslog.target network.target
 
     [Service]
-    Type=simple 
+    Type=simple
 
     User=postgres
-    Group=postgres 
+    Group=postgres
 
     # Start the patroni process
-    ExecStart=/bin/patroni /etc/patroni/patroni.yml 
+    ExecStart=/bin/patroni /etc/patroni/patroni.yml
 
     # Send HUP to reload from patroni.yml
-    ExecReload=/bin/kill -s HUP $MAINPID 
+    ExecReload=/bin/kill -s HUP $MAINPID
 
     # only kill the patroni process, not its children, so it will gracefully stop postgres
-    KillMode=process 
+    KillMode=process
 
     # Give a reasonable amount of time for the server to start up/shut down
-    TimeoutSec=30 
+    TimeoutSec=30
 
     # Do not restart the service if it crashes, we want to manually inspect database on failure
-    Restart=no 
+    Restart=no
 
     [Install]
     WantedBy=multi-user.target

@@ -12,20 +12,20 @@ For more information about using Docker, see the [Docker Docs :octicons-link-ext
 
 ???+ admonition "Docker image contents"
 
-    The Docker image of Percona Distribution for PostgreSQL includes the following components:    
+    The Docker image of Percona Distribution for PostgreSQL includes the following components:
 
     | Component name                | Description                          |
-    |-------------------------------|--------------------------------------|  
+    |-------------------------------|--------------------------------------|
     | `percona-postgresql{{pgversion}}`| A metapackage that installs the latest version of PostgreSQL|
      | `percona-postgresql{{pgversion}}-server` | The PostgreSQL server package. |
     | `percona-postgresql-common` | PostgreSQL database-cluster manager. It provides a structure under which multiple versions of PostgreSQL may be installed and/or multiple clusters maintained at one time.|
     | `percona-postgresql-client-common`| The manager for multiple PostgreSQL client versions.|
-    | `percona-postgresql{{pgversion}}-contrib` | A collection of additional PostgreSQLcontrib extensions | 
+    | `percona-postgresql{{pgversion}}-contrib` | A collection of additional PostgreSQLcontrib extensions |
     | `percona-postgresql{{pgversion}}-libs`| Libraries for use with PostgreSQL.|
-    | `percona-pg-stat-monitor{{pgversion}}` | A Query Performance Monitoring tool for PostgreSQL. | 
-    | `percona-pgaudit{{pgversion}}` | Provides detailed session or object audit logging via the standard PostgreSQL logging facility. | 
+    | `percona-pg-stat-monitor{{pgversion}}` | A Query Performance Monitoring tool for PostgreSQL. |
+    | `percona-pgaudit{{pgversion}}` | Provides detailed session or object audit logging via the standard PostgreSQL logging facility. |
     | `percona-pgaudit{{pgversion}}_set_user`| An additional layer of logging and control when unprivileged users must escalate themselves to superuser or object owner roles in order to perform needed maintenance tasks.|
-    | `percona-pg_repack{{pgversion}}`| rebuilds PostgreSQL database objects.| 
+    | `percona-pg_repack{{pgversion}}`| rebuilds PostgreSQL database objects.|
     | `percona-wal2json{{pgversion}}` | a PostgreSQL logical decoding JSON output plugin.|
 
 ## Start the container {.power-number}
@@ -34,26 +34,26 @@ For more information about using Docker, see the [Docker Docs :octicons-link-ext
 
     ```{.bash data-prompt="$"}
     $ docker run --name container-name -e POSTGRES_PASSWORD=secret -d percona/percona-distribution-postgresql:{{dockertag}}
-    ```    
+    ```
 
-    Where:    
+    Where:
 
     * `container-name` is the name you assign to your container
-    * `POSTGRES_PASSWORD` is the superuser password 
-    * `{{dockertag}}` is the tag specifying the version you need. Docker identifies the architecture (x86_64 or ARM64) and pulls the respective image. See the [full list of tags :octicons-link-external-16:](https://hub.docker.com/r/percona/percona-distribution-postgresql/tags/).     
-    
+    * `POSTGRES_PASSWORD` is the superuser password
+    * `{{dockertag}}` is the tag specifying the version you need. Docker identifies the architecture (x86_64 or ARM64) and pulls the respective image. See the [full list of tags :octicons-link-external-16:](https://hub.docker.com/r/percona/percona-distribution-postgresql/tags/).
 
-    !!! tip     
 
-        You can secure the password by exporting it to the environment file and using that to start the container.    
+    !!! tip
 
-        1. Export the password to the environment file:    
+        You can secure the password by exporting it to the environment file and using that to start the container.
+
+        1. Export the password to the environment file:
 
             ```{.bash data-prompt="$"}
             $ echo "POSTGRES_PASSWORD=secret" > .my-pg.env
-            ```     
+            ```
 
-        2. Start the container:       
+        2. Start the container:
 
             ```{.bash data-prompt="$"}
             $ docker run --name container-name --env-file ./.my-pg.env -d percona/percona-distribution-postgresql:{{dockertag}}
@@ -69,7 +69,7 @@ For more information about using Docker, see the [Docker Docs :octicons-link-ext
 
         `pg-data` is a volume name of your choice. `/data/db` is the data directory, as provided by this Docker image. To reuse the data, start the new container with the same `-v` option: `-v pg-data:/data/db`.
 
-2. Connect to the container's interactive terminal: 
+2. Connect to the container's interactive terminal:
 
     ```{.bash data-prompt="$"}
     $ docker exec -it container-name bash
@@ -83,13 +83,13 @@ For more information about using Docker, see the [Docker Docs :octicons-link-ext
 This image exposes the standard PostgreSQL port (`5432`), so container linking makes the instance available to other containers. Start other containers like this in order to link it to the Percona Distribution for PostgreSQL container:
 
 ```{.bash data-prompt="$"}
-$ docker run --name app-container-name --network container:container-name -d app-that-uses-postgresql 
+$ docker run --name app-container-name --network container:container-name -d app-that-uses-postgresql
 ```
 
 where:
 
-* `app-container-name` is the name of the container where your application is running, 
-* `container name` is the name of your Percona Distribution for PostgreSQL container, and 
+* `app-container-name` is the name of the container where your application is running,
+* `container name` is the name of your Percona Distribution for PostgreSQL container, and
 * `app-that-uses-postgresql` is the name of your PostgreSQL client.
 
 !!! tip
@@ -118,13 +118,13 @@ Where:
 
 * `db-container-name` is the name of your database container
 * `container-name` is the name of your container that you will use to connect to the database container using the `psql` command line client
-* `{{dockertag}}` is the tag specifying the version you need. Docker identifies the architecture (x86_64 or ARM64) and pulls the respective image. 
-* `address` is the network address where your database container is running. Use 127.0.0.1, if the database container is running on the local machine/host.   
+* `{{dockertag}}` is the tag specifying the version you need. Docker identifies the architecture (x86_64 or ARM64) and pulls the respective image.
+* `address` is the network address where your database container is running. Use 127.0.0.1, if the database container is running on the local machine/host.
 ## Enable `pg_stat_monitor`
 
 To enable the `pg_stat_monitor` extension after launching the container, do the following:
 
-* connect to the server, 
+* connect to the server,
 * select the desired database and enable the `pg_stat_monitor` view for that database:
 
    ```sql
@@ -137,7 +137,7 @@ To enable the `pg_stat_monitor` extension after launching the container, do the 
    \d pg_stat_monitor;
    ```
 
-??? example "Output"   
+??? example "Output"
 
     ```
                              View "public.pg_stat_monitor"

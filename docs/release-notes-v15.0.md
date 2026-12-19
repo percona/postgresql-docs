@@ -4,12 +4,12 @@
 |:------------------|:-----------------------|
 | **Installation**: | [Installing Percona Distribution for PostgreSQL](installing.md) |
 | **Upgrade**       | [Upgrading Percona Distribution for PostgreSQL from 14 to 15](major-upgrade.md)
- 
+
 
 
 We are pleased to announce the launch of Percona Distribution for PostgreSQL 15.0 - a solution with the collection of tools from PostgreSQL community that are tested to work together and serve to assist you in deploying and managing PostgreSQL. The aim of Percona Distribution for PostgreSQL is to address the operational issues like High-Availability, Disaster Recovery, Security, Performance and Scalability and others that enterprises are facing.
 
-This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 15](https://www.postgresql.org/docs/15/release-15.html). 
+This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 15](https://www.postgresql.org/docs/15/release-15.html).
 
 ## Release Highlights
 
@@ -20,14 +20,14 @@ Percona Distribution for PostgreSQL 15 features a lot of new functionalities and
 * Enhanced logical replication management:
 
     - Row filtering and column lists for publishers lets users choose to replicate a subset of data from a table
-    - The ability to skip replaying a conflicting transaction and to automatically disable a subscription if an error is detected simplifies the conflict management. 
+    - The ability to skip replaying a conflicting transaction and to automatically disable a subscription if an error is detected simplifies the conflict management.
     - The ability to use two-phase commit (2PC) with logical replication.
 
 * A new logging format [`jsonlog`](https://www.postgresql.org/docs/15/runtime-config-logging.html#RUNTIME-CONFIG-LOGGING-JSONLOG) outputs log data using a defined JSON structure, which allows PostgreSQL logs to be processed in structured logging systems
-* Now DBAs can manage the PostgreSQL configuration by granting users permission to alter server-level configuration parameters. Users can also browse the configuration from `psql` using the  `\dconfig` command. 
+* Now DBAs can manage the PostgreSQL configuration by granting users permission to alter server-level configuration parameters. Users can also browse the configuration from `psql` using the  `\dconfig` command.
 - [Server-level statistics](https://www.postgresql.org/docs/15/monitoring-stats.html) are now collected in shared memory, eliminating both the statistics collector process and periodically writing this data to disk
 - A new built-in extension, [`pg_walinspect`](https://www.postgresql.org/docs/15/pgwalinspect.html), lets users inspect the contents of write-ahead log files directly from a SQL interface.
-* Performance optimizations: 
+* Performance optimizations:
 
     - Improved performance of window functions such as `rank()`, `row_number()` and `count()`. Read more about performance and benchmarking results in [Introducing Performance Improvement of Window Functions in PostgreSQL 15](https://www.percona.com/blog/introducing-performance-improvement-of-window-functions-in-postgresql-15/).
     - [Parallel execution](https://www.postgresql.org/docs/15/parallel-query.html) of queries using the [`SELECT DISTINCT`](https://www.postgresql.org/docs/15/queries-select-lists.html#QUERIES-DISTINCT) command.
@@ -38,7 +38,7 @@ Percona Distribution for PostgreSQL 15 features a lot of new functionalities and
 !!! admonition "See also"
 
     * [PostgreSQL 15 release notes](https://www.postgresql.org/docs/15/release-15.html)
-    * Percona Blog: 
+    * Percona Blog:
 
         * [A Quick Peek at the PostgreSQL 15 Beta 1](https://www.percona.com/blog/a-quick-peek-at-the-postgresql-15-beta-1/)
         * [PostgreSQL 15 – New Features to Be Excited About](https://www.percona.com/blog/postgresql-15-new-features-to-be-excited-about/)
@@ -73,7 +73,7 @@ Percona Distribution for PostgreSQL also includes the following packages:
 |                     | `python3-python-etcd`| 0.4.3   | A Python client for etcd     |
 
 
-                                                      
+
 Percona Distribution for PostgreSQL is also shipped with the [libpq](https://www.postgresql.org/docs/15/libpq.html) library. It contains "a set of
 library functions that allow client programs to pass queries to the PostgreSQL
-backend server and to receive the results of these queries." 
+backend server and to receive the results of these queries."

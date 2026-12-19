@@ -4,13 +4,13 @@
 
 Percona Distribution for PostgreSQL is a solution with the collection of tools from PostgreSQL community that are tested to work together and serve to assist you in deploying and managing PostgreSQL. The aim of Percona Distribution for PostgreSQL is to address the operational issues like High-Availability, Disaster Recovery, Security, Observability, Spatial data handling, Performance and Scalability, and others that enterprises are facing.
 
-This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 15.7](https://www.postgresql.org/docs/current/release-15-7.html). 
+This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 15.7](https://www.postgresql.org/docs/current/release-15-7.html).
 
 ## Release Highlights
 
 * Percona Distribution for PostgreSQL now includes the etcd distributed configuration store version 3.5.x for all supported operating systems. This enhancement simplifies deploying high-availability solutions because you can install all necessary components from a single source, ensuring their seamless compatibility.
 * Percona Distribution for PostgreSQL is now available on Ubuntu 24.04 LTS Noble Numbat.
-* Percona Distribution for PostgreSQL on Red Hat Enterprise Linux 8 and compatible derivatives is now fully compatible with upstream `llvm` packages and includes the latest version 16.0.6 of them. 
+* Percona Distribution for PostgreSQL on Red Hat Enterprise Linux 8 and compatible derivatives is now fully compatible with upstream `llvm` packages and includes the latest version 16.0.6 of them.
 
     To ensure a smooth upgrade process, the recommended approach is to  **upgrade to the latest minor version within your current major version before going to the next major version**. For example, if you're currently on 14.11, upgrade to 14.12 first, then you can upgrade to 15.7. This two-step approach avoids any potential conflicts caused by differing `llvm` versions on Red Hat Enterprise Linux 8 and compatible derivatives.
 
@@ -40,9 +40,9 @@ The following is the list of extensions available in Percona Distribution for Po
 Percona Distribution for PostgreSQL Red Hat Enterprise Linux 8 and compatible derivatives also includes the following packages:
 
 * `llvm` 16.0.6 packages. This fixes compatibility issues with LLVM from upstream.
-* supplemental `python3-etcd` packages, which can be used for setting up Patroni clusters. 
+* supplemental `python3-etcd` packages, which can be used for setting up Patroni clusters.
 
-                                                      
+
 Percona Distribution for PostgreSQL is also shipped with the [libpq](https://www.postgresql.org/docs/15/libpq.html) library. It contains "a set of
 library functions that allow client programs to pass queries to the PostgreSQL
-backend server and to receive the results of these queries." 
+backend server and to receive the results of these queries."

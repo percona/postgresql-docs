@@ -19,7 +19,7 @@ To install Percona Distribution for PostgreSQL, do the following:
 
 === "RHEL8/Oracle Linux 8/Rocky Linux 8"
 
-    Disable the ``postgresql`` module:    
+    Disable the ``postgresql`` module:
 
     ```{.bash data-prompt="$"}
     $ sudo dnf module disable postgresql
@@ -32,7 +32,7 @@ You may need to install the `percona-postgresql{{pgversion}}-devel` package when
 === "RHEL8"
 
     ```{.bash data-prompt="$"}
-    $ sudo yum --enablerepo=codeready-builder-for-rhel-8-rhui-rpms 
+    $ sudo yum --enablerepo=codeready-builder-for-rhel-8-rhui-rpms
     $ sudo dnf install perl-IPC-Run -y
     ```
 
@@ -46,7 +46,7 @@ You may need to install the `percona-postgresql{{pgversion}}-devel` package when
 === "Oracle Linux 8"
 
     ```{.bash data-prompt="$"}
-    $ sudo dnf config-manager --set-enabled ol8_codeready_builder 
+    $ sudo dnf config-manager --set-enabled ol8_codeready_builder
     $ sudo dnf install perl-IPC-Run -y
     ```
 
@@ -75,7 +75,7 @@ You may need to install the `percona-postgresql{{pgversion}}-devel` package when
 === "Oracle Linux 9"
 
     ```{.bash data-prompt="$"}
-    $ sudo dnf config-manager --set-enabled ol9_codeready_builder 
+    $ sudo dnf config-manager --set-enabled ol9_codeready_builder
     $ sudo dnf install perl-IPC-Run -y
     ```
 
@@ -104,7 +104,7 @@ You may need to install the `percona-postgresql{{pgversion}}-devel` package when
 === "Oracle Linux 10"
 
     ```{.bash data-prompt="$"}
-    $ sudo dnf config-manager --set-enabled ol10_codeready_builder 
+    $ sudo dnf config-manager --set-enabled ol10_codeready_builder
     $ sudo dnf install perl-IPC-Run -y
     ```
 
@@ -144,7 +144,7 @@ The following are commands for Red Hat Enterprise Linux 9 and derivatives. For R
 
 For Red Hat Enterprise Linux 8 and derivatives, replace the operating system version in the following commands accordingly.
 
-=== "RHEL 8"  
+=== "RHEL 8"
 
     Run the following commands:
     {.power-number}
@@ -155,25 +155,25 @@ For Red Hat Enterprise Linux 8 and derivatives, replace the operating system ver
         $ sudo dnf install dnf-plugins-core
         ```
 
-    2. Install the EPEL repository 
+    2. Install the EPEL repository
 
         ```{.bash data-prompt="$"}
         $ sudo dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
         ```
-    
+
     3. Enable the CodeReady Builder repository to resolve dependency conflicts
 
         ```{.bash data-prompt="$"}
         $ sudo dnf config-manager --set-enabled codeready-builder-for-rhel-8-rhui-rpms
         ```
-    
+
     4. Disable the default PostgreSQL module
 
         ```{.bash data-prompt="$"}
         $ sudo dnf module disable postgresql
         ```
 
-=== "RHEL 9"  
+=== "RHEL 9"
 
     Run the following commands:
     {.power-number}
@@ -184,12 +184,12 @@ For Red Hat Enterprise Linux 8 and derivatives, replace the operating system ver
         $ sudo dnf install dnf-plugins-core
         ```
 
-    2. Install the EPEL repository 
+    2. Install the EPEL repository
 
         ```{.bash data-prompt="$"}
         $ sudo dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
         ```
-    
+
     3. Enable the CodeReady Builder repository to resolve dependency conflicts
 
         ```{.bash data-prompt="$"}
@@ -212,7 +212,7 @@ For Red Hat Enterprise Linux 8 and derivatives, replace the operating system ver
         ```{.bash data-prompt="$"}
         $ sudo dnf install dnf-plugins-core
         ```
-    
+
     3. Enable the CodeReady Builder repository to resolve dependency conflicts
 
         ```{.bash data-prompt="$"}
@@ -293,7 +293,7 @@ For Red Hat Enterprise Linux 8 and derivatives, replace the operating system ver
         ```{.bash data-prompt="$"}
         $ sudo dnf install dnf-plugins-core
         ```
-    
+
     3. Enable the CodeReady Builder repository to resolve dependency conflicts
 
         ```{.bash data-prompt="$"}
@@ -305,7 +305,7 @@ For Red Hat Enterprise Linux 8 and derivatives, replace the operating system ver
     Run the following commands:
     {.power-number}
 
-    1. Configure the Oracle-Linux repository. Create the `/etc/yum.repos.d/oracle-linux-ol9.repo` file to install the required dependencies: 
+    1. Configure the Oracle-Linux repository. Create the `/etc/yum.repos.d/oracle-linux-ol9.repo` file to install the required dependencies:
 
         ```init title="/etc/yum.repos.d/oracle-linux-ol9.repo"
         [ol9_baseos_latest]
@@ -313,14 +313,14 @@ For Red Hat Enterprise Linux 8 and derivatives, replace the operating system ver
         baseurl=https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/$basearch/
         gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
         gpgcheck=1
-        enabled=1     
+        enabled=1
 
         [ol9_appstream]
         name=Oracle Linux 9 Application Stream ($basearch)
         baseurl=https://yum.oracle.com/repo/OracleLinux/OL9/appstream/$basearch/
         gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
         gpgcheck=1
-        enabled=1     
+        enabled=1
 
         [ol9_codeready_builder]
         name=Oracle Linux 9 CodeReady Builder ($basearch) - Unsupported
@@ -330,17 +330,17 @@ For Red Hat Enterprise Linux 8 and derivatives, replace the operating system ver
         enabled=1
         ```
 
-    2. Download the right GPG key for the Oracle Yum Repository:    
+    2. Download the right GPG key for the Oracle Yum Repository:
 
         ```{.bash data-prompt="$"}
         $ wget https://yum.oracle.com/RPM-GPG-KEY-oracle-ol9 -O /etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
-        ```    
+        ```
 
-    3. Install `epel` repository    
+    3. Install `epel` repository
 
         ```{.bash data-prompt="$"}
         $ sudo yum install epel-release
-        ```    
+        ```
 
 ## Procedure
 
@@ -364,7 +364,7 @@ $ sudo yum -y install curl
 
 2. Enable the repository
 
-   Percona provides [two repositories](repo-overview.md) for Percona Distribution for PostgreSQL. We recommend enabling the Major release repository to timely receive the latest updates. 
+   Percona provides [two repositories](repo-overview.md) for Percona Distribution for PostgreSQL. We recommend enabling the Major release repository to timely receive the latest updates.
 
    ```{.bash data-prompt="$"}
    $ sudo percona-release setup ppg-{{pgversion}}
@@ -375,13 +375,13 @@ $ sudo yum -y install curl
 === "Install using meta-package (deprecated)"
 
      The [meta package](repo-overview.md#percona-ppg-server){:target=”_blank”} enables you to install several components of the distribution in one go.
-     
+
      ```{.bash data-prompt="$"}
      $ sudo yum install percona-ppg-server{{pgversion}}
      ```
 
 === "Install packages individually"
-    
+
     Run the following commands:
     {.power-number}
 
@@ -451,11 +451,11 @@ $ sudo yum -y install curl
         ```
 
         Install HAProxy:
-        
+
         ```{.bash data-prompt="$"}
         $ sudo yum install percona-haproxy
         ```
-        
+
         Install `pg_gather`:
 
         ```{.bash data-prompt="$"}

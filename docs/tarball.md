@@ -5,7 +5,7 @@ You can download the tarballs using the links below.
 !!! note
 
     Unlike package managers, a tarball installation does **not** provide mechanisms to ensure that all dependencies are resolved to the correct library versions. There is no built-in method to verify that required libraries are present or to prevent them from being removed. As a result, unresolved or broken dependencies may lead to errors, crashes, or even data corruption.
-    
+
     For this reason, tarball installations are **not recommended** for environments where safety, security, reliability, or mission-critical stability are required.
 
 The following tarballs are available for the x86_64 and ARM64 architectures:
@@ -77,11 +77,11 @@ The tarballs include the following components:
     ```{.bash data-prompt="$"}
     $ sudo yum install -y readline-devel
     ```
-    
+
     Create the user to own the PostgreSQL process. For example, `mypguser`. Run the following command:
-        
+
     ```{.bash data-prompt="$"}
-    $ sudo useradd mypguser -m 
+    $ sudo useradd mypguser -m
     ```
 
     Set the password for the user:
@@ -173,7 +173,7 @@ The steps below install the tarballs for OpenSSL 3.x on x86_64 architecture. Use
     ```
 
 12. Connect to `psql`
-    
+
     ```{.bash data-prompt="$"}
     $ /opt/pgdistro/percona-postgresql{{pgversion}}/bin/psql -d postgres
     ```

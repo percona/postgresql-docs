@@ -21,7 +21,7 @@ Run all the commands in the following sections as root or using the `sudo` comma
 ### Configure Percona repository {.power-number}
 
 1. Install the `percona-release` repository management tool to subscribe to Percona repositories:
- 
+
      * Fetch `percona-release` packages from Percona web:
 
         ```{.bash data-prompt="$"}
@@ -42,7 +42,7 @@ Run all the commands in the following sections as root or using the `sudo` comma
 
 2. Enable the repository
 
-   Percona provides [two repositories](repo-overview.md) for Percona Distribution for PostgreSQL. We recommend enabling the Major release repository to timely receive the latest updates. 
+   Percona provides [two repositories](repo-overview.md) for Percona Distribution for PostgreSQL. We recommend enabling the Major release repository to timely receive the latest updates.
 
    ```{.bash data-prompt="$"}
    $ sudo percona-release setup ppg-{{pgversion}}
@@ -53,7 +53,7 @@ Run all the commands in the following sections as root or using the `sudo` comma
 === "Install using meta-package (deprecated)"
 
     The [meta package](repo-overview.md#percona-ppg-server){:target=”_blank”} enables you to install several components of the distribution in one go.
-     
+
      ```{.bash data-prompt="$"}
      $ sudo apt install percona-ppg-server-{{pgversion}}
      ```
@@ -133,7 +133,7 @@ Run all the commands in the following sections as root or using the `sudo` comma
           ```{.bash data-prompt="$"}
           $ sudo apt install percona-haproxy
           ```
-          
+
           Install pgpool2
 
           ```{.bash data-prompt="$"}

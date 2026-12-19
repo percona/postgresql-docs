@@ -1,11 +1,11 @@
 # Deploy spatial data with PostgreSQL
 
-The following document provides guidelines how to install PostGIS and how to run the basic queries. 
+The following document provides guidelines how to install PostGIS and how to run the basic queries.
 
 ## Considerations
 
 1. We assume that you have the basic knowledge of spatial data, GIS (Geographical Information System) and of shapefiles.
-2. For uploading the spatial data and querying the database, we use the same [data set :octicons-link-external-16:](https://s3.amazonaws.com/s3.cleverelephant.ca/postgis-workshop-2020.zip) as is used in [PostGIS tutorial :octicons-link-external-16:](http://postgis.net/workshops/postgis-intro/). 
+2. For uploading the spatial data and querying the database, we use the same [data set :octicons-link-external-16:](https://s3.amazonaws.com/s3.cleverelephant.ca/postgis-workshop-2020.zip) as is used in [PostGIS tutorial :octicons-link-external-16:](http://postgis.net/workshops/postgis-intro/).
 
 
 ## Install PostGIS
@@ -14,7 +14,7 @@ The following document provides guidelines how to install PostGIS and how to run
 
     1. Enable Percona repository
 
-        As other components of Percona Distribution for PostgreSQL, PostGIS is available from Percona repositories. Use the [`percona-release` :octicons-link-external-16:](https://docs.percona.com/percona-software-repositories/installing.html) repository management tool to enable the repository. 
+        As other components of Percona Distribution for PostgreSQL, PostGIS is available from Percona repositories. Use the [`percona-release` :octicons-link-external-16:](https://docs.percona.com/percona-software-repositories/installing.html) repository management tool to enable the repository.
 
         ```{.bash data-prompt="$"}
         $ sudo percona-release setup ppg{{pgversion}}
@@ -45,21 +45,21 @@ The following document provides guidelines how to install PostGIS and how to run
 
     1. Check the [Platform specific notes](../yum.md#for-postgis) and enable required repositories and modules for the dependencies relevant to your operating system.
 
-    2. Enable Percona repository    
+    2. Enable Percona repository
 
-        As other components of Percona Distribution for PostgreSQL, PostGIS is available from Percona repositories. Use the [`percona-release` :octicons-link-external-16:](https://docs.percona.com/percona-software-repositories/installing.html) repository management tool to enable the repository.     
+        As other components of Percona Distribution for PostgreSQL, PostGIS is available from Percona repositories. Use the [`percona-release` :octicons-link-external-16:](https://docs.percona.com/percona-software-repositories/installing.html) repository management tool to enable the repository.
 
         ```{.bash data-prompt="$"}
         $ sudo percona-release setup ppg{{pgversion}}
-        ```    
+        ```
 
-    3. Install the extension    
+    3. Install the extension
 
-        ```{.bash data-prompt="$"}                    
+        ```{.bash data-prompt="$"}
         $ sudo yum install percona-postgis33_{{pgversion}} percona-postgis33_{{pgversion}}-client
-        ```    
+        ```
 
- This installs the set of PostGIS extensions. To check what extensions are available, run the following query from the `psql` terminal:    
+ This installs the set of PostGIS extensions. To check what extensions are available, run the following query from the `psql` terminal:
 
  ```sql
  SELECT name, default_version,installed_version
@@ -92,7 +92,7 @@ The following document provides guidelines how to install PostGIS and how to run
     ```sql
     SELECT postgis_full_version();
     ```
-    
+
     The output should be similar to the following:
 
     ```{.sql .no-copy}
@@ -110,7 +110,7 @@ PostGIS provides the `shp2pgsql` command line utility that converts the binary d
     ```{.bash data-prompt="$"}
     $ curl -LO https://s3.amazonaws.com/s3.cleverelephant.ca/postgis-workshop-2020.zip
     ```
-    
+
 2. Unzip the archive and from the folder where the `.shp` files are located, execute the following command and replace the `dbname` value with the name of your database:
 
     ```{.bash data-prompt="$"}
@@ -121,8 +121,8 @@ PostGIS provides the `shp2pgsql` command line utility that converts the binary d
       nyc_streets.shp \
       nyc_streets \
       | psql -U postgres dbname=nyc
-    ```    
-    
+    ```
+
     The command does the following:
 
     * `-D` flag instructs the command to generate the dump format

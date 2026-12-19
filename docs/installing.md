@@ -6,9 +6,9 @@ This section explains how to install Percona Distribution for PostgreSQL on supp
 
 Choose the installation method that best fits your environment:
 
-- Package manager, **recommended** for most Linux systems  
-- Docker, for quick evaluations or development  
-- Kubernetes, for production Kubernetes environments  
+- Package manager, **recommended** for most Linux systems
+- Docker, for quick evaluations or development
+- Kubernetes, for production Kubernetes environments
 - Tarballs, manual installation for custom environments (**not recommended** for mission-critical environments)
 
 === ":octicons-terminal-16: Package manager"
@@ -27,7 +27,7 @@ Choose the installation method that best fits your environment:
     Run Percona Distribution for PostgreSQL in a Docker container for quick evaluation or development.
 
     Check below to get access to a detailed step-by-step guide.
-    
+
     [Run in Docker :material-arrow-right:](docker.md){.md-button}
 
 === ":simple-kubernetes: Kubernetes"
@@ -43,8 +43,8 @@ Choose the installation method that best fits your environment:
     Installing the package is the **recommended** method for a safe, secure, and reliable setup. If using this method is not an option, refer to the link below for step-by-step instructions on installing from tarballs using the provided download links.
 
     In this scenario, you must ensure that all dependencies are met. Failure to do so may result in errors or crashes.
-    
-    !!! note 
+
+    !!! note
 
         This method is **not recommended** for mission-critical environments.
 

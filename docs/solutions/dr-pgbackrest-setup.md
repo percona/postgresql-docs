@@ -2,7 +2,7 @@
 
 This document provides instructions of how to set up and test the backup and disaster recovery solution in Percona Distribution for PostgreSQL with `pgBackRest`. For technical overview and architecture description of this solution, refer to [Backup and disaster recovery in Percona Distribution for PostgreSQL](backup-recovery.md).
 
-## Deployment 
+## Deployment
 
 As the example configuration, we will use the nodes with the following IP addresses:
 
@@ -44,7 +44,7 @@ In our architecture, the `pgBackRest` repository is located on a remote host. To
     ```
 
    The `/etc/hosts` file in the `pg-repo` node looks like this:
-    
+
     ```
     127.0.1.1 pg-repo pg-repo
     127.0.0.1 localhost
@@ -63,7 +63,7 @@ In our architecture, the `pgBackRest` repository is located on a remote host. To
 
 ### Set up passwordless SSH
 
-Before setting up passwordless SSH, ensure that the _postgres_ user in all three instances has a password. 
+Before setting up passwordless SSH, ensure that the _postgres_ user in all three instances has a password.
 
 1. To set or change the password, run the following command **as a root user**:
 
@@ -71,12 +71,12 @@ Before setting up passwordless SSH, ensure that the _postgres_ user in all three
     $ passwd postgres
     ```
 
-2. Type the new password and confirm it. 
+2. Type the new password and confirm it.
 
-3. After setting up the password, edit the `/etc/ssh/sshd_config` file and ensure the `PasswordAuthentication` variable is set as `yes`. 
+3. After setting up the password, edit the `/etc/ssh/sshd_config` file and ensure the `PasswordAuthentication` variable is set as `yes`.
 
     ```
-    PasswordAuthentication yes 
+    PasswordAuthentication yes
     ```
 
 4. In the `pg-repo` node, restart the `sshd` service. Without the restart, the SSH server will not allow you to connect to it using a password while adding the keys.
@@ -86,20 +86,20 @@ Before setting up passwordless SSH, ensure that the _postgres_ user in all three
     ```
 
 
-5. In the `pg-primary` node, generate an SSH key pair and add the public key to the `pg-repo` node. 
+5. In the `pg-primary` node, generate an SSH key pair and add the public key to the `pg-repo` node.
 
     !!! important
 
-        Run the commands as the **postgres** user. 
+        Run the commands as the **postgres** user.
 
-    * Generate SSH keys:   
+    * Generate SSH keys:
 
         ```{.bash data-prompt="$"}
         $ ssh-keygen -t rsa
         Generating public/private rsa key pair.
-        Enter file in which to save the key (/root/.ssh/id_rsa): 
-        Enter passphrase (empty for no passphrase): 
-        Enter same passphrase again: 
+        Enter file in which to save the key (/root/.ssh/id_rsa):
+        Enter passphrase (empty for no passphrase):
+        Enter same passphrase again:
         Your identification has been saved in /root/.ssh/id_rsa
         Your public key has been saved in /root/.ssh/id_rsa.pub
         The key fingerprint is:
@@ -113,16 +113,16 @@ Before setting up passwordless SSH, ensure that the _postgres_ user in all three
         /usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/root/.ssh/id_rsa.pub"
         /usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
         /usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
-        postgres@pg-repo's password: 
+        postgres@pg-repo's password:
 
         Number of key(s) added: 1
 
-        
+
         Now try logging into the machine, with:   "ssh 'postgres@pg-repo'"
         and check to make sure that only the key(s) you wanted were added.
         ```
 
-6. To verify everything has worked as expected, run the following command from the `pg-primary` node. 
+6. To verify everything has worked as expected, run the following command from the `pg-primary` node.
 
     ```{.bash data-prompt="$"}
     $ ssh postgres@pg-repo
@@ -130,12 +130,12 @@ Before setting up passwordless SSH, ensure that the _postgres_ user in all three
 
     You should be able to connect to the `pg-repo` terminal without a password.
 
-7. Repeat the SSH connection from `pg-repo` to `pg-primary` to ensure that passwordless SSH is working. 
-8. Set up bidirectional passwordless SSH between `pg-repo` and `pg-secondary` using the same method. This will allow `pg-repo` to recover the backups to `pg-secondary`. 
+7. Repeat the SSH connection from `pg-repo` to `pg-primary` to ensure that passwordless SSH is working.
+8. Set up bidirectional passwordless SSH between `pg-repo` and `pg-secondary` using the same method. This will allow `pg-repo` to recover the backups to `pg-secondary`.
 
 ### Install Percona Distribution for PostgreSQL
 
-Install Percona Distribution for PostgreSQL in the primary and the secondary nodes from Percona repository. 
+Install Percona Distribution for PostgreSQL in the primary and the secondary nodes from Percona repository.
 
 1. [Install `percona-release` :octicons-link-external-16:](https://www.percona.com/doc/percona-repo-config/installing.html).
 2. Enable the repository:
@@ -151,7 +151,7 @@ Install Percona Distribution for PostgreSQL in the primary and the secondary nod
          ```{.bash data-prompt="$"}
          $ sudo apt install percona-postgresql-{{pgversion}} -y
          ```
-   
+
     === "On RedHat Enterprise Linux and derivatives"
 
          ```{.bash data-prompt="$"}
@@ -160,7 +160,7 @@ Install Percona Distribution for PostgreSQL in the primary and the secondary nod
 
 ### Configure PostgreSQL on the primary node for continuous backup
 
-At this step, configure the PostgreSQL instance on the `pg-primary` node for continuous archiving of the WAL files. 
+At this step, configure the PostgreSQL instance on the `pg-primary` node for continuous archiving of the WAL files.
 
 !!! note
 
@@ -191,7 +191,7 @@ At this step, configure the PostgreSQL instance on the `pg-primary` node for con
 Install `pgBackRest` in all three instances from Percona repository. Use the following command:
 
 === "On Debian / Ubuntu"
-  
+
      ```{.bash data-prompt="$"}
      $ sudo apt-get install percona-pgbackrest
      ```
@@ -207,7 +207,7 @@ Install `pgBackRest` in all three instances from Percona repository. Use the fol
 Run the following commands on all three nodes to set up the required configuration file for `pgBackRest`.
 
 1. Configure a location and permissions for the `pgBackRest` log rotation:
- 
+
      ```{.bash data-prompt="$"}
      $ sudo mkdir -p -m 770 /var/log/pgbackrest
      $ sudo chown postgres:postgres /var/log/pgbackrest
@@ -232,7 +232,7 @@ Configure `pgBackRest` on the `pg-primary` node by setting up a stanza. A stanza
 
 ```
 [global]
-repo1-host=pg-repo 
+repo1-host=pg-repo
 repo1-host-user=postgres
 process-max=2
 log-level-console=info
@@ -259,7 +259,7 @@ log-level-console=info
 log-level-file=debug
 start-fast=y
 stop-auto=y
- 
+
 [prod_backup]
 pg1-path=/var/lib/postgresql/{{pgversion}}/main
 pg1-host=pg-primary
@@ -308,7 +308,7 @@ $ pgbackrest -u postgres  --stanza=prod_backup backup --type=full
 ```
 
 
-If you want an incremental backup, you can omit the `type` attribute. By default, `pgBackRest` always takes an incremental backup except the first backup of the cluster which is always a full backup. 
+If you want an incremental backup, you can omit the `type` attribute. By default, `pgBackRest` always takes an incremental backup except the first backup of the cluster which is always a full backup.
 
 If you need a differential backup,  use _diff_ for the `type` field:
 
@@ -318,16 +318,16 @@ $ pgbackrest -u postgres --stanza=prod_backup backup --type=diff
 
 ### Use Case 2: Restore a PostgreSQL Instance from a full backup
 
-For testing purposes, let's "damage" the PostgreSQL instance. 
+For testing purposes, let's "damage" the PostgreSQL instance.
 
 1. Run the following command in the `pg-primary` node to delete the main data directory.
 
-    
+
     ```{.bash data-prompt="$"}
     $ rm -rf /var/lib/postgresql/{{pgversion}}/main/*
     ```
 
-2. To restore the backup, run the following commands. 
+2. To restore the backup, run the following commands.
 
     * Stop the `postgresql` instance
 
@@ -353,14 +353,14 @@ For testing purposes, let's "damage" the PostgreSQL instance.
 
 ### Use Case 3: Point-In-Time Recovery
 
-If your target PostgreSQL instance has an already existing data directory, the full restore option will fail. You will get an error message stating there are existing data files.  In this case, you can use the `--delta` option to restore only the corrupted files. 
+If your target PostgreSQL instance has an already existing data directory, the full restore option will fail. You will get an error message stating there are existing data files.  In this case, you can use the `--delta` option to restore only the corrupted files.
 
 For example, let's say one of your developers mistakenly deleted a few rows from a table. You can use `pgBackRest` to revert your database to a previous point in time to recover the lost rows.
 
 To test this use case, do the following:
 
 1. Take a timestamp when the database is stable and error-free. Run the following command from the `psql `prompt.
-     
+
      ```sql
      SELECT CURRENT_TIMESTAMP;
             current_timestamp       
@@ -370,11 +370,11 @@ To test this use case, do the following:
 
      ```
 
-    Note down the above timestamp since we will use this time in the restore command. Note that in a real life scenario, finding the correct point in time when the database was error-free may require extensive investigation. It is also important to note that all changes after the selected point will be lost after the roll back. 
+    Note down the above timestamp since we will use this time in the restore command. Note that in a real life scenario, finding the correct point in time when the database was error-free may require extensive investigation. It is also important to note that all changes after the selected point will be lost after the roll back.
 
 2. Delete one of the customer records added before.
 
-     
+
      ```sql
      DELETE FROM CUSTOMER WHERE ID=3;
      ```
@@ -420,7 +420,7 @@ To test this use case, do the following:
 
 ### Use Case 4: Restoring to a Separate PostgreSQL Instance
 
-Sometimes a PostgreSQL server may encounter hardware issues and become completely inaccessible. In such cases, we will need to recover the database to a separate instance where `pgBackRest` is not initially configured. To restore the instance to a separate host, you have to first install both PostgreSQL and `pgBackRest` in this host. 
+Sometimes a PostgreSQL server may encounter hardware issues and become completely inaccessible. In such cases, we will need to recover the database to a separate instance where `pgBackRest` is not initially configured. To restore the instance to a separate host, you have to first install both PostgreSQL and `pgBackRest` in this host.
 
 In our test setup, we already have PostgreSQL and `pgBackRest` installed in the third node, `pg-secondary`. Change the `pgBackRest` configuration file in the `pg-secondary` node as shown below.
 
@@ -432,12 +432,12 @@ repo1-host-user=postgres
 process-max=2
 log-level-console=info
 log-level-file=debug
- 
+
 [prod_backup]
 pg1-path=/var/lib/postgresql/{{pgversion}}/main
 ```
 
-There should be bidirectional passwordless SSH communication between `pg-repo` and `pg-secondary`. Refer to the [Set up passwordless SSH](#set-up-passwordless-ssh) section for the steps, if you haven’t configured it. 
+There should be bidirectional passwordless SSH communication between `pg-repo` and `pg-secondary`. Refer to the [Set up passwordless SSH](#set-up-passwordless-ssh) section for the steps, if you haven’t configured it.
 
 
 Stop the PostgreSQL instance
@@ -467,7 +467,7 @@ $ sudo systemctl start postgresql
 ```
 
 
-Check the database contents from the local `psql` shell. 
+Check the database contents from the local `psql` shell.
 
 ```sql
 SELECT * FROM customer;

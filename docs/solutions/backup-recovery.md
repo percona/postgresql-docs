@@ -4,7 +4,7 @@
 
     - Overview
     - Architecture
-    - [Deployment](dr-pgbackrest-setup.md) 
+    - [Deployment](dr-pgbackrest-setup.md)
     - [Testing](dr-pgbackrest-setup.md#testing-backup-and-restore-with-pgbackrest)
 
 ## Overview
@@ -19,19 +19,19 @@ A Disaster Recovery (DR) solution ensures that a system can be quickly restored 
 ??? "**PostgreSQL disaster recovery options**"
 
     <br>
-    PostgreSQL offers multiple options for setting up database disaster recovery. 
+    PostgreSQL offers multiple options for setting up database disaster recovery.
 
     - **[pg_dump :octicons-link-external-16:](https://www.postgresql.org/docs/{{pgversion}}/app-pgdump.html) or the [pg_dumpall :octicons-link-external-16:](https://www.postgresql.org/docs/{{pgversion}}/app-pg-dumpall.html) utilities**
 
-    This is the basic backup approach. These tools can generate the backup of one or more PostgreSQL databases (either just the structure, or both the structure and data), then restore them through the [pg_restore :octicons-link-external-16:](https://www.postgresql.org/docs/{{pgversion}}/app-pgrestore.html) command. 
+    This is the basic backup approach. These tools can generate the backup of one or more PostgreSQL databases (either just the structure, or both the structure and data), then restore them through the [pg_restore :octicons-link-external-16:](https://www.postgresql.org/docs/{{pgversion}}/app-pgrestore.html) command.
 
     | Advantages   | Disadvantages   |
     | ------------ | --------------- |
-    | Easy to use  | 1. Backup of only one database at a time.<br>2. No incremental backups.<br>3. No point-in-time recovery since the backup is a snapshot in time.<br>4. Performance degradation when the database size is large.|           
-    
+    | Easy to use  | 1. Backup of only one database at a time.<br>2. No incremental backups.<br>3. No point-in-time recovery since the backup is a snapshot in time.<br>4. Performance degradation when the database size is large.|
+
     - **File-based backup and restore**
 
-    This method involves backing up the PostgreSQL data directory to a different location, and restoring it when needed. 
+    This method involves backing up the PostgreSQL data directory to a different location, and restoring it when needed.
 
     | Advantages   | Disadvantages   |
     | ------------ | --------------- |
@@ -39,11 +39,11 @@ A Disaster Recovery (DR) solution ensures that a system can be quickly restored 
 
     - **PostgreSQL [pg_basebackup :octicons-link-external-16:](https://www.postgresql.org/docs/{{pgversion}}/app-pgbasebackup.html)**
 
-    This backup tool is provided by PostgreSQL. It is used to back up data when the database instance is running. `pgasebackup` makes a binary copy of the database cluster files, while making sure the system is put in and out of backup mode automatically. 
+    This backup tool is provided by PostgreSQL. It is used to back up data when the database instance is running. `pgasebackup` makes a binary copy of the database cluster files, while making sure the system is put in and out of backup mode automatically.
 
     | Advantages   | Disadvantages   |
     | ------------ | --------------- |
-    | 1. Supports backups when the database is running.<br>2. Supports point-in-time recovery | 1. No incremental backups.<br>2. No backup of individual databases or tables.|    
+    | 1. Supports backups when the database is running.<br>2. Supports point-in-time recovery | 1. No incremental backups.<br>2. No backup of individual databases or tables.|
 <br>
 
 To achieve a production grade PostgreSQL disaster recovery solution, you need something that can take full or incremental database backups from a running instance, and restore from those backups at any point in time. Percona Distribution for PostgreSQL is supplied with [pgBackRest](#pgbackrest): a reliable, open-source backup and recovery solution for PostgreSQL.
@@ -58,11 +58,11 @@ This document focuses on the Disaster recovery solution in Percona Distribution 
 * differential backup - includes all data that has changed since the last full backup. While this means the backup time is slightly higher, it enables a faster restore.
 * incremental backup - only backs up the files that have changed since the last full or differential backup, resulting in a quick backup time. To restore to a point in time, however, you will need to restore each incremental backup in the order they were taken.
 
-When it comes to restoring, `pgBackRest` can do a full or a delta restore. A _full_ restore needs an empty PostgreSQL target directory. A _delta_ restore is intelligent enough to recognize already-existing files in the PostgreSQL data directory, and update only the ones the backup contains. 
+When it comes to restoring, `pgBackRest` can do a full or a delta restore. A _full_ restore needs an empty PostgreSQL target directory. A _delta_ restore is intelligent enough to recognize already-existing files in the PostgreSQL data directory, and update only the ones the backup contains.
 
 `pgBackRest` supports remote repository hosting and can even use cloud-based services like AWS S3, Google Cloud Services Cloud Storage, Azure Blob Storage for saving backup files. It supports parallel backup through multi-core processing and compression. By default, backup integrity is verified through checksums, and saved files can be encrypted for enhanced security.
 
-`pgBackRest` can restore a database to a specific point in time in the past. This is the case where a database is not inaccessible but perhaps contains corrupted data. Using the point-in-time recovery, a database administrator can restore the database to the last known good state.  
+`pgBackRest` can restore a database to a specific point in time in the past. This is the case where a database is not inaccessible but perhaps contains corrupted data. Using the point-in-time recovery, a database administrator can restore the database to the last known good state.
 
 Finally, `pgBackRest` also supports restoring PostgreSQL databases to a different PostgreSQL instance or a separate data directory.
 
@@ -87,8 +87,8 @@ The following diagram illustrates the architecture layout:
 The architecture consists of three server instances:
 
 - `pg-primary` hosts the primary PostgreSQL server. Note that "primary" here means the main database instance and does not refer to the primary node of a PostgreSQL replication cluster or a HA setup.
-- `pg-repo` is the remote backup repository and hosts `pgBackRest`. It's important to host the backup repository on a physically separate instance, to be accessed when the target goes down. 
-- `pg-secondary` is the _secondary_ PostgreSQL node. Don't confuse it with a hot standby. "Secondary" in this context means a PostgreSQL instance that's idle. We will restore the database backup to this instance when the primary PostgreSQL instance goes down. 
+- `pg-repo` is the remote backup repository and hosts `pgBackRest`. It's important to host the backup repository on a physically separate instance, to be accessed when the target goes down.
+- `pg-secondary` is the _secondary_ PostgreSQL node. Don't confuse it with a hot standby. "Secondary" in this context means a PostgreSQL instance that's idle. We will restore the database backup to this instance when the primary PostgreSQL instance goes down.
 
 !!! note
 

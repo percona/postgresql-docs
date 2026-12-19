@@ -18,7 +18,7 @@ theme:
   favicon: _images/postgresql-fav.svg
   custom_dir: _resource/overrides/
   font:
-    text: Roboto  
+    text: Roboto
     code: Roboto Mono
   icon:
     edit: material/file-edit-outline
@@ -49,11 +49,11 @@ theme:
   features:
     - search.highlight
     - navigation.top
-    - navigation.tracking 
+    - navigation.tracking
     - content.tabs.link
 #    - content.action.edit
     - content.action.view
-    - content.code.copy  
+    - content.code.copy
 
 extra_css:
   - https://unicons.iconscout.com/release/v3.0.3/css/line.css
@@ -90,10 +90,10 @@ markdown_extensions:
   pymdownx.details: {}
   pymdownx.mark: {}
   pymdownx.smartsymbols: {}
-  pymdownx.tabbed: 
+  pymdownx.tabbed:
       {alternate_style: true}
   pymdownx.tilde: {}
-  pymdownx.superfences: 
+  pymdownx.superfences:
     custom_fences:
       - name: mermaid
         class: mermaid
@@ -115,10 +115,10 @@ markdown_extensions:
 
 plugins:
   section-index: {}
-  search: 
+  search:
     separator: '[\s\-,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
 #  open-in-new-tab: {}
-  git-revision-date-localized: 
+  git-revision-date-localized:
     enable_creation_date: true
     enabled: !ENV [ENABLED_GIT_REVISION_DATE, True]
   git-committers:
@@ -179,8 +179,8 @@ nav:
   - 'Home': 'index.md'
   - get-help.md
   - Quickstart guide: quick-start.md
-  - Get started: 
-      - 1. Install: 
+  - Get started:
+      - 1. Install:
           - Overview: installing.md
           - Via apt: apt.md
           - Via yum: yum.md
@@ -190,8 +190,8 @@ nav:
           - repo-overview.md
           - sboms.md
       - 2. Connect to PostgreSQL: connect.md
-      - 3. Manipulate data in PostgreSQL: crud.md  
-      - 4. What's next: whats-next.md 
+      - 3. Manipulate data in PostgreSQL: crud.md
+      - 4. What's next: whats-next.md
   - Extensions:
       - 'Extensions': extensions.md
       - contrib.md
@@ -231,7 +231,7 @@ nav:
       - minor-upgrade.md
       - migration.md
   - FAQ: faq.md
-  - Troubleshooting guide: 
+  - Troubleshooting guide:
       - "Overview": troubleshooting.md
       - "Repository 404 errors and removed versions": remove-repo-ver.md
   - Uninstall: uninstalling.md

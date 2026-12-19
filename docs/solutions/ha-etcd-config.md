@@ -8,14 +8,14 @@ Install etcd on all PostgreSQL nodes: `node1`, `node2` and `node3`.
 
 === ":material-debian: On Debian / Ubuntu"
 
-    1. Install etcd:    
+    1. Install etcd:
 
         ```{.bash data-prompt="$"}
-        $ sudo apt install etcd etcd-server etcd-client 
+        $ sudo apt install etcd etcd-server etcd-client
         ```
 
     2. Stop and disable etcd:
-    
+
         ```{.bash data-prompt="$"}
         $ sudo systemctl stop etcd
         $ sudo systemctl disable etcd
@@ -23,31 +23,31 @@ Install etcd on all PostgreSQL nodes: `node1`, `node2` and `node3`.
 
 === ":material-redhat: On RHEL and derivatives"
 
-    
-    1. Install etcd. 
+
+    1. Install etcd.
 
         ```{.bash data-prompt="$"}
         $ sudo yum install etcd python3-python-etcd
         ```
 
     2. Stop and disable etcd:
-    
+
         ```{.bash data-prompt="$"}
         $ sudo systemctl stop etcd
         $ sudo systemctl disable etcd
         ```
 
 !!! note
-    
+
     If you [installed etcd from tarballs](../tarball.md), you must first [enable it](../enable-extensions.md#etcd) before configuring it.
 
 ## Configure etcd
 
-To get started with `etcd` cluster, you need to bootstrap it. This means setting up the initial configuration and starting the etcd nodes so they can form a cluster. There are the following bootstrapping mechanisms:  
+To get started with `etcd` cluster, you need to bootstrap it. This means setting up the initial configuration and starting the etcd nodes so they can form a cluster. There are the following bootstrapping mechanisms:
 
 * Static in the case when the IP addresses of the cluster nodes are known
 * Discovery service - for cases when the IP addresses of the cluster are not known ahead of time.
-    
+
 Since we know the IP addresses of the nodes, we will use the static method. For using the discovery service, please refer to the [etcd documentation :octicons-link-external-16:](https://etcd.io/docs/v3.5/op-guide/clustering/#etcd-discovery){:target="_blank"}.
 
 We will configure and start all etcd nodes in parallel. This can be done either by modifying each node's configuration or using the command line options. Use the method that you prefer more.
@@ -64,7 +64,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
          initial-cluster-state: new
          initial-cluster: node1=http://10.104.0.1:2380,node2=http://10.104.0.2:2380,node3=http://10.104.0.3:2380
          data-dir: /var/lib/etcd
-         initial-advertise-peer-urls: http://10.104.0.1:2380 
+         initial-advertise-peer-urls: http://10.104.0.1:2380
          listen-peer-urls: http://10.104.0.1:2380
          advertise-client-urls: http://10.104.0.1:2379
          listen-client-urls: http://10.104.0.1:2379
@@ -78,7 +78,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
          initial-cluster-state: new
          initial-cluster: node1=http://10.104.0.1:2380,node2=http://10.104.0.2:2380,     node3=http://10.104.0.3:2380
          data-dir: /var/lib/etcd
-         initial-advertise-peer-urls: http://10.104.0.2:2380 
+         initial-advertise-peer-urls: http://10.104.0.2:2380
          listen-peer-urls: http://10.104.0.2:2380
          advertise-client-urls: http://10.104.0.2:2379
          listen-client-urls: http://10.104.0.2:2379
@@ -92,7 +92,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
          initial-cluster-state: new
          initial-cluster: node1=http://10.104.0.1:2380,node2=http://10.104.0.2:2380,     node3=http://10.104.0.3:2380
          data-dir: /var/lib/etcd
-         initial-advertise-peer-urls: http://10.104.0.3:2380 
+         initial-advertise-peer-urls: http://10.104.0.3:2380
          listen-peer-urls: http://10.104.0.3:2380
          advertise-client-urls: http://10.104.0.3:2379
          listen-client-urls: http://10.104.0.3:2379

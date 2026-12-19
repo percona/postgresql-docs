@@ -8,7 +8,7 @@
 
 Percona Distribution for PostgreSQL is a solution with the collection of tools from PostgreSQL community that are tested to work together and serve to assist you in deploying and managing PostgreSQL. The aim of Percona Distribution for PostgreSQL is to address the operational issues like High-Availability, Disaster Recovery, Security, Performance and Scalability and others that enterprises are facing.
 
-This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 15.1](https://www.postgresql.org/docs/current/release-15-1.html). 
+This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 15.1](https://www.postgresql.org/docs/current/release-15-1.html).
 
 Percona Distribution for PostgreSQL now includes the [meta-packages](repo-overview.md#repository-contents) that simplify its installation. The `percona-ppg-server` meta-package installs PostgreSQL and the extensions, while `percona-ppg-server-ha` package installs high-availability components that are recommended by Percona.
 
@@ -42,7 +42,7 @@ Percona Distribution for PostgreSQL also includes the following packages:
 |                     | `python3-python-etcd`| 0.4.3   | A Python client for etcd     |
 
 
-                                                      
+
 Percona Distribution for PostgreSQL is also shipped with the [libpq](https://www.postgresql.org/docs/15/libpq.html) library. It contains "a set of
 library functions that allow client programs to pass queries to the PostgreSQL
-backend server and to receive the results of these queries." 
+backend server and to receive the results of these queries."
