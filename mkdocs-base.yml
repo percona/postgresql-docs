@@ -182,13 +182,18 @@ nav:
   - 'Home': 'index.md'
   - 'Percona Server for PostgreSQL': postgresql-server.md
   - get-help.md
+  - Quickstart guide: quick-start.md
   - Get started:
-      - Quickstart guide: installing.md
       - 1. Install:
+          - Overview: installing.md
           - Via apt: apt.md
           - Via yum: yum.md
           - From tarballs: tarball.md
-          - Run in Docker: docker.md
+          - Run in Docker:
+            - Overview: docker/docker.md
+            - Upgrade in Docker: docker/docker-upgrade.md
+            - 'Enable pg_tde for securing data at rest': docker/docker-enable-pg-tde.md
+            - 'Enable stat-monitor for performance statistics': docker/docker-enable-pg-stat-monitor.md
           - enable-extensions.md
           - repo-overview.md
           - sboms.md
@@ -227,19 +232,23 @@ nav:
         - Deployment: solutions/postgis-deploy.md
         - Query spatial data: solutions/postgis-testing.md
         - Upgrade spatial database: solutions/postgis-upgrade.md
-      - LDAP authentication:
-          - ldap.md
+      - Authentication:
+        - Overview: solutions/authentication/overview.md
+        - OIDC authentication: solutions/authentication/oidc.md
+        - LDAP authentication: solutions/authentication/ldap.md
   - Upgrade:
       - "Major upgrade": major-upgrade.md
       - minor-upgrade.md
       - migration.md
-  - FAQ: faq.md
-  - Troubleshooting guide: troubleshooting.md
-  - Uninstall: uninstalling.md
   - Release notes:
       - "Release notes index": release-notes/release-notes.md
-      - "19.0.1": release-notes/release-notes-v19.0.1.md
+      - "19.0.1 ({{date.19_0_1}})": release-notes/release-notes-v19.0.1.md
+  - Uninstall: uninstalling.md
+  - Troubleshooting guide: troubleshooting.md
+  - FAQ: faq.md
   - Reference:
+      - Release lifecycle: release-lifecycle.md
+      - Supported platforms: supported-platforms.md
       - Licensing: licensing.md
       - Versioning: versioning.md
       - Trademark policy: trademark-policy.md
