@@ -11,6 +11,7 @@ pgsmversion: '2.4.0'
 
 date:
   16_17: TBD
+  16_16_1: 2026-12-18 # 16.16 Update (keys must be numeric to work in macros)
   16_16: 2026-11-13
   16_15: 2026-09-29
   16_14: 2026-05-14
