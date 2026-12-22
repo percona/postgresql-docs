@@ -63,10 +63,10 @@ docker stop pg18
 ## 7. Pull the upgrade image
 
 ```bash
-docker pull percona/percona-distribution-postgresql-upgrade:19.0-18.7-17.12-16.16-15.20-14.25-1
+docker pull percona/percona-distribution-postgresql-upgrade:19-18-17-16-15
 ```
 
-The tag encodes all bundled versions; here it covers PostgreSQL 14 through 19.
+The tag encodes all bundled versions; here it covers PostgreSQL 15 through 19.
 
 ## 8. Run the upgrade
 
@@ -79,7 +79,7 @@ docker run --rm
   -e NEW_DATABASE_NAME=postgres
   -v ~/pgupgrade/pg18olddata:/pgolddata
   -v ~/pgupgrade/pg19newdata:/pgnewdata
-  percona/percona-distribution-postgresql-upgrade:19.0-18.7-17.12-16.16-15.20-14.25-1
+  percona/percona-distribution-postgresql-upgrade:19-18-17-16-15
 ```
 
 Where:

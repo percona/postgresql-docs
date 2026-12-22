@@ -64,7 +64,7 @@ Do the following steps on the `backup` node.
 
    ```text
    echo "
-   [global] 
+   [global]
    # Server repo details
    repo1-path=/var/lib/pgbackrest
    # Bundle small files together and store only the changed parts of files in differential and incremental backups.
@@ -84,18 +84,18 @@ Do the following steps on the `backup` node.
    log-level-file=detail
    start-fast=y
    delta=y
-   backup-standby=y 
+   backup-standby=y
 
    ########## Server TLS options ##########
    tls-server-address=*
    tls-server-cert-file=${CA_PATH}/${SRV_NAME}.crt
    tls-server-key-file=${CA_PATH}/${SRV_NAME}.key
-   tls-server-ca-file=${CA_PATH}/ca.crt 
+   tls-server-ca-file=${CA_PATH}/ca.crt
 
    ### Auth entry ###
    tls-server-auth=${NODE1_NAME}=cluster_1
    tls-server-auth=${NODE2_NAME}=cluster_1
-   tls-server-auth=${NODE3_NAME}=cluster_1 
+   tls-server-auth=${NODE3_NAME}=cluster_1
 
    ### Clusters and nodes ###
    [cluster_1]
@@ -107,7 +107,7 @@ Do the following steps on the `backup` node.
    pg1-host-cert-file=${CA_PATH}/${SRV_NAME}.crt
    pg1-host-key-file=${CA_PATH}/${SRV_NAME}.key
    pg1-host-ca-file=${CA_PATH}/ca.crt
-   pg1-socket-path=/var/run/postgresql 
+   pg1-socket-path=/var/run/postgresql
 
    pg2-host=${NODE2_NAME}
    pg2-host-port=8432
@@ -117,7 +117,7 @@ Do the following steps on the `backup` node.
    pg2-host-cert-file=${CA_PATH}/${SRV_NAME}.crt
    pg2-host-key-file=${CA_PATH}/${SRV_NAME}.key
    pg2-host-ca-file=${CA_PATH}/ca.crt
-   pg2-socket-path=/var/run/postgresql 
+   pg2-socket-path=/var/run/postgresql
 
    pg3-host=${NODE3_NAME}
    pg3-host-port=8432
@@ -136,7 +136,7 @@ Do the following steps on the `backup` node.
 
    ```text
    echo "
-   [global] 
+   [global]
    # Server repo details
    repo1-path=/var/lib/pgbackrest
    # Bundle small files together and store only the changed parts of files in differential and incremental backups.
@@ -156,18 +156,18 @@ Do the following steps on the `backup` node.
    log-level-file=detail
    start-fast=y
    delta=y
-   backup-standby=y 
+   backup-standby=y
 
    ########## Server TLS options ##########
    tls-server-address=*
    tls-server-cert-file=${CA_PATH}/${SRV_NAME}.crt
    tls-server-key-file=${CA_PATH}/${SRV_NAME}.key
-   tls-server-ca-file=${CA_PATH}/ca.crt 
+   tls-server-ca-file=${CA_PATH}/ca.crt
 
    ### Auth entry ###
    tls-server-auth=${NODE1_NAME}=cluster_1
    tls-server-auth=${NODE2_NAME}=cluster_1
-   tls-server-auth=${NODE3_NAME}=cluster_1 
+   tls-server-auth=${NODE3_NAME}=cluster_1
 
    ### Clusters and nodes ###
    [cluster_1]
@@ -179,7 +179,7 @@ Do the following steps on the `backup` node.
    pg1-host-cert-file=${CA_PATH}/${SRV_NAME}.crt
    pg1-host-key-file=${CA_PATH}/${SRV_NAME}.key
    pg1-host-ca-file=${CA_PATH}/ca.crt
-   pg1-socket-path=/var/run/postgresql 
+   pg1-socket-path=/var/run/postgresql
 
    pg2-host=${NODE2_NAME}
    pg2-host-port=8432
@@ -189,7 +189,7 @@ Do the following steps on the `backup` node.
    pg2-host-cert-file=${CA_PATH}/${SRV_NAME}.crt
    pg2-host-key-file=${CA_PATH}/${SRV_NAME}.key
    pg2-host-ca-file=${CA_PATH}/ca.crt
-   pg2-socket-path=/var/run/postgresql 
+   pg2-socket-path=/var/run/postgresql
 
    pg3-host=${NODE3_NAME}
    pg3-host-port=8432

@@ -68,7 +68,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
    initial-cluster-state: new
    initial-cluster: node1=http://10.104.0.1:2380,node2=http://10.104.0.2:2380,node3=http://10.104.0.3:2380
    data-dir: /var/lib/etcd
-   initial-advertise-peer-urls: http://10.104.0.1:2380 
+   initial-advertise-peer-urls: http://10.104.0.1:2380
    listen-peer-urls: http://10.104.0.1:2380
    advertise-client-urls: http://10.104.0.1:2379
    listen-client-urls: http://10.104.0.1:2379
@@ -84,7 +84,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
    initial-cluster-state: new
    initial-cluster: node1=http://10.104.0.1:2380,node2=http://10.104.0.2:2380,     node3=http://10.104.0.3:2380
    data-dir: /var/lib/etcd
-   initial-advertise-peer-urls: http://10.104.0.2:2380 
+   initial-advertise-peer-urls: http://10.104.0.2:2380
    listen-peer-urls: http://10.104.0.2:2380
    advertise-client-urls: http://10.104.0.2:2379
    listen-client-urls: http://10.104.0.2:2379
@@ -100,7 +100,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
    initial-cluster-state: new
    initial-cluster: node1=http://10.104.0.1:2380,node2=http://10.104.0.2:2380,     node3=http://10.104.0.3:2380
    data-dir: /var/lib/etcd
-   initial-advertise-peer-urls: http://10.104.0.3:2380 
+   initial-advertise-peer-urls: http://10.104.0.3:2380
    listen-peer-urls: http://10.104.0.3:2380
    advertise-client-urls: http://10.104.0.3:2379
    listen-client-urls: http://10.104.0.3:2379

@@ -198,7 +198,7 @@ For more information on deploying and using PostGIS, see [Spatial data handling]
 Start a PgBouncer container as follows:
 
 ```bash
-docker run --name pgbouncer -v /path/to/pgbouncer.ini:/etc/pgbouncer/pgbouncer.ini -d percona/percona-pgbouncer:1.26.1
+docker run --name pgbouncer -v /path/to/pgbouncer.ini:/etc/pgbouncer/pgbouncer.ini -d percona/percona-pgbouncer:1.26.2
 ```
 
 Where:

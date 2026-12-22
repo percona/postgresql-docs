@@ -33,7 +33,7 @@ Populate the table with the sample data as follows:
 
 ```sql
 INSERT INTO customers (first_name, last_name, email)
-VALUES 
+VALUES
     ('John', 'Doe', 'john.doe@example.com'),  -- Insert a new row
     ('Jane', 'Doe', 'jane.doe@example.com'),  -- Insert another new row
     ('Alice', 'Smith', 'alice.smith@example.com');
@@ -65,7 +65,7 @@ Let’s update John Doe’s record with a new email address.
 1. Use the UPDATE command for that:
 
    ```sql
-   UPDATE customers 
+   UPDATE customers
    SET email = 'john.doe@myemail.com'
    WHERE first_name = 'John' AND last_name = 'Doe';
    ```

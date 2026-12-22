@@ -83,5 +83,6 @@ Each page below is also available as markdown. For the documentation of all Perc
 ## Optional
 
 - [Release notes: Release notes index](https://docs.percona.com/postgresql/19/release-notes/release-notes.md): This page lists all release notes for Percona Server for PostgreSQL 19, organized by year and version. Use it to track new features, fixes, and updates across major and minor versions.
+- [Release notes: 19.0.1 Update ({{date.19_0_1_1}})](https://docs.percona.com/postgresql/19/release-notes/release-notes-v19.0.1.upd.md): Percona Distribution for PostgreSQL is a solution that includes PostgreSQL server and the collection of tools from PostgreSQL community. These tools are tested to work together and serve to assist…
 - [Release notes: 19.0.1 ({{date.19_0_1}})](https://docs.percona.com/postgresql/19/release-notes/release-notes-v19.0.1.md): Percona Distribution for PostgreSQL is a solution that includes PostgreSQL server and the collection of tools from PostgreSQL community. These tools are tested to work together and serve to assist…
 

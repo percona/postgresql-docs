@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="_images/postgresql-fav.svg">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.3">
     
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -100,7 +100,7 @@
     
       <link rel="stylesheet" href="css/kapa.css">
     
-    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -109,7 +109,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-J4J70BNH0G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-J4J70BNH0G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-J4J70BNH0G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-J4J70BNH0G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-J4J70BNH0G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-J4J70BNH0G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -2685,6 +2685,34 @@
   
   
     <li class="md-nav__item">
+      <a href="release-notes/release-notes-v19.0.1.upd.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19.0.1 Update (2026-12-18)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="release-notes/release-notes-v19.0.1.html" class="md-nav__link">
         
   
@@ -3470,23 +3498,23 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h1 id="enable-percona-distribution-for-postgresql-components">Enable Percona Distribution for PostgreSQL components<a data-markdown-ignore class="headerlink" href="#enable-percona-distribution-for-postgresql-components" title="Permanent link">&para;</a></h1>
 <p>Some components require additional configuration before using them with Percona Distribution for PostgreSQL. This sections provides configuration instructions per component.</p>
 <h2 id="patroni">Patroni<a data-markdown-ignore class="headerlink" href="#patroni" title="Permanent link">&para;</a></h2>
-<p>Patroni is the high availability solution for PostgreSQL. The <a href="solutions/high-availability.html">High Availability in PostgreSQL with Patroni</a> chapter provides details about the solution overview and architecture deployment. </p>
+<p>Patroni is the high availability solution for PostgreSQL. The <a href="solutions/high-availability.html">High Availability in PostgreSQL with Patroni</a> chapter provides details about the solution overview and architecture deployment.</p>
 <p>While setting up a high availability PostgreSQL cluster with Patroni, you will need the following components:</p>
 <ul>
 <li>
-<p>Patroni installed on every <code>postresql</code> node. </p>
+<p>Patroni installed on every <code>postresql</code> node.</p>
 </li>
 <li>
-<p>Distributed Configuration Store (DCS). Patroni supports such DCSs as etcd, zookeeper, Kubernetes though <a href="https://etcd.io/">etcd</a> is the most popular one. It is available within Percona Distribution for PostgreSQL for all supported operating systems. </p>
+<p>Distributed Configuration Store (DCS). Patroni supports such DCSs as etcd, zookeeper, Kubernetes though <a href="https://etcd.io/">etcd</a> is the most popular one. It is available within Percona Distribution for PostgreSQL for all supported operating systems.</p>
 </li>
 <li>
 <p><a href="http://www.haproxy.org/">HAProxy <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a>.</p>
 </li>
 </ul>
 <p>If you install the software fom packages, all required dependencies and service unit files are included. If you <a href="tarball.html">install the software from the tarballs</a>, you must first enable <code>etcd</code>. See the steps in the <a href="#etcd">etcd</a> section in this document.</p>
-<p>See the configuration guidelines for <a href="solutions/ha-patroni.html">Patroni</a> and <a href="solutions/ha-etcd-config.html">etcd</a>. </p>
+<p>See the configuration guidelines for <a href="solutions/ha-patroni.html">Patroni</a> and <a href="solutions/ha-etcd-config.html">etcd</a>.</p>
 <h2 id="etcd">etcd<a data-markdown-ignore class="headerlink" href="#etcd" title="Permanent link">&para;</a></h2>
-<p>If you <a href="tarball.html">installed etcd from binary tarballs</a>, you need to create the <code>etcd.service</code> file. This file allows <code>systemd</code> to start, stop, restart, and manage the <code>etcd</code> service. This includes handling dependencies, monitoring the service, and ensuring it runs as expected. </p>
+<p>If you <a href="tarball.html">installed etcd from binary tarballs</a>, you need to create the <code>etcd.service</code> file. This file allows <code>systemd</code> to start, stop, restart, and manage the <code>etcd</code> service. This includes handling dependencies, monitoring the service, and ensuring it runs as expected.</p>
 <div class="language-ini highlight"><span class="filename">/etc/systemd/system/etcd.service</span><pre><span></span><code><span class="k">[Unit]</span>
 <span class="na">After</span><span class="o">=</span><span class="s">network.target</span>
 <span class="na">Description</span><span class="o">=</span><span class="s">etcd - highly-available key value store</span>
@@ -3521,9 +3549,9 @@ log_error_verbosity = default
 <p>Start / restart the server to apply the configuration.</p>
 <p>To configure <code>pgaudit</code>, you must have the privileges of a superuser. You can specify the settings in one of these ways:</p>
 <ul>
-<li>globally (in postgresql.conf or using ALTER SYSTEM &hellip; SET), </li>
-<li>at the database level (using ALTER DATABASE &hellip; SET), </li>
-<li>at the role level (using ALTER ROLE &hellip; SET). Note that settings are not inherited through normal role inheritance and SET ROLE will not alter a user&rsquo;s pgAudit settings. This is a limitation of the roles system and not inherent to pgAudit. </li>
+<li>globally (in postgresql.conf or using ALTER SYSTEM &hellip; SET),</li>
+<li>at the database level (using ALTER DATABASE &hellip; SET),</li>
+<li>at the role level (using ALTER ROLE &hellip; SET). Note that settings are not inherited through normal role inheritance and SET ROLE will not alter a user&rsquo;s pgAudit settings. This is a limitation of the roles system and not inherent to pgAudit.</li>
 </ul>
 <p>Refer to the <a href="https://github.com/pgaudit/pgaudit/blob/master/README.md#settings">pgaudit documentation</a> for details about available settings.</p>
 <p>To enable <code>pgaudit</code>, connect to psql and run the CREATE EXTENSION command:</p>
@@ -3585,7 +3613,7 @@ log_error_verbosity = default
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="July 10, 2025 13:53:56 UTC">July 10, 2025</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 17, 2026 10:33:35 UTC">December 17, 2026</span>
   </span>
 
     
@@ -3612,6 +3640,11 @@ log_error_verbosity = default
 
     
     <nav>
+      
+        <a href="https://github.com/jeltz" class="md-author" title="@jeltz">
+          
+          <img src="https://avatars.githubusercontent.com/u/78469?v=4&size=72" alt="jeltz">
+        </a>
       
         <a href="https://github.com/nastena1606" class="md-author" title="@nastena1606">
           
