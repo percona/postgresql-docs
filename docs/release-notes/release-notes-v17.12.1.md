@@ -2,6 +2,9 @@
 
 --8<-- "release-notes-intro.md"
 
+!!! note
+    An update to this release is available with security fixes for PgBouncer and the Docker images. See the [17.12.1 Update](release-notes-v17.12.1.upd.md).
+
 This release of Percona Distribution for PostgreSQL is based on Percona Server for PostgreSQL 17.12.1 - a binary compatible, open source drop in replacement of [PostgreSQL Community 17.12](https://www.postgresql.org/docs/17/release-17-12.html).
 
 ## Release Highlights
