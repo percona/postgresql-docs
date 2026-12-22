@@ -1,6 +1,7 @@
 name: Deploy all PostgreSQL docs versions to production
 
-# Manual only. Loops through every supported version (15-19), builds
+# Manual only. Loops through every version that still gets releases
+# (14-19), builds
 # each one from its own branch, and pushes the result into this
 # `publish` branch, which the production Render site serves.
 #
@@ -14,6 +15,10 @@ name: Deploy all PostgreSQL docs versions to production
 # never needs editing when a new patch is released. Branch 19 is the
 # exception: it always shows the static "19 (LATEST)" label instead
 # of its patch number, matching its own deploy-19-to-production.yml.
+#
+# Branch 14 is past its end of life but will receive update releases
+# until the end of 2027 Q1, so it is deployed too, with "(EOL)"
+# appended to its title.
 on:
   workflow_dispatch:
 
@@ -30,6 +35,8 @@ jobs:
       max-parallel: 1
       matrix:
         include:
+          - version: "14"
+            title_suffix: " (EOL)"
           - version: "15"
           - version: "16"
           - version: "17"
@@ -74,7 +81,7 @@ jobs:
             TITLE=$(python3 -c "import yaml; print(yaml.safe_load(open('variables.yml'))['dockertag'])")
           fi
           mike deploy ${{ matrix.version }} -b publish -p
-          mike retitle ${{ matrix.version }} "$TITLE" -b publish -p
+          mike retitle ${{ matrix.version }} "$TITLE${{ matrix.title_suffix }}" -b publish -p
 
       - name: Set as default version
         if: matrix.set_default
