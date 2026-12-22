@@ -37,7 +37,7 @@ If you use a cloud infrastructure, it may be easier to use the load balancer pro
        timeout server 30m         # Maximum time to wait for server response
        timeout check 5s           # Maximum time to wait for health check response
 
-   listen stats                # Statistics monitoring 
+   listen stats                # Statistics monitoring
        mode http              # The protocol for web-based stats UI
        bind *:7000            # Port to listen to on all network interfaces
        stats enable           # Statistics reporting interface
@@ -46,21 +46,21 @@ If you use a cloud infrastructure, it may be easier to use the load balancer pro
 
    listen primary
        bind *:5000                        # Port for write connections
-       option httpchk /primary 
-       http-check expect status 200  
+       option httpchk /primary
+       http-check expect status 200
        default-server inter 3s fall 3 rise 2 on-marked-down shutdown-sessions  # Server health check parameters
-       server node1 node1:5432 maxconn 100 check port 8008 
-       server node2 node2:5432 maxconn 100 check port 8008  
-       server node3 node3:5432 maxconn 100 check port 8008 
+       server node1 node1:5432 maxconn 100 check port 8008
+       server node2 node2:5432 maxconn 100 check port 8008
+       server node3 node3:5432 maxconn 100 check port 8008
 
    listen standbys
        balance roundrobin     # Round-robin load balancing for read connections
        bind *:5001            # Port for read connections
-       option httpchk /replica 
-       http-check expect status 200  
+       option httpchk /replica
+       http-check expect status 200
        default-server inter 3s fall 3 rise 2 on-marked-down shutdown-sessions  # Server health check parameters
-       server node1 node1:5432 maxconn 100 check port 8008  
-       server node2 node2:5432 maxconn 100 check port 8008  
+       server node1 node1:5432 maxconn 100 check port 8008
+       server node2 node2:5432 maxconn 100 check port 8008
        server node3 node3:5432 maxconn 100 check port 8008
    ```
 
@@ -154,7 +154,7 @@ In this setup we define the basic health check for HAProxy. You may want to use 
            auth_pass myS3cr3tpass     # Same password as primary
        }
        virtual_ipaddress {
-           203.0.113.1/24 
+           203.0.113.1/24
        }
        track_script {
            chk_haproxy
@@ -184,7 +184,7 @@ In this setup we define the basic health check for HAProxy. You may want to use 
            auth_pass myS3cr3tpass     # Same password as primary
        }
        virtual_ipaddress {
-           203.0.113.1/24 
+           203.0.113.1/24
        }
        track_script {
            chk_haproxy

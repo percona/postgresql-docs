@@ -6,8 +6,8 @@ This document describes the in-place upgrade of Percona Distribution for Postgre
 
 To ensure a smooth upgrade path, follow these steps:
 
-- Upgrade to the latest minor version within your current major version (e.g., from 15.11 to 15.13).
-- Then, perform the major upgrade to your desired version (e.g., from 15.13 to 16.9).
+- Upgrade to the latest minor version within your current major version (e.g., from 15.19 to 15.20).
+- Then, perform the major upgrade to your desired version (e.g., from 15.20 to {{ pgsubversion }}).
 
 Note
 

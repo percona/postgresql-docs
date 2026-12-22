@@ -79,6 +79,7 @@ Each page below is also available as markdown. For the documentation of all Perc
 ## Optional
 
 - [Release notes: Release notes index](https://docs.percona.com/postgresql/16/release-notes/release-notes.md): This page lists all release notes for Percona Distribution for PostgreSQL 16, organized by year and version. Use it to track new features, fixes, and updates across major and minor versions.
+- [Release notes: 16.16 Update](https://docs.percona.com/postgresql/16/release-notes/release-notes-v16.16.upd.md)
 - [Release notes: 16.16](https://docs.percona.com/postgresql/16/release-notes/release-notes-v16.16.md)
 - [Release notes: 16.15](https://docs.percona.com/postgresql/16/release-notes/release-notes-v16.15.md)
 - [Release notes: 16.14](https://docs.percona.com/postgresql/16/release-notes/release-notes-v16.14.md)

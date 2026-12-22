@@ -6,6 +6,7 @@ This page lists all release notes for Percona Distribution for PostgreSQL 16, or
 
 ## 2026
 
+- [16.16 Update](https://docs.percona.com/postgresql/16/release-notes/release-notes-v16.16.upd.md) (2026-12-18)
 - [16.16](https://docs.percona.com/postgresql/16/release-notes/release-notes-v16.16.md) (2026-11-13)
 - [16.15](https://docs.percona.com/postgresql/16/release-notes/release-notes-v16.15.md) (2026-09-29)
 - [16.14](https://docs.percona.com/postgresql/16/release-notes/release-notes-v16.14.md) (2026-05-14)
