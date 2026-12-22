@@ -2,6 +2,9 @@
 
 --8<-- "release-notes-intro.md"
 
+!!! note
+    An update to this release is available with security fixes for PgBouncer and the Docker images. See the [19.0.1 Update](release-notes-v19.0.1.upd.md).
+
 This release of Percona Distribution for PostgreSQL is based on Percona Server for PostgreSQL 19.0.1 - a binary compatible, open source drop in replacement of [PostgreSQL Community 19.0](https://www.postgresql.org/docs/19/release-19.html).
 
 This release introduces several major enhancements from PostgreSQL 19, such as:
