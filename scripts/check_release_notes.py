@@ -3,8 +3,12 @@
 
 - referenced in the effective mkdocs nav (error if missing)
 - linked from the release notes index page (error if missing)
-- has a variables.yml date entry (error if the key is missing entirely,
-  warning if it's present but still a placeholder like TBD)
+- every {{date.<key>}} used in the nav, the index page or a release-notes
+  page resolves: the key exists in variables.yml and is made of digits and
+  underscores only, the only form the macro can render (error otherwise,
+  warning if the value is still a placeholder like TBD)
+- the nav label and the index entry of a page show the same date key as
+  the page's own title (error if they differ)
 
 Never writes anything back - read-only validation, safe to run on every PR.
 """
@@ -16,6 +20,12 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 VERSION_FILE_RE = re.compile(r"^release-notes-v(?P<version>[\d.]+[a-z0-9.]*)\.md$")
+DATE_MACRO_RE = re.compile(r"\{\{\s*date\.(?P<key>\w+)\s*\}\}")
+# Jinja reads "date.19_0_1" as an attribute lookup only because 19_0_1 is
+# a valid integer literal; a key like 19_0_1_upd is a syntax error and the
+# macro is left unrendered on the page.
+RENDERABLE_KEY_RE = re.compile(r"^\d+(_\d+)*$")
+INDEX_ENTRY_RE = re.compile(r"\]\((?P<path>[^)\s]+\.md)\)[^\n]*?\{\{\s*date\.(?P<key>\w+)\s*\}\}")
 
 errors = []
 warnings = []
@@ -91,6 +101,47 @@ def collect_nav_paths(nav, acc):
     return acc
 
 
+def collect_nav_entries(nav, acc):
+    """(label, path) for every nav item that has a label."""
+    for item in nav:
+        if isinstance(item, dict):
+            for label, value in item.items():
+                if isinstance(value, str):
+                    acc.append((label, value))
+                else:
+                    collect_nav_entries(value, acc)
+    return acc
+
+
+def check_date_keys(where, text, dates, placeholders_warn=True):
+    """Every {{date.<key>}} in text must be renderable and defined."""
+    for key in sorted({m.group("key") for m in DATE_MACRO_RE.finditer(text)}):
+        macro = f"{{{{date.{key}}}}}"
+        if not RENDERABLE_KEY_RE.match(key):
+            error(
+                f"{where}: {macro} cannot render - a date key must contain "
+                f"only digits and underscores."
+            )
+        elif key not in dates:
+            error(
+                f"{where}: uses {macro} but variables.yml has no date.{key} "
+                f"entry - the placeholder won't render."
+            )
+        elif placeholders_warn and not re.match(r"^\d{4}-\d{2}-\d{2}$", str(dates[key]).strip()):
+            warn(
+                f"{where}: release date looks like a placeholder "
+                f"(date.{key} = '{str(dates[key]).strip()}') - remember to set "
+                f"the real date before this ships."
+            )
+
+
+def title_date_key(content):
+    """The date key a page shows in its own title (first line), if any."""
+    first_line = content.split("\n", 1)[0]
+    m = DATE_MACRO_RE.search(first_line)
+    return m.group("key") if m else None
+
+
 def find_release_note_files():
     """Version files live either under docs/release-notes/ or flat under
     docs/ (15 uses the flat layout) - so check both."""
@@ -113,7 +164,9 @@ def find_index_page(nav_paths):
 
 
 def main():
-    nav_paths = collect_nav_paths(effective_nav(), set())
+    nav = effective_nav()
+    nav_paths = collect_nav_paths(nav, set())
+    nav_entries = collect_nav_entries(nav, [])
     nav_basenames = {Path(p).name for p in nav_paths}
 
     index_page = find_index_page(nav_paths)
@@ -123,6 +176,8 @@ def main():
 
     variables = load_yaml(ROOT / "variables.yml")
     dates = variables.get("date") or {}
+
+    title_keys = {}
 
     for file_path, version in find_release_note_files():
         label = f"{version} ({file_path.relative_to(ROOT)})"
@@ -142,24 +197,34 @@ def main():
                 f"({index_page.relative_to(ROOT)})."
             )
 
-        # 3. release date check - only applies to pages that actually use the
-        # {{date.<key>}} macro; older pages hardcode the date in prose instead.
-        key = version.replace(".", "_")
-        macro = f"{{{{date.{key}}}}}"
-        if macro not in content:
-            continue
-        if key not in dates:
+        # 3. release date check - every {{date.<key>}} the page uses must
+        # resolve; older pages hardcode the date in prose instead.
+        check_date_keys(label, content, dates)
+        title_keys[file_path.name] = title_date_key(content)
+
+    # 4. the nav and the index must use resolvable date keys too, and show
+    # the same date as the page they point to.
+    for nav_label, nav_path in nav_entries:
+        where = f"nav entry '{nav_label}'"
+        check_date_keys(where, nav_label, dates, placeholders_warn=False)
+        m = DATE_MACRO_RE.search(nav_label)
+        expected = title_keys.get(Path(nav_path).name)
+        if m and expected and m.group("key") != expected:
             error(
-                f"{label}: uses {macro} but variables.yml has no date.{key} "
-                f"entry - the placeholder won't render."
+                f"{where}: shows date.{m.group('key')} but {nav_path} uses "
+                f"date.{expected} in its title."
             )
-        else:
-            value = str(dates[key]).strip()
-            if not re.match(r"^\d{4}-\d{2}-\d{2}$", value):
-                warn(
-                    f"{label}: release date looks like a placeholder "
-                    f"(date.{key} = '{value}') - remember to set the real date "
-                    f"before this ships."
+
+    if index_page:
+        where = f"index page ({index_page.relative_to(ROOT)})"
+        check_date_keys(where, index_content, dates, placeholders_warn=False)
+        for m in INDEX_ENTRY_RE.finditer(index_content):
+            expected = title_keys.get(Path(m.group("path")).name)
+            if expected and m.group("key") != expected:
+                error(
+                    f"{where}: entry for {m.group('path')} shows "
+                    f"date.{m.group('key')} but the page uses date.{expected} "
+                    f"in its title."
                 )
 
     print(f"\n{len(errors)} error(s), {len(warnings)} warning(s).")
