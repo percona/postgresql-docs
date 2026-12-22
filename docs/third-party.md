@@ -4,6 +4,7 @@ Percona Distribution for PostgreSQL is supplied with the set of third-party open
 
 | Name | Superuser privileges | Description |
 |------|---------------------|-------------|
+| [credcheck](https://github.com/HexaCluster/credcheck) | Required | Provides credential checks during user creation, password change and user renaming, such as minimum length, character rules and password reuse policies |
 | [etcd](https://etcd.io/)| Required | A distributed, reliable key-value store for setting up high available Patroni clusters |
 | [HAProxy](http://www.haproxy.org/) | Required | A high-availability and load-balancing solution |
 | [Patroni](https://patroni.readthedocs.io/en/latest/) | Required | An HA (High Availability) solution for PostgreSQL |
@@ -18,5 +19,5 @@ Percona Distribution for PostgreSQL is supplied with the set of third-party open
 | [pg_repack](https://github.com/reorg/pg_repack) | Required | Rebuilds PostgreSQL database objects |
 | [pg_stat_monitor](https://github.com/percona/pg_stat_monitor) | Required | Collects and aggregates statistics for PostgreSQL and provides histogram information |
 | [pgvector](https://github.com/pgvector/pgvector)| Required | A vector similarity search for PostgreSQL|
-| [PostGIS](http://postgis.net/) | Required | Allows storing and manipulating spacial data in PostgreSQL |
+| [PostGIS](http://postgis.net/) | Required | Allows storing and manipulating spatial data in PostgreSQL. Also includes the [address_standardizer](https://github.com/postgis/address_standardizer) and [postgis_tiger_geocoder](https://github.com/postgis/postgis_tiger_geocoder) extensions |
 |[wal2json](https://github.com/eulerto/wal2json)|Required| A PostgreSQL logical decoding JSON output plugin.|
