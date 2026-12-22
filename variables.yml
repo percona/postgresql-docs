@@ -3,7 +3,7 @@
 
 release: 'release-notes-v18.7.1'
 dockertag: '18.7'
-dockerupgradetag: '19.0-18.7-17.12-16.16-15.20-14.25-1'
+dockerupgradetag: '18-17-16-15-14'
 pgsubversion: '18.7'
 pgversion: '18'
 pgversionprev: '17'
@@ -11,11 +11,12 @@ pgversionprevupgrade1: '17.11'
 pgversionprevupgrade2: '17.12'
 pspgversion: '18.7.1'
 pgsmversion: '2.4.0'
-pgbouncerversion: '1.26.1'
-pgbackrestversion: '2.60.0'
+pgbouncerversion: '1.26.2'
+pgbackrestversion: '2.60.1'
 
 date:
   18_8_1: TBD
+  18_7_1_1: 2026-12-18 # 18.7.1 Update (keys must be numeric to work in macros)
   18_7_1: 2026-11-13
   18_6_1: 2026-09-29
   18_4_2: 2026-07-06
