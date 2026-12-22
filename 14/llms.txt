@@ -79,6 +79,7 @@ Each page below is also available as markdown. For the documentation of all Perc
 ## Optional
 
 - [Release notes: Release notes index](https://docs.percona.com/postgresql/14/release-notes/release-notes.md): This page lists all release notes for Percona Distribution for PostgreSQL 14, organized by year and version. Use it to track new features, fixes, and updates across major and minor versions.
+- [Release notes: 14.25 Update](https://docs.percona.com/postgresql/14/release-notes/release-notes-v14.25.upd.md)
 - [Release notes: 14.25](https://docs.percona.com/postgresql/14/release-notes/release-notes-v14.25.md)
 - [Release notes: 14.24](https://docs.percona.com/postgresql/14/release-notes/release-notes-v14.24.md)
 - [Release notes: 14.23](https://docs.percona.com/postgresql/14/release-notes/release-notes-v14.23.md)

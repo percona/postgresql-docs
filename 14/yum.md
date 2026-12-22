@@ -200,10 +200,10 @@ Run the following commands:
 
 Run the following commands:
 
-1. Install the EPEL repository
+1. Install the EPEL repository from Fedora. It provides the dependencies that PostGIS requires
 
    ```bash
-   $ sudo dnf install -y epel-release
+   $ sudo dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
    ```
 
 1. Install DNF plugin utilities
@@ -216,12 +216,6 @@ Run the following commands:
 
    ```bash
    $ sudo dnf config-manager --set-enabled ol8_codeready_builder
-   ```
-
-1. (Alternative) Install the latest EPEL release
-
-   ```bash
-   $ sudo dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
    ```
 
 1. Disable the default PostgreSQL module

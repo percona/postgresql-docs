@@ -6,6 +6,7 @@ This page lists all release notes for Percona Distribution for PostgreSQL 14, or
 
 ## 2026
 
+- [14.25 Update](https://docs.percona.com/postgresql/14/release-notes/release-notes-v14.25.upd.md) (2026-12-18)
 - [14.25](https://docs.percona.com/postgresql/14/release-notes/release-notes-v14.25.md) (2026-11-13)
 - [14.24](https://docs.percona.com/postgresql/14/release-notes/release-notes-v14.24.md) (2026-09-29)
 - [14.23](https://docs.percona.com/postgresql/14/release-notes/release-notes-v14.23.md) (2026-05-14)
