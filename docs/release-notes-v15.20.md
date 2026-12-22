@@ -4,6 +4,9 @@
 
 --8<-- "release-notes-intro.md"
 
+!!! note
+    An update to this release is available with security fixes for PgBouncer and the Docker images. See the [15.20 Update](release-notes-v15.20.upd.md).
+
 This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 15.20](https://www.postgresql.org/docs/15/release-15-20.html).
 
 ## Release Highlights
