@@ -6,6 +6,7 @@ This page lists all release notes for Percona Server for PostgreSQL 17, organize
 
 ## 2026
 
+- [17.12.1 Update](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.12.1.upd.md) (2026-12-18)
 - [17.12.1](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.12.1.md) (2026-11-13)
 - [17.11.1](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.11.1.md) (2026-09-29)
 - [17.10.2](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.10.2.md) (2026-07-06)

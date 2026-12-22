@@ -12,9 +12,10 @@ This guide shows how to install and start Percona Distribution for PostgreSQL on
 ## Fast path (2-minute install)
 
 ```bash
+sudo apt update && sudo apt install -y wget gnupg2 curl lsb-release
 wget https://repo.percona.com/apt/percona-release_latest.$(lsb_release -sc)_all.deb
 sudo dpkg -i percona-release_latest.$(lsb_release -sc)_all.deb
-sudo percona-release setup ppg-17  
+sudo percona-release setup ppg-17
 sudo apt install percona-postgresql-17
 sudo -i -u postgres psql
 ```
@@ -33,6 +34,13 @@ SELECT * FROM customers;
 For a step-by-step explanation, continue below.
 
 ## Install on Debian / Ubuntu (APT)
+
+1. Install the tools needed to fetch and set up the Percona repository. Minimal and container images of Debian and Ubuntu often don’t include them:
+
+   ```bash
+   sudo apt update
+   sudo apt install -y wget gnupg2 curl lsb-release
+   ```
 
 1. Fetch the `percona-release` package:
 

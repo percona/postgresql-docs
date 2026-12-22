@@ -29,24 +29,21 @@ This page describes how TDE interacts with each component included in the Percon
 
 ## etcd
 
-`etcd` is a distributed key-value store used by Patroni to maintain cluster state.\
-It does not store PostgreSQL data or WAL files.
+`etcd` is a distributed key-value store used by Patroni to maintain cluster state. It does not store PostgreSQL data or WAL files.
 
 - TDE does not impact etcd functionality.
 - No special configuration is required.
 
 ## HAProxy
 
-`HAProxy` provides load balancing and connection routing.\
-Since it operates over TCP connections, not on data files:
+`HAProxy` provides load balancing and connection routing. Since it operates over TCP connections, not on data files:
 
 - TDE does not affect its behavior.
 - No configuration changes are needed.
 
 ## Patroni
 
-`Patroni` manages PostgreSQL high availability and replication.\
-It is not directly impacted by TDE, but the following considerations apply:
+`Patroni` manages PostgreSQL high availability and replication. It is not directly impacted by TDE, but the following considerations apply:
 
 - Each cluster node must share the same TDE key provider and key ID.
 - A key mismatch will prevent replicas from starting or replaying WAL.
@@ -60,15 +57,13 @@ It is not directly impacted by TDE, but the following considerations apply:
 
 ## pgAudit set_user
 
-`pgAudit set_user` provides controlled user switching.\
-It operates at the session level and is **not affected** by encryption of data files.
+`pgAudit set_user` provides controlled user switching. It operates at the session level and is **not affected** by encryption of data files.
 
 - No TDE-specific configuration is required.
 
 ## pgBackRest
 
-`pgBackRest` performs physical backups and restores of PostgreSQL clusters.\
-It fully supports encrypted databases.
+`pgBackRest` performs physical backups and restores of PostgreSQL clusters. It fully supports encrypted databases.
 
 - Backups include encrypted data and WAL segments.
 - Restores require the original TDE encryption key or Vault access.
@@ -90,8 +85,7 @@ Use a [global key provider](https://docs.percona.com/pg-tde/global-key-provider-
 
 ## pgBouncer
 
-`pgBouncer` handles connection pooling at the network layer.\
-It has no interaction with encrypted data or WAL files.
+`pgBouncer` handles connection pooling at the network layer. It has no interaction with encrypted data or WAL files.
 
 - TDE does not affect pgBouncer.
 - No configuration changes are needed.
@@ -152,8 +146,7 @@ Warning
 
 ## PostgreSQL Commons and Contrib Modules
 
-Common and contrib modules (such as `pg_stat_statements`, `pg_trgm`, and `hstore`)\
-operate at the SQL and memory level.
+Common and contrib modules (such as `pg_stat_statements`, `pg_trgm`, and `hstore`) operate at the SQL and memory level.
 
 - TDE does not change their functionality.
 - No additional configuration is required.

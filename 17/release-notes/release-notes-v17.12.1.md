@@ -6,6 +6,10 @@ Percona Distribution for PostgreSQL is a solution that includes PostgreSQL serve
 
 The aim of Percona Distribution for PostgreSQL is to address the operational issues like High-Availability, Disaster Recovery, Security, Observability, Spatial data handling, Performance and Scalability, and others that enterprises are facing.
 
+Note
+
+An update to this release is available with security fixes for PgBouncer and the Docker images. See the [17.12.1 Update](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.12.1.upd.md).
+
 This release of Percona Distribution for PostgreSQL is based on Percona Server for PostgreSQL 17.12.1 - a binary compatible, open source drop in replacement of [PostgreSQL Community 17.12](https://www.postgresql.org/docs/17/release-17-12.html).
 
 ## Release Highlights

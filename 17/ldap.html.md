@@ -26,6 +26,6 @@ Follow these steps to set up LDAP authentication for your PostgreSQL database.
 
 1. Connect to your database as a superuser and create the roles that correspond to groups or users in your LDAP directory.
 
-1. Grant appropriate permissions to these roles using [standard SQL GRANT statements](https://www.postgresql.org/docs/18/sql-grant.html) .
+1. Grant appropriate permissions to these roles using [standard SQL GRANT statements](https://www.postgresql.org/docs/17/sql-grant.html) .
 
 By following these steps, you have successfully integrated LDAP authentication into your environment.

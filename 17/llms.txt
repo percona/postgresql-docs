@@ -82,6 +82,7 @@ Each page below is also available as markdown. For the documentation of all Perc
 ## Optional
 
 - [Release notes: Release notes index](https://docs.percona.com/postgresql/17/release-notes/release-notes.md): This page lists all release notes for Percona Server for PostgreSQL 17, organized by year and version. Use it to track new features, fixes, and updates across major and minor versions.
+- [Release notes: 17.12.1 Update ({{date.17_12_1_1}})](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.12.1.upd.md)
 - [Release notes: 17.12.1 ({{date.17_12_1}})](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.12.1.md)
 - [Release notes: 17.11.1 ({{date.17_11_1}})](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.11.1.md)
 - [Release notes: 17.10.2 ({{date.17_10_2}})](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.10.2.md)
@@ -91,7 +92,7 @@ Each page below is also available as markdown. For the documentation of all Perc
 - [Release notes: 2025 (versions 17.4.1 - 17.7.1): 17.6.1 ({{date.17_6_1}})](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.6.1.md)
 - [Release notes: 2025 (versions 17.4.1 - 17.7.1): 17.5.3 ({{date.17_5_3}})](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.5.3.md)
 - [Release notes: 2025 (versions 17.4.1 - 17.7.1): 17.5.2 ({{date.17_5_2}})](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.5.md)
-- [Release notes: 2025 (versions 17.4.1 - 17.7.1): 17.5.1 ({{date.17_5}})](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.5.1.md)
+- [Release notes: 2025 (versions 17.4.1 - 17.7.1): 17.5.1 ({{date.17_5_1}})](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.5.1.md)
 - [Release notes: 2025 (versions 17.4.1 - 17.7.1): 17.4.1 ({{date.17_4}})](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.4.md)
 - [Release notes: 2024 (versions 17.0.1 - 17.2.1): 17.2.1 ({{date.17_2}})](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.2.md)
 - [Release notes: 2024 (versions 17.0.1 - 17.2.1): 17.0.1 ({{date.17_0}})](https://docs.percona.com/postgresql/17/release-notes/release-notes-v17.0.md): Installation Upgrade
