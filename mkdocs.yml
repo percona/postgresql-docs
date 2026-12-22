@@ -89,7 +89,7 @@ nav:
         - "17.6.1 ({{date.17_6_1}})": release-notes/release-notes-v17.6.1.md
         - "17.5.3 ({{date.17_5_3}})": release-notes/release-notes-v17.5.3.md
         - "17.5.2 ({{date.17_5_2}})": release-notes/release-notes-v17.5.md
-        - "17.5.1 ({{date.17_5}})": release-notes/release-notes-v17.5.1.md
+        - "17.5.1 ({{date.17_5_1}})": release-notes/release-notes-v17.5.1.md
         - "17.4.1 ({{date.17_4}})": release-notes/release-notes-v17.4.md
       - 2024 (versions 17.0.1 - 17.2.1):
         - "17.2.1 ({{date.17_2}})": release-notes/release-notes-v17.2.md
