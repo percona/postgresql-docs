@@ -4,6 +4,9 @@
 
 --8<-- "release-notes-intro.md"
 
+!!! note
+    An update to this release is available with security fixes for PgBouncer and the Docker images. See the [16.16 Update](release-notes-v16.16.upd.md).
+
 This release of Percona Distribution for PostgreSQL is based on [PostgreSQL 16.16](https://www.postgresql.org/docs/16/release-16-16.html).
 
 ## Release Highlights
