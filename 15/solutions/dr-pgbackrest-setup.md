@@ -102,9 +102,9 @@ Before setting up passwordless SSH, ensure that the *postgres* user in all three
      ```bash
      $ ssh-keygen -t rsa
      Generating public/private rsa key pair.
-     Enter file in which to save the key (/root/.ssh/id_rsa): 
-     Enter passphrase (empty for no passphrase): 
-     Enter same passphrase again: 
+     Enter file in which to save the key (/root/.ssh/id_rsa):
+     Enter passphrase (empty for no passphrase):
+     Enter same passphrase again:
      Your identification has been saved in /root/.ssh/id_rsa
      Your public key has been saved in /root/.ssh/id_rsa.pub
      The key fingerprint is:
@@ -118,7 +118,7 @@ Before setting up passwordless SSH, ensure that the *postgres* user in all three
      /usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/root/.ssh/id_rsa.pub"
      /usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
      /usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
-     postgres@pg-repo's password: 
+     postgres@pg-repo's password:
 
      Number of key(s) added: 1
 
@@ -237,7 +237,7 @@ Configure `pgBackRest` on the `pg-primary` node by setting up a stanza. A stanza
 
 ```text
 [global]
-repo1-host=pg-repo 
+repo1-host=pg-repo
 repo1-host-user=postgres
 process-max=2
 log-level-console=info

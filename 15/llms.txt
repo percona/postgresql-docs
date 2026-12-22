@@ -79,6 +79,7 @@ Each page below is also available as markdown. For the documentation of all Perc
 ## Optional
 
 - [Release notes: Release notes index](https://docs.percona.com/postgresql/15/release-notes.md): This page lists all release notes for Percona Distribution for PostgreSQL 15, organized by year and version. Use it to track new features, fixes, and updates across major and minor versions.
+- [Release notes: 15.20 Update](https://docs.percona.com/postgresql/15/release-notes-v15.20.upd.md)
 - [Release notes: 15.20](https://docs.percona.com/postgresql/15/release-notes-v15.20.md)
 - [Release notes: 15.19](https://docs.percona.com/postgresql/15/release-notes-v15.19.md)
 - [Release notes: 15.18](https://docs.percona.com/postgresql/15/release-notes-v15.18.md)

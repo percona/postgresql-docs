@@ -6,6 +6,7 @@ This page lists all release notes for Percona Distribution for PostgreSQL 15, or
 
 ## 2026
 
+- [15.20 Update](https://docs.percona.com/postgresql/15/release-notes-v15.20.upd.md) (2026-12-18)
 - [15.20](https://docs.percona.com/postgresql/15/release-notes-v15.20.md) (2026-11-13)
 - [15.19](https://docs.percona.com/postgresql/15/release-notes-v15.19.md) (2026-09-29)
 - [15.18](https://docs.percona.com/postgresql/15/release-notes-v15.18.md) (2026-05-14)
