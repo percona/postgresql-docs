@@ -239,6 +239,7 @@ nav:
   - Uninstall: uninstalling.md
   - Release notes:
       - "Release notes index": release-notes/release-notes.md
+      - "14.25 Update": release-notes/release-notes-v14.25.upd.md
       - "14.25": release-notes/release-notes-v14.25.md
       - "14.24": release-notes/release-notes-v14.24.md
       - "14.23": release-notes/release-notes-v14.23.md
