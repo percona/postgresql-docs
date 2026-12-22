@@ -198,7 +198,7 @@ For more information on deploying and using PostGIS, see [Spatial data handling]
 Start a PgBouncer container as follows:
 
 ```bash
-docker run --name pgbouncer -v /path/to/pgbouncer.ini:/etc/pgbouncer/pgbouncer.ini -d percona/percona-pgbouncer:1.26.1
+docker run --name pgbouncer -v /path/to/pgbouncer.ini:/etc/pgbouncer/pgbouncer.ini -d percona/percona-pgbouncer:1.26.2
 ```
 
 Where:
@@ -215,7 +215,7 @@ For more information on configuring PgBouncer, see the [PgBouncer documentation]
 Start a pgBackRest container as follows:
 
 ```bash
-docker run --name pgbackrest -v /path/to/pgbackrest.conf:/etc/pgbackrest/pgbackrest.conf -d percona/percona-pgbackrest:2.60.0
+docker run --name pgbackrest -v /path/to/pgbackrest.conf:/etc/pgbackrest/pgbackrest.conf -d percona/percona-pgbackrest:2.60.1
 ```
 
 Where:

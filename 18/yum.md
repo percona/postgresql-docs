@@ -34,7 +34,7 @@ You may need to install the `percona-postgresql18-devel` package when working wi
 **RHEL8**
 
 ```bash
-$ sudo yum --enablerepo=codeready-builder-for-rhel-8-rhui-rpms 
+$ sudo yum --enablerepo=codeready-builder-for-rhel-8-rhui-rpms
 $ sudo dnf install perl-IPC-Run -y
 ```
 
@@ -48,7 +48,7 @@ $ sudo dnf config-manager --set-enabled powertools
 **Oracle Linux 8**
 
 ```bash
-$ sudo dnf config-manager --set-enabled ol8_codeready_builder 
+$ sudo dnf config-manager --set-enabled ol8_codeready_builder
 $ sudo dnf install perl-IPC-Run -y
 ```
 
@@ -77,7 +77,7 @@ $ sudo dnf install perl-IPC-Run -y
 **Oracle Linux 9**
 
 ```bash
-$ sudo dnf config-manager --set-enabled ol9_codeready_builder 
+$ sudo dnf config-manager --set-enabled ol9_codeready_builder
 $ sudo dnf install perl-IPC-Run -y
 ```
 
@@ -106,7 +106,7 @@ $ sudo dnf install perl-IPC-Run -y
 **Oracle Linux 10**
 
 ```bash
-$ sudo dnf config-manager --set-enabled ol10_codeready_builder 
+$ sudo dnf config-manager --set-enabled ol10_codeready_builder
 $ sudo dnf install perl-IPC-Run -y
 ```
 
@@ -310,14 +310,14 @@ Run the following commands:
    baseurl=https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/$basearch/
    gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
    gpgcheck=1
-   enabled=1     
+   enabled=1
 
    [ol9_appstream]
    name=Oracle Linux 9 Application Stream ($basearch)
    baseurl=https://yum.oracle.com/repo/OracleLinux/OL9/appstream/$basearch/
    gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
    gpgcheck=1
-   enabled=1     
+   enabled=1
 
    [ol9_codeready_builder]
    name=Oracle Linux 9 CodeReady Builder ($basearch) - Unsupported

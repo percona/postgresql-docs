@@ -33,7 +33,7 @@ Run **all** commands as root or via **sudo**:
    **On Red Hat Enterprise Linux / derivatives**
 
    ```bash
-   $ sudo systemctl stop postgresql-17
+   $ sudo systemctl stop postgresql-18
    ```
 
 1. [Update `percona-release` to the latest version](https://docs.percona.com/percona-software-repositories/updating.html).

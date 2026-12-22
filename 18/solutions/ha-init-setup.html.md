@@ -45,11 +45,11 @@ Run the following commands on each node.
    ```text
    # Cluster IP and names
 
-   10.104.0.7 node1    
-   10.104.0.2 node2    
-   10.104.0.8 node3    
-   10.104.0.6 HAProxy1 
-   10.104.0.5 HAProxy2 
+   10.104.0.7 node1
+   10.104.0.2 node2
+   10.104.0.8 node3
+   10.104.0.6 HAProxy1
+   10.104.0.5 HAProxy2
    10.104.0.3 HAProxy3
    10.104.0.9 backup
    ```

@@ -199,7 +199,6 @@ bootstrap:
       - encoding: UTF8
       - data-checksums
 
-
 postgresql:
     cluster_name: cluster_1
     listen: 0.0.0.0:5432
@@ -255,28 +254,28 @@ The `postgresql.watchdog` section enables the Linux watchdog for STONITH/fencing
    ```ini
    [Unit]
    Description=Runners to orchestrate a high-availability PostgreSQL
-   After=syslog.target network.target 
+   After=syslog.target network.target
 
    [Service]
-   Type=simple 
+   Type=simple
 
    User=postgres
-   Group=postgres 
+   Group=postgres
 
    # Start the patroni process
-   ExecStart=/bin/patroni /etc/patroni/patroni.yml 
+   ExecStart=/bin/patroni /etc/patroni/patroni.yml
 
    # Send HUP to reload from patroni.yml
-   ExecReload=/bin/kill -s HUP $MAINPID 
+   ExecReload=/bin/kill -s HUP $MAINPID
 
    # only kill the patroni process, not its children, so it will gracefully stop postgres
-   KillMode=process 
+   KillMode=process
 
    # Give a reasonable amount of time for the server to start up/shut down
-   TimeoutSec=30 
+   TimeoutSec=30
 
    # Do not restart the service if it crashes, we want to manually inspect database on failure
-   Restart=no 
+   Restart=no
 
    [Install]
    WantedBy=multi-user.target

@@ -15,7 +15,7 @@ This guide shows how to install and start Percona Distribution for PostgreSQL on
 sudo apt update && sudo apt install -y wget gnupg2 curl lsb-release
 wget https://repo.percona.com/apt/percona-release_latest.$(lsb_release -sc)_all.deb
 sudo dpkg -i percona-release_latest.$(lsb_release -sc)_all.deb
-sudo percona-release setup ppg-18  
+sudo percona-release setup ppg-18
 sudo apt install percona-postgresql-18
 sudo -i -u postgres psql
 ```

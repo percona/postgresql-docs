@@ -109,7 +109,7 @@ This guide shows how to install and start Percona Distribution for PostgreSQL on
 sudo apt update && sudo apt install -y wget gnupg2 curl lsb-release
 wget https://repo.percona.com/apt/percona-release_latest.$(lsb_release -sc)_all.deb
 sudo dpkg -i percona-release_latest.$(lsb_release -sc)_all.deb
-sudo percona-release setup ppg-18  
+sudo percona-release setup ppg-18
 sudo apt install percona-postgresql-18
 sudo -i -u postgres psql
 ```
@@ -605,7 +605,7 @@ You may need to install the `percona-postgresql18-devel` package when working wi
 **RHEL8**
 
 ```bash
-$ sudo yum --enablerepo=codeready-builder-for-rhel-8-rhui-rpms 
+$ sudo yum --enablerepo=codeready-builder-for-rhel-8-rhui-rpms
 $ sudo dnf install perl-IPC-Run -y
 ```
 
@@ -619,7 +619,7 @@ $ sudo dnf config-manager --set-enabled powertools
 **Oracle Linux 8**
 
 ```bash
-$ sudo dnf config-manager --set-enabled ol8_codeready_builder 
+$ sudo dnf config-manager --set-enabled ol8_codeready_builder
 $ sudo dnf install perl-IPC-Run -y
 ```
 
@@ -648,7 +648,7 @@ $ sudo dnf install perl-IPC-Run -y
 **Oracle Linux 9**
 
 ```bash
-$ sudo dnf config-manager --set-enabled ol9_codeready_builder 
+$ sudo dnf config-manager --set-enabled ol9_codeready_builder
 $ sudo dnf install perl-IPC-Run -y
 ```
 
@@ -677,7 +677,7 @@ $ sudo dnf install perl-IPC-Run -y
 **Oracle Linux 10**
 
 ```bash
-$ sudo dnf config-manager --set-enabled ol10_codeready_builder 
+$ sudo dnf config-manager --set-enabled ol10_codeready_builder
 $ sudo dnf install perl-IPC-Run -y
 ```
 
@@ -881,14 +881,14 @@ Run the following commands:
    baseurl=https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/$basearch/
    gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
    gpgcheck=1
-   enabled=1     
+   enabled=1
 
    [ol9_appstream]
    name=Oracle Linux 9 Application Stream ($basearch)
    baseurl=https://yum.oracle.com/repo/OracleLinux/OL9/appstream/$basearch/
    gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
    gpgcheck=1
-   enabled=1     
+   enabled=1
 
    [ol9_codeready_builder]
    name=Oracle Linux 9 CodeReady Builder ($basearch) - Unsupported
@@ -1466,7 +1466,7 @@ For more information on deploying and using PostGIS, see [Spatial data handling]
 Start a PgBouncer container as follows:
 
 ```bash
-docker run --name pgbouncer -v /path/to/pgbouncer.ini:/etc/pgbouncer/pgbouncer.ini -d percona/percona-pgbouncer:1.26.1
+docker run --name pgbouncer -v /path/to/pgbouncer.ini:/etc/pgbouncer/pgbouncer.ini -d percona/percona-pgbouncer:1.26.2
 ```
 
 Where:
@@ -1483,7 +1483,7 @@ For more information on configuring PgBouncer, see the [PgBouncer documentation]
 Start a pgBackRest container as follows:
 
 ```bash
-docker run --name pgbackrest -v /path/to/pgbackrest.conf:/etc/pgbackrest/pgbackrest.conf -d percona/percona-pgbackrest:2.60.0
+docker run --name pgbackrest -v /path/to/pgbackrest.conf:/etc/pgbackrest/pgbackrest.conf -d percona/percona-pgbackrest:2.60.1
 ```
 
 Where:
@@ -1573,7 +1573,7 @@ docker stop pg17
 ## 7. Pull the upgrade image
 
 ```bash
-docker pull percona/percona-distribution-postgresql-upgrade:18.4-17.10-16.14-15.18-14.23-1
+docker pull percona/percona-distribution-postgresql-upgrade:18-17-16-15-14
 ```
 
 The tag encodes all bundled versions; here it covers PostgreSQL 14 through 18.
@@ -1589,7 +1589,7 @@ docker run --rm
   -e NEW_DATABASE_NAME=postgres
   -v ~/pgupgrade/pg17olddata:/pgolddata
   -v ~/pgupgrade/pg18newdata:/pgnewdata
-  percona/percona-distribution-postgresql-upgrade:18.4-17.10-16.14-15.18-14.23-1
+  percona/percona-distribution-postgresql-upgrade:18-17-16-15-14
 ```
 
 Where:
@@ -2129,7 +2129,7 @@ Populate the table with the sample data as follows:
 
 ```sql
 INSERT INTO customers (first_name, last_name, email)
-VALUES 
+VALUES
     ('John', 'Doe', 'john.doe@example.com'),  -- Insert a new row
     ('Jane', 'Doe', 'jane.doe@example.com'),  -- Insert another new row
     ('Alice', 'Smith', 'alice.smith@example.com');
@@ -2161,7 +2161,7 @@ Let’s update John Doe’s record with a new email address.
 1. Use the UPDATE command for that:
 
    ```sql
-   UPDATE customers 
+   UPDATE customers
    SET email = 'john.doe@myemail.com'
    WHERE first_name = 'John' AND last_name = 'Doe';
    ```
@@ -2978,11 +2978,11 @@ Run the following commands on each node.
    ```text
    # Cluster IP and names
 
-   10.104.0.7 node1    
-   10.104.0.2 node2    
-   10.104.0.8 node3    
-   10.104.0.6 HAProxy1 
-   10.104.0.5 HAProxy2 
+   10.104.0.7 node1
+   10.104.0.2 node2
+   10.104.0.8 node3
+   10.104.0.6 HAProxy1
+   10.104.0.5 HAProxy2
    10.104.0.3 HAProxy3
    10.104.0.9 backup
    ```
@@ -3108,7 +3108,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
    initial-cluster-state: new
    initial-cluster: node1=http://10.104.0.1:2380,node2=http://10.104.0.2:2380,node3=http://10.104.0.3:2380
    data-dir: /var/lib/etcd
-   initial-advertise-peer-urls: http://10.104.0.1:2380 
+   initial-advertise-peer-urls: http://10.104.0.1:2380
    listen-peer-urls: http://10.104.0.1:2380
    advertise-client-urls: http://10.104.0.1:2379
    listen-client-urls: http://10.104.0.1:2379
@@ -3124,7 +3124,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
    initial-cluster-state: new
    initial-cluster: node1=http://10.104.0.1:2380,node2=http://10.104.0.2:2380,     node3=http://10.104.0.3:2380
    data-dir: /var/lib/etcd
-   initial-advertise-peer-urls: http://10.104.0.2:2380 
+   initial-advertise-peer-urls: http://10.104.0.2:2380
    listen-peer-urls: http://10.104.0.2:2380
    advertise-client-urls: http://10.104.0.2:2379
    listen-client-urls: http://10.104.0.2:2379
@@ -3140,7 +3140,7 @@ We will configure and start all etcd nodes in parallel. This can be done either 
    initial-cluster-state: new
    initial-cluster: node1=http://10.104.0.1:2380,node2=http://10.104.0.2:2380,     node3=http://10.104.0.3:2380
    data-dir: /var/lib/etcd
-   initial-advertise-peer-urls: http://10.104.0.3:2380 
+   initial-advertise-peer-urls: http://10.104.0.3:2380
    listen-peer-urls: http://10.104.0.3:2380
    advertise-client-urls: http://10.104.0.3:2379
    listen-client-urls: http://10.104.0.3:2379
@@ -3504,7 +3504,6 @@ bootstrap:
       - encoding: UTF8
       - data-checksums
 
-
 postgresql:
     cluster_name: cluster_1
     listen: 0.0.0.0:5432
@@ -3560,28 +3559,28 @@ The `postgresql.watchdog` section enables the Linux watchdog for STONITH/fencing
    ```ini
    [Unit]
    Description=Runners to orchestrate a high-availability PostgreSQL
-   After=syslog.target network.target 
+   After=syslog.target network.target
 
    [Service]
-   Type=simple 
+   Type=simple
 
    User=postgres
-   Group=postgres 
+   Group=postgres
 
    # Start the patroni process
-   ExecStart=/bin/patroni /etc/patroni/patroni.yml 
+   ExecStart=/bin/patroni /etc/patroni/patroni.yml
 
    # Send HUP to reload from patroni.yml
-   ExecReload=/bin/kill -s HUP $MAINPID 
+   ExecReload=/bin/kill -s HUP $MAINPID
 
    # only kill the patroni process, not its children, so it will gracefully stop postgres
-   KillMode=process 
+   KillMode=process
 
    # Give a reasonable amount of time for the server to start up/shut down
-   TimeoutSec=30 
+   TimeoutSec=30
 
    # Do not restart the service if it crashes, we want to manually inspect database on failure
-   Restart=no 
+   Restart=no
 
    [Install]
    WantedBy=multi-user.target
@@ -3753,7 +3752,7 @@ Do the following steps on the `backup` node.
 
    ```text
    echo "
-   [global] 
+   [global]
    # Server repo details
    repo1-path=/var/lib/pgbackrest
    # Bundle small files together and store only the changed parts of files in differential and incremental backups.
@@ -3773,18 +3772,18 @@ Do the following steps on the `backup` node.
    log-level-file=detail
    start-fast=y
    delta=y
-   backup-standby=y 
+   backup-standby=y
 
    ########## Server TLS options ##########
    tls-server-address=*
    tls-server-cert-file=${CA_PATH}/${SRV_NAME}.crt
    tls-server-key-file=${CA_PATH}/${SRV_NAME}.key
-   tls-server-ca-file=${CA_PATH}/ca.crt 
+   tls-server-ca-file=${CA_PATH}/ca.crt
 
    ### Auth entry ###
    tls-server-auth=${NODE1_NAME}=cluster_1
    tls-server-auth=${NODE2_NAME}=cluster_1
-   tls-server-auth=${NODE3_NAME}=cluster_1 
+   tls-server-auth=${NODE3_NAME}=cluster_1
 
    ### Clusters and nodes ###
    [cluster_1]
@@ -3796,7 +3795,7 @@ Do the following steps on the `backup` node.
    pg1-host-cert-file=${CA_PATH}/${SRV_NAME}.crt
    pg1-host-key-file=${CA_PATH}/${SRV_NAME}.key
    pg1-host-ca-file=${CA_PATH}/ca.crt
-   pg1-socket-path=/var/run/postgresql 
+   pg1-socket-path=/var/run/postgresql
 
    pg2-host=${NODE2_NAME}
    pg2-host-port=8432
@@ -3806,7 +3805,7 @@ Do the following steps on the `backup` node.
    pg2-host-cert-file=${CA_PATH}/${SRV_NAME}.crt
    pg2-host-key-file=${CA_PATH}/${SRV_NAME}.key
    pg2-host-ca-file=${CA_PATH}/ca.crt
-   pg2-socket-path=/var/run/postgresql 
+   pg2-socket-path=/var/run/postgresql
 
    pg3-host=${NODE3_NAME}
    pg3-host-port=8432
@@ -3825,7 +3824,7 @@ Do the following steps on the `backup` node.
 
    ```text
    echo "
-   [global] 
+   [global]
    # Server repo details
    repo1-path=/var/lib/pgbackrest
    # Bundle small files together and store only the changed parts of files in differential and incremental backups.
@@ -3845,18 +3844,18 @@ Do the following steps on the `backup` node.
    log-level-file=detail
    start-fast=y
    delta=y
-   backup-standby=y 
+   backup-standby=y
 
    ########## Server TLS options ##########
    tls-server-address=*
    tls-server-cert-file=${CA_PATH}/${SRV_NAME}.crt
    tls-server-key-file=${CA_PATH}/${SRV_NAME}.key
-   tls-server-ca-file=${CA_PATH}/ca.crt 
+   tls-server-ca-file=${CA_PATH}/ca.crt
 
    ### Auth entry ###
    tls-server-auth=${NODE1_NAME}=cluster_1
    tls-server-auth=${NODE2_NAME}=cluster_1
-   tls-server-auth=${NODE3_NAME}=cluster_1 
+   tls-server-auth=${NODE3_NAME}=cluster_1
 
    ### Clusters and nodes ###
    [cluster_1]
@@ -3868,7 +3867,7 @@ Do the following steps on the `backup` node.
    pg1-host-cert-file=${CA_PATH}/${SRV_NAME}.crt
    pg1-host-key-file=${CA_PATH}/${SRV_NAME}.key
    pg1-host-ca-file=${CA_PATH}/ca.crt
-   pg1-socket-path=/var/run/postgresql 
+   pg1-socket-path=/var/run/postgresql
 
    pg2-host=${NODE2_NAME}
    pg2-host-port=8432
@@ -3878,7 +3877,7 @@ Do the following steps on the `backup` node.
    pg2-host-cert-file=${CA_PATH}/${SRV_NAME}.crt
    pg2-host-key-file=${CA_PATH}/${SRV_NAME}.key
    pg2-host-ca-file=${CA_PATH}/ca.crt
-   pg2-socket-path=/var/run/postgresql 
+   pg2-socket-path=/var/run/postgresql
 
    pg3-host=${NODE3_NAME}
    pg3-host-port=8432
@@ -4261,7 +4260,7 @@ If you use a cloud infrastructure, it may be easier to use the load balancer pro
        timeout server 30m         # Maximum time to wait for server response
        timeout check 5s           # Maximum time to wait for health check response
 
-   listen stats                # Statistics monitoring 
+   listen stats                # Statistics monitoring
        mode http              # The protocol for web-based stats UI
        bind *:7000            # Port to listen to on all network interfaces
        stats enable           # Statistics reporting interface
@@ -4270,21 +4269,21 @@ If you use a cloud infrastructure, it may be easier to use the load balancer pro
 
    listen primary
        bind *:5000                        # Port for write connections
-       option httpchk /primary 
-       http-check expect status 200  
+       option httpchk /primary
+       http-check expect status 200
        default-server inter 3s fall 3 rise 2 on-marked-down shutdown-sessions  # Server health check parameters
-       server node1 node1:5432 maxconn 100 check port 8008 
-       server node2 node2:5432 maxconn 100 check port 8008  
-       server node3 node3:5432 maxconn 100 check port 8008 
+       server node1 node1:5432 maxconn 100 check port 8008
+       server node2 node2:5432 maxconn 100 check port 8008
+       server node3 node3:5432 maxconn 100 check port 8008
 
    listen standbys
        balance roundrobin     # Round-robin load balancing for read connections
        bind *:5001            # Port for read connections
-       option httpchk /replica 
-       http-check expect status 200  
+       option httpchk /replica
+       http-check expect status 200
        default-server inter 3s fall 3 rise 2 on-marked-down shutdown-sessions  # Server health check parameters
-       server node1 node1:5432 maxconn 100 check port 8008  
-       server node2 node2:5432 maxconn 100 check port 8008  
+       server node1 node1:5432 maxconn 100 check port 8008
+       server node2 node2:5432 maxconn 100 check port 8008
        server node3 node3:5432 maxconn 100 check port 8008
    ```
 
@@ -4378,7 +4377,7 @@ In this setup we define the basic health check for HAProxy. You may want to use 
            auth_pass myS3cr3tpass     # Same password as primary
        }
        virtual_ipaddress {
-           203.0.113.1/24 
+           203.0.113.1/24
        }
        track_script {
            chk_haproxy
@@ -4408,7 +4407,7 @@ In this setup we define the basic health check for HAProxy. You may want to use 
            auth_pass myS3cr3tpass     # Same password as primary
        }
        virtual_ipaddress {
-           203.0.113.1/24 
+           203.0.113.1/24
        }
        track_script {
            chk_haproxy
@@ -4903,9 +4902,9 @@ Before setting up passwordless SSH, ensure that the *postgres* user in all three
      ```bash
      $ ssh-keygen -t rsa
      Generating public/private rsa key pair.
-     Enter file in which to save the key (/root/.ssh/id_rsa): 
-     Enter passphrase (empty for no passphrase): 
-     Enter same passphrase again: 
+     Enter file in which to save the key (/root/.ssh/id_rsa):
+     Enter passphrase (empty for no passphrase):
+     Enter same passphrase again:
      Your identification has been saved in /root/.ssh/id_rsa
      Your public key has been saved in /root/.ssh/id_rsa.pub
      The key fingerprint is:
@@ -4919,7 +4918,7 @@ Before setting up passwordless SSH, ensure that the *postgres* user in all three
      /usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/root/.ssh/id_rsa.pub"
      /usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
      /usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
-     postgres@pg-repo's password: 
+     postgres@pg-repo's password:
 
      Number of key(s) added: 1
 
@@ -5038,7 +5037,7 @@ Configure `pgBackRest` on the `pg-primary` node by setting up a stanza. A stanza
 
 ```text
 [global]
-repo1-host=pg-repo 
+repo1-host=pg-repo
 repo1-host-user=postgres
 process-max=2
 log-level-console=info
@@ -5716,8 +5715,8 @@ This document describes the in-place upgrade of Percona Distribution for Postgre
 
 To ensure a smooth upgrade path, follow these steps:
 
-- Upgrade to the latest minor version within your current major version (e.g., from 17.4 to 17.5).
-- Then, perform the major upgrade to your desired version (e.g., from 17.5 to 18.1).
+- Upgrade to the latest minor version within your current major version (e.g., from 17.11 to 17.12).
+- Then, perform the major upgrade to your desired version (e.g., from 17.12 to 18.7).
 
 Note
 
@@ -6126,7 +6125,7 @@ Run **all** commands as root or via **sudo**:
    **On Red Hat Enterprise Linux / derivatives**
 
    ```bash
-   $ sudo systemctl stop postgresql-17
+   $ sudo systemctl stop postgresql-18
    ```
 
 1. [Update `percona-release` to the latest version](https://docs.percona.com/percona-software-repositories/updating.html).
@@ -6392,6 +6391,7 @@ This page lists all release notes for Percona Server for PostgreSQL 18, organize
 
 ## 2026
 
+- [18.7.1 Update](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.7.1.upd.md) (2026-12-18)
 - [18.7.1](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.7.1.md) (2026-11-13)
 - [18.6.1](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.6.1.md) (2026-09-29)
 - [18.4.2](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.4.2.md) (2026-07-06)
@@ -6402,11 +6402,78 @@ This page lists all release notes for Percona Server for PostgreSQL 18, organize
 
 - [18.1.1](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.1.1.md) (2025-11-28)
 
+# Percona Distribution for PostgreSQL 18.7.1 Update (2026-12-18)
+
+Percona Distribution for PostgreSQL is a solution that includes PostgreSQL server and the collection of tools from PostgreSQL community. These tools are tested to work together and serve to assist you in deploying and managing PostgreSQL.
+
+The aim of Percona Distribution for PostgreSQL is to address the operational issues like High-Availability, Disaster Recovery, Security, Observability, Spatial data handling, Performance and Scalability, and others that enterprises are facing.
+
+This update of Percona Distribution for PostgreSQL 18.7.1 delivers security fixes in PgBouncer and in the Docker images. Percona Server for PostgreSQL remains at version 18.7.1: no server changes are included, so you only need to update the packages or pull the new images.
+
+## Release Highlights
+
+### PgBouncer 1.26.2
+
+PgBouncer is updated from 1.26.1 to 1.26.2. This version fixes the following vulnerabilities:
+
+- CVE-2026-145678
+- CVE-2026-145679
+- CVE-2026-145680
+- CVE-2026-145681
+- CVE-2026-145682
+- CVE-2026-145683
+- CVE-2026-145684
+- CVE-2026-145685
+- CVE-2026-145686
+- CVE-2026-145687
+
+We recommend that you update PgBouncer as soon as possible. See the [PgBouncer 1.26.2 release notes](https://github.com/pgbouncer/pgbouncer/releases/tag/pgbouncer_1_26_2) for details.
+
+### Docker image updates
+
+All Docker images have been rebuilt to address high-severity CVEs for which fixes were available:
+
+| Image                                                                                                | Updated libraries                                                 |
+| ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `percona/percona-distribution-postgresql` and `percona/percona-distribution-postgresql-with-postgis` | glibc, OpenSSL, expat, dbus, libzstd, Python, Go standard library |
+| `percona/percona-distribution-postgresql-upgrade`                                                    | glibc, OpenSSL, expat, dbus, libzstd, Python                      |
+| `percona/percona-pgbouncer`                                                                          | PgBouncer 1.26.2, expat, dbus                                     |
+| `percona/percona-pgbackrest`                                                                         | expat, dbus                                                       |
+
+The images also include curl 8.24.0.
+
+Pull the images again to get the fixes. See [Run Percona Distribution for PostgreSQL in a Docker container](https://docs.percona.com/postgresql/18/docker/docker.md).
+
+### Tarball updates
+
+The binary tarballs for x86_64 and ARM64 architectures have been rebuilt and now include PgBouncer 1.26.2. See [Install Percona Distribution for PostgreSQL from binary tarballs](https://docs.percona.com/postgresql/18/tarball.md) for the download links.
+
+### Rebuilt components
+
+etcd and the Percona telemetry agent have been rebuilt with Go 1.26.12, which includes security fixes in the Go standard library.
+
+## Component updates
+
+The following components have been updated since the initial [18.7.1 release](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.7.1.md):
+
+| Component                                                                   | Version |
+| --------------------------------------------------------------------------- | ------- |
+| [PgAudit](https://www.pgaudit.org/)                                         | 18.1    |
+| [pgBackRest](https://pgbackrest.org/)                                       | 2.60.1  |
+| [PgBouncer](https://www.pgbouncer.org/)                                     | 1.26.2  |
+| [PostgreSQL Commons](https://salsa.debian.org/postgresql/postgresql-common) | 297     |
+
+All other components remain at the versions listed in the [18.7.1 release notes](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.7.1.md#supplied-third-party-extensions).
+
 # Percona Distribution for PostgreSQL 18.7.1 (2026-11-13)
 
 Percona Distribution for PostgreSQL is a solution that includes PostgreSQL server and the collection of tools from PostgreSQL community. These tools are tested to work together and serve to assist you in deploying and managing PostgreSQL.
 
 The aim of Percona Distribution for PostgreSQL is to address the operational issues like High-Availability, Disaster Recovery, Security, Observability, Spatial data handling, Performance and Scalability, and others that enterprises are facing.
+
+Note
+
+An update to this release is available with security fixes for PgBouncer and the Docker images. See the [18.7.1 Update](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.7.1.upd.md).
 
 This release of Percona Distribution for PostgreSQL is based on Percona Server for PostgreSQL 18.7.1 - a binary compatible, open source drop in replacement of [PostgreSQL Community 18.7](https://www.postgresql.org/docs/18/release-18-7.html).
 

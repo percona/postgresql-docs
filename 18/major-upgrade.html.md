@@ -6,8 +6,8 @@ This document describes the in-place upgrade of Percona Distribution for Postgre
 
 To ensure a smooth upgrade path, follow these steps:
 
-- Upgrade to the latest minor version within your current major version (e.g., from 17.4 to 17.5).
-- Then, perform the major upgrade to your desired version (e.g., from 17.5 to 18.1).
+- Upgrade to the latest minor version within your current major version (e.g., from 17.11 to 17.12).
+- Then, perform the major upgrade to your desired version (e.g., from 17.12 to 18.7).
 
 Note
 

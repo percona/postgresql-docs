@@ -6,6 +6,7 @@ This page lists all release notes for Percona Server for PostgreSQL 18, organize
 
 ## 2026
 
+- [18.7.1 Update](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.7.1.upd.md) (2026-12-18)
 - [18.7.1](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.7.1.md) (2026-11-13)
 - [18.6.1](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.6.1.md) (2026-09-29)
 - [18.4.2](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.4.2.md) (2026-07-06)

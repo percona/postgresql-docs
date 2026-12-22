@@ -81,6 +81,7 @@ Each page below is also available as markdown. For the documentation of all Perc
 ## Optional
 
 - [Release notes: Release notes index](https://docs.percona.com/postgresql/18/release-notes/release-notes.md): This page lists all release notes for Percona Server for PostgreSQL 18, organized by year and version. Use it to track new features, fixes, and updates across major and minor versions.
+- [Release notes: 18.7.1 Update ({{date.18_7_1_1}})](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.7.1.upd.md)
 - [Release notes: 18.7.1 ({{date.18_7_1}})](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.7.1.md)
 - [Release notes: 18.6.1 ({{date.18_6_1}})](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.6.1.md)
 - [Release notes: 18.4.2 ({{date.18_4_2}})](https://docs.percona.com/postgresql/18/release-notes/release-notes-v18.4.2.md)
