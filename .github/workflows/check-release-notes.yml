@@ -2,8 +2,9 @@ name: Check release notes wiring
 
 # Read-only validation - never edits or commits anything. Catches release
 # notes pages that were added but not wired into the mkdocs nav, the
-# release notes index, or variables.yml, and warns (without failing) when
-# a release date still looks like a TBD placeholder.
+# release notes index, or variables.yml, release dates that cannot render
+# or that differ between the nav, the index and the page, and warns
+# (without failing) when a release date still looks like a TBD placeholder.
 on:
   pull_request:
     paths:
@@ -12,6 +13,7 @@ on:
       - "mkdocs.yml"
       - "mkdocs-base.yml"
       - "variables.yml"
+      - "scripts/check_release_notes.py"
 
 jobs:
   check:
