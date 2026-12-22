@@ -7,6 +7,7 @@ dockertag: '14.25'
 sbomtag: '14/14.25'
 
 date:
+  14_25_1: 2026-12-18 # 14.25 Update (keys must be numeric to work in macros)
   14_25: 2026-11-13
   14_24: 2026-09-29
   14_23: 2026-05-14
