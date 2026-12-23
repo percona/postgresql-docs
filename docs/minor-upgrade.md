@@ -76,7 +76,7 @@ Run **all** commands as root or via **sudo**:
     On RHEL 10, some earlier releases may have installed the distribution's PostgreSQL {{pgversion}} packages, causing the following error:
 
     ```
-    file /lib/systemd/system/postgresql.service from install of percona-postgresql-common conflicts with file from package postgresql18-server
+    file /lib/systemd/system/postgresql.service from install of percona-postgresql-common conflicts with file from package postgresql{{pgversion}}-server
     ```
 
     To resolve this, remove the distribution's PostgreSQL packages before upgrading:
