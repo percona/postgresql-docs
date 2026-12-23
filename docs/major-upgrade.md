@@ -186,7 +186,7 @@ Run **all** commands as root or via **sudo**:
         ```
       </details>
 
-4. Start the `postgreqsl` service.
+4. Start the `postgresql` service.
 
     ```{.bash data-prompt="$"}
     $ sudo systemctl start postgresql.service
@@ -330,7 +330,7 @@ Run **all** commands as root or via **sudo**:
     $ systemctl status postgresql-{{pgversion}}
     ```
 
-7. After the upgrade, the Optimizer statistics are not transferred to the new cluster. Run the `vaccumdb` command to analyze the new cluster:
+7. After the upgrade, the Optimizer statistics are not transferred to the new cluster. Run the `vacuumdb` command to analyze the new cluster:
 
     * Log in as the postgres user
 
