@@ -1,4 +1,4 @@
-# Percona Distribution for PostgreSQL 17.0.1 ({{date.17_0}})
+# Percona Distribution for PostgreSQL 17.0.1 ({{date.17_0_1}})
 
 [Installation](../installing.md){.md-button}
 [Upgrade](../major-upgrade.md){.md-button}

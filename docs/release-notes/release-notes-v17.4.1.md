@@ -1,4 +1,4 @@
-# Percona Distribution for PostgreSQL 17.4.1 ({{date.17_4}})
+# Percona Distribution for PostgreSQL 17.4.1 ({{date.17_4_1}})
 
 --8<-- "release-notes-intro.md"
 
