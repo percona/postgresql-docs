@@ -24,7 +24,7 @@ The binary tarballs for x86_64 and ARM64 architectures have been updated in this
 - postgresql-common: 289
 - pgBadger: 13.2
 - HAProxy: 2.8.18
-- pgsm: 2.3.2
+- pg_stat_monitor: 2.3.2
 - pg_tde: 2.1.2
 - ydiff: 1.4.2
 
