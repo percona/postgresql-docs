@@ -24,6 +24,8 @@ The in-place upgrade means installing a new version without removing the old ver
 
     [`pg_upgrade` Documentation :octicons-link-external-16:](https://www.postgresql.org/docs/{{pgversion}}/pgupgrade.html)
 
+    [PostgreSQL 16 vs 18 Linux Upgrade Checklist :octicons-link-external-16:](https://quorumproof.com/blog/postgresql-upgrade-16-to-18-zero-downtime-parity/)
+
 Similar to installing, we recommend you to upgrade Percona Distribution for PostgreSQL from Percona repositories.
 
 !!! important
