@@ -32,11 +32,6 @@ jobs:
           git config user.password "${ROBOT_TOKEN}"
           echo "GIT_USER=percona-platform-robot:${ROBOT_TOKEN}" >> $GITHUB_ENV
 
-      - name: Install Node.js 14.x
-        uses: percona-platform/setup-node@v2
-        with:
-          node-version: "14"
-
       - name: Spelling
         run: |
           npx markdown-spellcheck --report --en-us --ignore-acronyms      --ignore-numbers "docs/**/*.md" || true
